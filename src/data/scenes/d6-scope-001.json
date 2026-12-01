@@ -1,0 +1,87 @@
+{
+  "case": "d6-scope-001",
+  "title": "Anh Kiệt muốn thêm một món",
+  "place": "phong-hop",
+  "cast": ["vy", "kiet", "dai", "toan"],
+  "alt": "Phòng họp hội đồng. Bảng trắng ghi tiến độ tuần 6 trên 10. Chị Vy đứng cạnh bảng, anh Kiệt và ông Đại ngồi bàn họp, cậu Toàn ngồi ghế cuối.",
+  "setup": {
+    "actors": [
+      {"id": "kiet", "at": "ghe-1", "mood": "happy"},
+      {"id": "dai", "at": "ghe-2", "mood": "normal"},
+      {"id": "toan", "at": "ghe-3", "mood": "normal"},
+      {"id": "vy", "at": "dien-gia", "mood": "normal"}
+    ],
+    "props": [
+      {"id": "bang", "type": "whiteboard", "at": "bang-trang", "label": "TÓM TẮT HỒ SƠ|TUẦN 6 / 10"},
+      {"id": "ban", "type": "table", "at": "ban-hop"},
+      {"id": "ly", "type": "cup", "at": "tren-ban-3"}
+    ],
+    "intro": [
+      {"do": "caption", "text": "Phòng họp hội đồng. Dự án trợ lý tóm tắt hồ sơ đang ở tuần 6 trên 10."},
+      {"do": "say", "actor": "kiet", "text": "Thêm giúp anh tính năng tự soạn thư chào bán nhé! Ngày ra mắt giữ nguyên nha.", "mood": "happy"},
+      {"do": "say", "actor": "toan", "text": "Soạn thư thì dễ mà...", "mood": "normal"},
+      {"do": "caption", "text": "Chị Vy phụ trách dự án. Chị trả lời thế nào?"}
+    ]
+  },
+  "decision": {"prompt": "Chị Vy nên trả lời yêu cầu này thế nào?"},
+  "options": [
+    {
+      "optId": "a", "outcome": "ok",
+      "label": "Ghi nhận, nói rõ thêm món này tốn bao nhiêu thời gian, tiền và rủi ro, rồi đưa ông Đại chọn: làm sau, bớt phần khác, hay lùi ngày.",
+      "clip": [
+        {"do": "show", "prop": "bang", "label": "THƯ CHÀO BÁN: +3 TUẦN|1. ĐỂ GIAI ĐOẠN 2|2. BỚT PHẦN KHÁC|3. LÙI NGÀY RA MẮT"},
+        {"do": "say", "actor": "vy", "text": "Yêu cầu đã ghi nhận. Thêm món này tốn ba tuần. Anh chọn một trong ba hướng.", "mood": "normal"},
+        {"do": "say", "actor": "dai", "text": "Để giai đoạn 2. Ra mắt đúng hẹn.", "mood": "happy"},
+        {"do": "say", "actor": "kiet", "text": "Thế cũng được, miễn là có lịch.", "mood": "normal"},
+        {"do": "flash", "target": "bang", "kind": "ok", "text": "Đánh đổi được nói ra, người có quyền quyết."},
+        {"do": "caption", "text": "Kết quả: ghi nhận, nêu ảnh hưởng, đưa phương án. Không âm thầm nhận, cũng không từ chối thẳng."}
+      ]
+    },
+    {
+      "optId": "b", "outcome": "waste",
+      "label": "Âm thầm nhận thêm, cho cả đội làm thêm giờ để kịp ngày ra mắt.",
+      "clip": [
+        {"do": "say", "actor": "vy", "text": "Thôi được, cả đội làm thêm giờ vậy.", "mood": "panic"},
+        {"do": "mood", "actor": "toan", "mood": "panic"},
+        {"do": "caption", "text": "Tuần 10."},
+        {"do": "show", "prop": "bang", "label": "RA MẮT ĐÚNG HẸN|LỖI TỒN ĐỌNG: 37"},
+        {"do": "say", "actor": "dai", "text": "Sao không ai nói với tôi là phải đánh đổi chất lượng?", "mood": "angry"},
+        {"do": "flash", "target": "bang", "kind": "waste", "text": "Kịp ngày, nhưng trả giá bằng chất lượng và sức người."},
+        {"do": "caption", "text": "Kết quả: nhận thêm phạm vi trong im lặng, nhà tài trợ không được chọn đánh đổi. Chất lượng và đội cùng chịu thiệt."}
+      ]
+    },
+    {
+      "optId": "c", "outcome": "over",
+      "label": "Từ chối thẳng: phạm vi đã chốt từ đầu, không thêm gì cả.",
+      "clip": [
+        {"do": "say", "actor": "vy", "text": "Không. Phạm vi đã chốt.", "mood": "angry"},
+        {"do": "say", "actor": "kiet", "text": "Khách đang chờ thư chào bán, mất mùa bán hàng thì sao?", "mood": "angry"},
+        {"do": "say", "actor": "dai", "text": "Sao không ai hỏi tôi có muốn đánh đổi không?", "mood": "normal"},
+        {"do": "flash", "target": "bang", "kind": "over", "text": "Đóng cửa trước một nhu cầu có thể chính đáng."},
+        {"do": "caption", "text": "Kết quả: từ chối thẳng giành mất quyết định của nhà tài trợ. Việc của đội là nêu ảnh hưởng và phương án."}
+      ]
+    },
+    {
+      "optId": "d", "outcome": "late",
+      "label": "Bắt tay làm ngay phần soạn thư, tính chuyện tiến độ sau.",
+      "clip": [
+        {"do": "say", "actor": "toan", "text": "Em làm luôn phần soạn thư!", "mood": "happy"},
+        {"do": "caption", "text": "Tuần 9."},
+        {"do": "show", "prop": "bang", "label": "TÓM TẮT: 60%|THƯ CHÀO BÁN: 40%"},
+        {"do": "say", "actor": "dai", "text": "Còn một tuần mà cả hai phần đều dở dang?", "mood": "panic"},
+        {"do": "flash", "target": "bang", "kind": "late", "text": "Khi lộ ra thì đã hết chỗ để chọn."},
+        {"do": "caption", "text": "Kết quả: làm trước, báo sau. Đến lúc thấy ảnh hưởng thì không còn kịp chọn phương án nào."}
+      ]
+    }
+  ],
+  "mapping": [
+    {"physical": "Anh Kiệt muốn thêm một món", "tech": "Yêu cầu thay đổi phạm vi giữa chừng"},
+    {"physical": "Thêm 3 tuần", "tech": "Ảnh hưởng tới tiến độ, chi phí, rủi ro"},
+    {"physical": "Ba hướng cho ông Đại chọn", "tech": "Phương án: làm sau, bớt phạm vi, gia hạn"},
+    {"physical": "Ông Đại quyết", "tech": "Nhà tài trợ giữ quyền đánh đổi"}
+  ],
+  "breaks": [
+    "Con số 3 tuần là ví dụ; ước lượng thật cần đội phân tích yêu cầu.",
+    "Ngoài đời có thể thương lượng qua lại nhiều vòng; bài học là thay đổi phải được nhìn thấy và có người quyết."
+  ]
+}

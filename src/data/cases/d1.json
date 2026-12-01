@@ -1,0 +1,238 @@
+[
+  {
+    "id": "d1-workflow-001",
+    "title": "3.000 hóa đơn mỗi ngày",
+    "domain": "D1",
+    "src": "D1 · Quy tắc quyết định · Các bước cố định → Workflow",
+    "refQ": [
+      66
+    ],
+    "difficulty": 2,
+    "stem": "Phòng kế toán nhận khoảng 3.000 hóa đơn PDF mỗi ngày. Với mỗi hóa đơn, hệ thống cần trích xuất các trường, phân loại theo loại chi phí, tóm tắt một dòng và lưu vào ERP. Các bước luôn giống nhau và theo đúng thứ tự này. Giám đốc tài chính muốn chi phí vận hành dự đoán được theo tháng.",
+    "question": "Kiến trúc nào phù hợp nhất?",
+    "signals": [
+      "Các bước luôn giống nhau",
+      "theo đúng thứ tự",
+      "chi phí vận hành dự đoán được"
+    ],
+    "pick": 1,
+    "options": [
+      {
+        "id": "a",
+        "correct": true,
+        "principle": "P1",
+        "text": "Workflow dạng prompt chaining, mỗi bước một lượt gọi, code nối các bước và ghi vào ERP, vì các bước đã biết trước nên chi phí token ước tính được.",
+        "why": "Kiến trúc đúng và lý do đúng: bước biết trước thì không cần model tự quyết định luồng, chi phí mỗi hóa đơn gần như cố định."
+      },
+      {
+        "id": "b",
+        "trap": "T1",
+        "text": "Workflow dạng prompt chaining, vì workflow luôn cho độ chính xác cao hơn agent ở mọi loại bài toán.",
+        "why": "Đúng kiến trúc nhưng sai lý do. \"Luôn… ở mọi loại bài toán\" là tuyệt đối hóa; đọc kỹ vế \"vì\" của phương án."
+      },
+      {
+        "id": "c",
+        "trap": "T2",
+        "text": "Một agent tự chủ có quyền dùng toàn bộ tool ERP, tự quyết định thứ tự xử lý cho từng hóa đơn.",
+        "why": "Agent dành cho bài toán mở, không đoán được số bước. Ở đây bước cố định, agent làm tăng chi phí, khó dự đoán và mở rộng quyền không cần thiết."
+      },
+      {
+        "id": "d",
+        "trap": "T9",
+        "text": "Orchestrator-workers: một orchestrator chia mỗi hóa đơn thành các việc con và giao cho worker quyết định lúc chạy.",
+        "why": "Hiểu sai mẫu: orchestrator-workers dành cho việc con chỉ biết lúc chạy (ví dụ số file cần sửa). Hóa đơn đã có bốn bước biết trước."
+      }
+    ],
+    "lesson": "Bước biết trước → workflow; bài toán mở → agent. Với phương án có \"vì\", kiểm tra cả lý do."
+  },
+  {
+    "id": "d1-orchestrator-001",
+    "title": "Sửa file nào, chỉ biết khi xem",
+    "domain": "D1",
+    "src": "D1 · Quy tắc quyết định · Số file cần sửa chỉ biết sau khi xem codebase",
+    "refQ": [
+      138,
+      134
+    ],
+    "difficulty": 2,
+    "stem": "Một đội muốn dùng Claude để chuyển một kho mã lớn sang thư viện ghi log mới. Số file cần sửa và cách sửa từng file chỉ biết được sau khi xem mã. Các file sửa độc lập với nhau, có thể làm song song.",
+    "question": "Mẫu kiến trúc nào phù hợp nhất?",
+    "signals": [
+      "chỉ biết được sau khi xem mã",
+      "độc lập với nhau"
+    ],
+    "pick": 1,
+    "options": [
+      {
+        "id": "a",
+        "correct": true,
+        "principle": "P1",
+        "text": "Orchestrator-workers: một lượt điều phối xem kho mã, quyết định danh sách file, rồi giao từng file cho một worker.",
+        "why": "Việc con chỉ biết lúc chạy, nên cần một bước điều phối quyết định danh sách; các file độc lập nên worker chạy song song được."
+      },
+      {
+        "id": "b",
+        "trap": "T9",
+        "text": "Parallelization dạng sectioning: chia sẵn kho mã theo thư mục cố định trước khi chạy, mỗi thư mục một lượt gọi.",
+        "why": "Nhầm mẫu: sectioning dành cho việc con biết trước. Ở đây chia theo thư mục thì có phần không có gì để sửa, có phần quá tải."
+      },
+      {
+        "id": "c",
+        "trap": "T10",
+        "text": "Prompt chaining 4 bước cố định: tìm, sửa, kiểm tra, báo cáo, chạy một lần cho toàn bộ kho mã.",
+        "why": "Có cấu trúc nhưng lệch trọng tâm: chuỗi cố định không thích nghi với số file chỉ biết lúc chạy và dồn mọi file vào một luồng."
+      },
+      {
+        "id": "d",
+        "trap": "T2",
+        "text": "Một lượt gọi duy nhất, nhồi toàn bộ kho mã vào context 1M token để sửa hết một lần.",
+        "why": "Làm to hơn: tốn kém, khó kiểm soát chất lượng từng file, và không tận dụng được việc các file độc lập."
+      }
+    ],
+    "lesson": "Việc con chỉ biết lúc chạy → orchestrator-workers. Việc con biết trước → sectioning hoặc chuỗi cố định."
+  },
+  {
+    "id": "d1-subagent-001",
+    "title": "Ba chiều kiểm tra một hồ sơ",
+    "domain": "D1",
+    "src": "D1 · Quy tắc quyết định · Kiểm tra theo 3 chiều khác nhau, mỗi chiều một bộ tool",
+    "refQ": [
+      135
+    ],
+    "difficulty": 2,
+    "stem": "Mỗi hồ sơ bồi thường lớn cần kiểm tra theo 3 chiều khác nhau: pháp lý (tra điều khoản hợp đồng), y tế (tra mã bệnh và bảng giá viện phí) và gian lận (tra lịch sử yêu cầu của khách). Mỗi chiều cần một bộ tool riêng và chỉ dẫn chuyên môn riêng.",
+    "question": "Kiến trúc nào phù hợp nhất?",
+    "signals": [
+      "3 chiều khác nhau",
+      "một bộ tool riêng",
+      "chỉ dẫn chuyên môn riêng"
+    ],
+    "pick": 1,
+    "options": [
+      {
+        "id": "a",
+        "text": "Một orchestrator giao hồ sơ cho 3 subagent chuyên biệt, mỗi subagent có prompt riêng và chỉ bộ tool của chiều mình, rồi tổng hợp kết quả.",
+        "why": "Mỗi chiều có chuyên môn và bộ tool riêng; tách subagent giữ prompt tập trung và quyền tối thiểu cho từng phần.",
+        "correct": true,
+        "principle": "P4"
+      },
+      {
+        "id": "b",
+        "text": "Tạo 3 subagent nhưng cấp cho cả ba toàn bộ tool của cả ba chiều để linh hoạt.",
+        "why": "Sai phạm vi: subagent soát gian lận không cần bảng giá viện phí. Quyền thừa vừa tăng rủi ro vừa làm model dễ chọn nhầm tool.",
+        "trap": "T5"
+      },
+      {
+        "id": "c",
+        "text": "Một agent duy nhất có đủ mọi tool và mọi chỉ dẫn của cả 3 chiều, chạy với effort max.",
+        "why": "Làm to hơn: dồn hết vào một agent làm prompt rối, nhiều tool dễ chọn nhầm, effort max chỉ tốn thêm.",
+        "trap": "T2"
+      },
+      {
+        "id": "d",
+        "text": "Parallelization dạng voting: chạy cùng một prompt kiểm tra tổng quát 3 lần rồi lấy kết quả đa số.",
+        "why": "Hiểu sai mẫu: voting chạy cùng một việc nhiều lần để tin cậy hơn, không chia việc theo các chiều chuyên môn khác nhau.",
+        "trap": "T9"
+      }
+    ],
+    "lesson": "Nhiều chiều chuyên môn, mỗi chiều một bộ tool → orchestrator + subagent chuyên biệt, mỗi subagent một bộ tool hẹp.",
+    "facts": [
+      "agent-patterns"
+    ]
+  },
+  {
+    "id": "d1-value-001",
+    "title": "47 phút còn 6 phút",
+    "domain": "D1",
+    "src": "D1 · Quy tắc quyết định · Phân loại kết quả (47 → 6 phút, đầu ra không tăng, chi phí +22%)",
+    "refQ": [
+      55,
+      56,
+      106
+    ],
+    "difficulty": 3,
+    "stem": "Sau 3 tháng dùng trợ lý AI, thời gian xử lý một hồ sơ bồi thường giảm từ 47 phút xuống 6 phút. Tuy vậy số hồ sơ hoàn tất mỗi tuần không tăng, vì hồ sơ vẫn phải chờ ở bước phê duyệt, và tổng chi phí vận hành tăng 22%. Giám đốc tài chính hỏi dự án đã tạo ra giá trị gì.",
+    "question": "Nhận định nào chính xác nhất?",
+    "signals": [
+      "giảm từ 47 phút xuống 6 phút",
+      "không tăng",
+      "tăng 22%"
+    ],
+    "pick": 1,
+    "options": [
+      {
+        "id": "a",
+        "text": "Hiệu suất đã cải thiện ở bước xử lý, nhưng năng suất chưa tăng vì đầu ra không đổi; chi phí tăng 22% là vấn đề của giải pháp cần xử lý.",
+        "why": "Đối chiếu từng số với từng mục tiêu: thời gian là hiệu suất, đầu ra là năng suất, chi phí là chi phí. Mỗi số trả lời một câu hỏi khác nhau.",
+        "correct": true,
+        "principle": "P6"
+      },
+      {
+        "id": "b",
+        "text": "Năng suất đã tăng gần 8 lần vì thời gian xử lý mỗi hồ sơ giảm từ 47 xuống 6 phút.",
+        "why": "Dùng proxy: thời gian xử lý giảm chưa phải năng suất khi số hồ sơ hoàn tất mỗi tuần không tăng.",
+        "trap": "T10"
+      },
+      {
+        "id": "c",
+        "text": "Dự án thất bại hoàn toàn vì chi phí tăng, nên dừng lại.",
+        "why": "Tuyệt đối hóa: bỏ qua cải thiện có thật ở bước xử lý, trong khi nút thắt ở phê duyệt có thể gỡ được.",
+        "trap": "T1"
+      },
+      {
+        "id": "d",
+        "text": "Mở rộng ngay cho toàn công ty vì thời gian xử lý đã giảm 87%.",
+        "why": "Làm to hơn khi chưa có năng suất: nhân rộng một giải pháp đang làm tăng chi phí mà đầu ra không đổi.",
+        "trap": "T2"
+      }
+    ],
+    "lesson": "Hiệu suất, năng suất và chi phí là ba câu hỏi khác nhau. Đối chiếu từng số liệu với đúng mục tiêu của nó."
+  },
+  {
+    "id": "d1-review-001",
+    "title": "Bỏ duyệt yêu cầu dưới 50 USD?",
+    "domain": "D1",
+    "src": "D1 · Quy tắc quyết định · Bỏ review cho đơn dưới 50 USD",
+    "refQ": [
+      11,
+      92
+    ],
+    "difficulty": 2,
+    "stem": "Hệ thống xử lý yêu cầu hoàn tiền dùng Claude đề xuất quyết định, rồi một chuyên viên duyệt trước khi chi. Để giảm tải, trưởng nhóm đề xuất bỏ bước duyệt cho mọi yêu cầu dưới 50 USD. Dữ liệu cho thấy gian lận tập trung ở loại “hoàn tiền không có hóa đơn”, phần lớn có giá trị nhỏ.",
+    "question": "Phản hồi nào phù hợp nhất với đề xuất này?",
+    "signals": [
+      "dưới 50 USD",
+      "gian lận tập trung ở loại",
+      "phần lớn có giá trị nhỏ"
+    ],
+    "pick": 1,
+    "options": [
+      {
+        "id": "a",
+        "text": "Phân tầng việc duyệt theo loại rủi ro: yêu cầu không có hóa đơn luôn qua người duyệt bất kể số tiền; loại rủi ro thấp thì lấy mẫu theo rủi ro để duyệt.",
+        "why": "Rủi ro đi theo loại yêu cầu, không theo kích thước. Người duyệt tập trung vào nơi rủi ro cao, phần còn lại lấy mẫu để giảm tải.",
+        "correct": true,
+        "principle": "P5"
+      },
+      {
+        "id": "b",
+        "text": "Đồng ý bỏ duyệt cho mọi yêu cầu dưới 50 USD như đề xuất.",
+        "why": "Dùng số tiền làm proxy cho rủi ro, trong khi dữ liệu cho thấy gian lận nằm đúng ở nhóm giá trị nhỏ.",
+        "trap": "T10"
+      },
+      {
+        "id": "c",
+        "text": "Bỏ hẳn bước duyệt cho mọi yêu cầu, vì model đã đạt độ chính xác 97% trên tập kiểm tra.",
+        "why": "Tắt hẳn một lớp kiểm soát ở quyết định chi tiền. 3% sai trên lượng lớn vẫn là nhiều tiền, và kẻ gian sẽ dò ra lỗ hổng.",
+        "trap": "T3"
+      },
+      {
+        "id": "d",
+        "text": "Giữ nguyên việc duyệt thủ công toàn bộ yêu cầu, không thay đổi gì.",
+        "why": "Bỏ qua vấn đề quá tải có thật, trong khi lấy mẫu theo rủi ro giải quyết được mà vẫn giữ người duyệt ở chỗ nguy hiểm.",
+        "trap": "T1"
+      }
+    ],
+    "lesson": "Rủi ro theo loại, không theo kích thước. Người duyệt đặt ở chỗ rủi ro cao, phần còn lại lấy mẫu."
+  }
+]

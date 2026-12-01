@@ -1,0 +1,89 @@
+{
+  "case": "d4-diagnose-001",
+  "title": "Chữ bé Bi nguệch ngoạc sau kỳ sửa lớp",
+  "place": "lop-hoc",
+  "cast": ["hanh", "bi", "toan"],
+  "alt": "Lớp buổi tối. Bảng đen ghi cuối tuần đã đổi bút mới và mẫu vở mới. Bảng điểm ghi cứ 7 trang có 1 trang lỗi. Cô Hạnh đứng cạnh bảng, bé Bi ngồi bàn học, cậu Toàn đứng ở cửa.",
+  "setup": {
+    "actors": [
+      {"id": "hanh", "at": "giao-vien", "mood": "panic"},
+      {"id": "bi", "at": "hoc-sinh", "mood": "normal"},
+      {"id": "toan", "at": "cua", "mood": "normal", "dir": -1}
+    ],
+    "props": [
+      {"id": "bang", "type": "board", "at": "bang", "label": "CUỐI TUẦN ĐÃ ĐỔI:|BÚT MỚI + MẪU VỞ MỚI"},
+      {"id": "diem", "type": "scoreboard", "at": "bang-diem", "label": "TRANG LỖI:|1/7"},
+      {"id": "ban", "type": "schooldesk", "at": "ban-hs"},
+      {"id": "ban-gv", "type": "schooldesk", "at": "ban-gv"},
+      {"id": "bai", "type": "papers", "at": "tren-ban"},
+      {"id": "vo-cu", "type": "binder", "at": "tren-ban-gv", "state": "open", "show": false}
+    ],
+    "intro": [
+      {"do": "caption", "text": "Lớp buổi tối, sau đợt sửa sang cuối tuần: bé Bi được đổi bút mới và mẫu vở mới."},
+      {"do": "say", "actor": "hanh", "text": "Tuần trước bài Bi sạch đẹp, tuần này cứ 7 trang lại có 1 trang nguệch ngoạc!", "mood": "panic"},
+      {"do": "say", "actor": "toan", "text": "Em đổi cả bút lẫn mẫu vở cùng lúc, không rõ tại cái nào.", "mood": "normal"},
+      {"do": "caption", "text": "Cô Hạnh nên làm gì đầu tiên?"}
+    ]
+  },
+  "decision": {"prompt": "Cô Hạnh nên làm gì đầu tiên?"},
+  "options": [
+    {
+      "optId": "a", "outcome": "ok",
+      "label": "Lấy vở tuần trước ra so, cho Bi chép lại đúng những bài cũ, lần lượt đổi bút rồi đổi mẫu vở, mỗi lần một thứ.",
+      "clip": [
+        {"do": "show", "prop": "vo-cu", "text": "Cô Hạnh lấy vở tuần trước ra so."},
+        {"do": "say", "actor": "hanh", "text": "Bài cũ, bút mới, vở cũ: sạch. Bài cũ, bút cũ, vở mới: nguệch ngoạc!", "mood": "normal"},
+        {"do": "say", "actor": "bi", "text": "Dòng kẻ của mẫu vở mới sát quá, chữ em tràn ra ạ!", "mood": "happy"},
+        {"do": "show", "prop": "bang", "label": "NGUYÊN NHÂN:|MẪU VỞ MỚI"},
+        {"do": "flash", "target": "bang", "kind": "ok", "text": "Đổi từng thứ một, tìm ra đúng thủ phạm."},
+        {"do": "caption", "text": "Kết quả: tái hiện bằng bài cũ, so với bản tốt gần nhất, đổi từng biến một. Biết nguyên nhân mới sửa đúng chỗ."}
+      ]
+    },
+    {
+      "optId": "b", "outcome": "late",
+      "label": "Trả lại hết mọi thứ của đợt sửa sang cuối tuần, kể cả bóng đèn mới.",
+      "clip": [
+        {"do": "say", "actor": "toan", "text": "Gỡ hết! Bút mới, vở mới, cả bóng đèn mới.", "mood": "panic"},
+        {"do": "show", "prop": "bang", "label": "ĐÃ GỠ HẾT|NGUYÊN NHÂN: ???"},
+        {"do": "say", "actor": "bi", "text": "Đèn cũ tối quá, em không nhìn rõ bảng!", "mood": "panic"},
+        {"do": "say", "actor": "hanh", "text": "Mà rốt cuộc tại cái gì thì vẫn chưa biết.", "mood": "normal"},
+        {"do": "flash", "target": "bang", "kind": "late", "text": "Gỡ trước, hiểu sau."},
+        {"do": "caption", "text": "Kết quả: quay lui khi chưa chẩn đoán làm mất cả thay đổi tốt, và lỗi sẽ quay lại vì không ai biết nguyên nhân."}
+      ]
+    },
+    {
+      "optId": "c", "outcome": "half",
+      "label": "Nhờ người chép lại cho sạch những trang bị nguệch ngoạc trước khi nộp.",
+      "clip": [
+        {"do": "move", "actor": "toan", "to": "truoc-cua"},
+        {"do": "say", "actor": "toan", "text": "Trang nào xấu, em chép lại cho đẹp!", "mood": "happy"},
+        {"do": "show", "prop": "bai", "state": "graded", "text": "Trang chép lại trông sạch sẽ."},
+        {"do": "say", "actor": "hanh", "text": "Đẹp thì đẹp, nhưng chỗ Bi viết sai số thì chép lại vẫn sai số.", "mood": "panic"},
+        {"do": "flash", "target": "bai", "kind": "half", "text": "Vá bề ngoài, nguyên nhân còn nguyên."},
+        {"do": "caption", "text": "Kết quả: chữa triệu chứng. Trang sạch hơn nhưng lỗi bên trong vẫn lọt, và ngày mai Bi vẫn viết tràn dòng."}
+      ]
+    },
+    {
+      "optId": "d", "outcome": "waste",
+      "label": "Chuyển Bi sang một lớp chuyên học phí gấp ba cho chữ đẹp hơn.",
+      "clip": [
+        {"do": "say", "actor": "hanh", "text": "Chuyển Bi sang lớp chuyên cho chắc!", "mood": "normal"},
+        {"do": "show", "prop": "diem", "label": "HỌC PHÍ:|x3"},
+        {"do": "say", "actor": "bi", "text": "Lớp chuyên cũng dùng mẫu vở mới đó cô ơi...", "mood": "panic"},
+        {"do": "flash", "target": "diem", "kind": "waste", "text": "Tốn gấp ba, mà nguyên nhân vẫn đi theo."},
+        {"do": "caption", "text": "Kết quả: đổi sang lựa chọn đắt hơn khi chưa biết nguyên nhân. Thêm một biến mới, tốn hơn, và lỗi vẫn còn."}
+      ]
+    }
+  ],
+  "mapping": [
+    {"physical": "Đợt sửa sang cuối tuần", "tech": "Đợt bảo trì: template + thư viện"},
+    {"physical": "Vở tuần trước", "tech": "Phiên bản tốt gần nhất"},
+    {"physical": "Chép lại đúng bài cũ", "tech": "Chạy lại các yêu cầu cũ"},
+    {"physical": "Đổi từng thứ một", "tech": "Cô lập một biến"},
+    {"physical": "Người chép lại trang xấu", "tech": "Bước tự sửa JSON ở cuối pipeline"}
+  ],
+  "breaks": [
+    "Nhìn trang vở là thấy ngay; với hệ thống phải xem đầu ra thô của model, trước mọi bước xử lý sau, mới biết lỗi sinh ra ở đâu.",
+    "Ngoài đời, nếu lỗi đang gây hại lớn thì có thể quay lui tạm thời; nhưng vẫn phải chẩn đoán, nếu không lỗi sẽ quay lại."
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "case": "d6-sla-001",
+  "title": "Cuộc gọi lúc 3 giờ sáng",
+  "place": "phong-hop",
+  "cast": ["dai", "phat"],
+  "alt": "Phòng họp có bảng trắng và bàn họp. Ông Đại, nhà tài trợ dự án chatbot, ngồi sau bàn; anh Phát trực vận hành đứng cạnh bảng trắng. Trên bàn có điện thoại và ly cà phê.",
+  "setup": {
+    "actors": [
+      { "id": "dai", "at": "ghe-2", "mood": "happy" },
+      { "id": "phat", "at": "dien-gia", "mood": "normal" }
+    ],
+    "props": [
+      { "id": "bang", "type": "whiteboard", "at": "bang-trang", "label": "CAM KẾT DỊCH VỤ:|???" },
+      { "id": "ban", "type": "table", "at": "ban-hop" },
+      { "id": "dt", "type": "phone", "at": "tren-ban-3", "state": "idle" },
+      { "id": "ly", "type": "cup", "at": "tren-ban-1" }
+    ],
+    "intro": [
+      { "do": "caption", "text": "Phòng họp. Ông Đại tài trợ dự án chatbot nội bộ; anh Phát là người sẽ trực vận hành nó." },
+      { "do": "say", "actor": "dai", "text": "Yêu cầu của tôi đơn giản thôi: hệ thống phải nhanh và ổn định!", "mood": "happy" },
+      { "do": "say", "actor": "phat", "text": "Dạ... thế 3 giờ sáng mà nó chậm thì em có phải dậy không ạ? Dậy rồi làm gì ạ?", "mood": "panic" },
+      { "do": "caption", "text": "Bạn viết cam kết dịch vụ lên bảng." }
+    ]
+  },
+  "decision": { "prompt": "Viết cam kết nào lên bảng để anh Phát biết đo gì, khi nào là vi phạm và phải làm gì?" },
+  "options": [
+    {
+      "optId": "a", "outcome": "ok",
+      "label": "\"p95 dưới 800 ms, đo trên 28 ngày; vi phạm thì mở sự cố và báo cáo nguyên nhân trong 5 ngày làm việc.\"",
+      "clip": [
+        { "do": "show", "prop": "bang", "label": "p95 < 800 ms|đo trên 28 ngày|vi phạm: mở sự cố,|báo cáo trong 5 ngày", "text": "Cam kết đủ 4 phần: metric, ngưỡng, kỳ đo, hậu quả." },
+        { "do": "caption", "text": "Ba tuần sau, 3 giờ sáng, điện thoại đổ chuông." },
+        { "do": "show", "prop": "dt", "state": "ringing" },
+        { "do": "say", "actor": "phat", "text": "p95 của 28 ngày đang 920 ms, vượt ngưỡng. Mở sự cố, 5 ngày có báo cáo. Rõ ràng!", "mood": "normal" },
+        { "do": "flash", "target": "bang", "kind": "ok", "text": "Ai cũng biết thế nào là vi phạm và phải làm gì." },
+        { "do": "say", "actor": "dai", "text": "Rõ thế này thì tôi ngủ ngon.", "mood": "happy" },
+        { "do": "caption", "text": "Kết quả: đủ metric, ngưỡng, kỳ đo và hậu quả, nên đội vận hành đo được, biết khi nào vi phạm và biết phải làm gì." }
+      ]
+    },
+    {
+      "optId": "b", "outcome": "half",
+      "label": "\"p95 dưới 800 ms.\"",
+      "clip": [
+        { "do": "show", "prop": "bang", "label": "p95 < 800 ms" },
+        { "do": "caption", "text": "Ba tuần sau, 3 giờ sáng, điện thoại đổ chuông." },
+        { "do": "show", "prop": "dt", "state": "ringing" },
+        { "do": "say", "actor": "phat", "text": "Tối nay p95 900 ms, cả tuần thì vẫn ổn. Thế có tính là vi phạm không? Mà vi phạm thì làm gì ạ?", "mood": "panic" },
+        { "do": "flash", "target": "bang", "kind": "half", "text": "Có metric và ngưỡng, thiếu kỳ đo và hậu quả." },
+        { "do": "caption", "text": "Kết quả: tốt hơn \"nhanh và ổn định\" nhiều, nhưng không ai biết đo trên bao lâu và vi phạm thì làm gì." }
+      ]
+    },
+    {
+      "optId": "c", "outcome": "miss",
+      "label": "\"Mọi yêu cầu đều dưới 800 ms, không có ngoại lệ.\"",
+      "clip": [
+        { "do": "show", "prop": "bang", "label": "MỌI yêu cầu|< 800 ms|không ngoại lệ" },
+        { "do": "show", "prop": "dt", "state": "ringing", "text": "Chuông reo ngay ngày đầu tiên." },
+        { "do": "say", "actor": "phat", "text": "Mới mở máy đã có một yêu cầu mất 1,2 giây. Vi phạm từ ngày đầu!", "mood": "panic" },
+        { "do": "say", "actor": "dai", "text": "Cam kết gì mà ký xong đã phạm?", "mood": "angry" },
+        { "do": "flash", "target": "bang", "kind": "miss", "text": "Cam kết tuyệt đối, không ai giữ được." },
+        { "do": "caption", "text": "Kết quả: \"mọi, không ngoại lệ\" là tuyệt đối hóa. Cam kết vi phạm ngay từ đầu nên chẳng còn dùng để vận hành được." }
+      ]
+    },
+    {
+      "optId": "d", "outcome": "miss",
+      "label": "\"Hệ thống nhanh và ổn định, đội vận hành theo dõi dashboard hằng ngày.\"",
+      "clip": [
+        { "do": "show", "prop": "bang", "label": "Nhanh và ổn định|theo dõi dashboard|hằng ngày" },
+        { "do": "say", "actor": "phat", "text": "Em nhìn dashboard cả ngày... nhưng thế nào thì gọi là nhanh ạ?", "mood": "panic" },
+        { "do": "say", "actor": "dai", "text": "Thì... nhanh là nhanh!", "mood": "angry" },
+        { "do": "flash", "target": "bang", "kind": "miss", "text": "Có giám sát, nhưng không có gì để đo." },
+        { "do": "caption", "text": "Kết quả: theo dõi hằng ngày mà không có metric và ngưỡng thì không ai nói được là đạt hay không." }
+      ]
+    }
+  ],
+  "mapping": [
+    { "physical": "Câu \"nhanh và ổn định\" của ông Đại", "tech": "Yêu cầu phi chức năng mơ hồ", "note": "Cần biến thành SLA đo được." },
+    { "physical": "Dòng chữ trên bảng", "tech": "SLA", "note": "Metric + ngưỡng + kỳ đo + hậu quả." },
+    { "physical": "Cuộc gọi lúc 3 giờ sáng", "tech": "Sự cố cần xử lý", "note": "SLA tốt cho biết ngay đây có phải vi phạm không." },
+    { "physical": "Anh Phát", "tech": "Đội vận hành", "note": "Người phải đo và hành động theo SLA." }
+  ],
+  "breaks": [
+    "Ông Đại có thể nói lại ý mình bất cứ lúc nào; SLA thật được thỏa thuận một lần, nên phải đủ rõ ngay từ đầu.",
+    "Trong cảnh này điện thoại reo đúng lúc vi phạm; ngoài thực tế cảnh báo cần được cấu hình theo đúng metric và kỳ đo của SLA."
+  ]
+}

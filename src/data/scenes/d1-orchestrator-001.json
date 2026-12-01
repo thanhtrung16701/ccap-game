@@ -1,0 +1,117 @@
+{
+  "case": "d1-orchestrator-001",
+  "title": "Sau trận mưa, máy nào hỏng?",
+  "place": "xuong",
+  "cast": ["tu", "nam", "sau"],
+  "alt": "Xưởng hồ sơ sau một trận mưa lớn. Bốn máy đứng trên băng chuyền, chưa ai biết máy nào hỏng. Anh Tú, quản đốc, đứng giữa; Chú Năm thợ máy và Cô Sáu thợ điện đứng chờ ở góc trái.",
+  "setup": {
+    "actors": [
+      { "id": "tu", "at": "truoc-2", "mood": "normal" },
+      { "id": "nam", "at": "goc-trai", "mood": "normal" },
+      { "id": "sau", "at": "ngoai-phai", "mood": "normal", "dir": -1 }
+    ],
+    "props": [
+      { "id": "bang", "type": "conveyor", "at": "bang-chuyen", "state": "idle" },
+      { "id": "s1", "type": "station", "at": "tram-1", "label": "MÁY 1" },
+      { "id": "s2", "type": "station", "at": "tram-2", "label": "MÁY 2" },
+      { "id": "s3", "type": "station", "at": "tram-3", "label": "MÁY 3" },
+      { "id": "s4", "type": "station", "at": "tram-4", "label": "MÁY 4" },
+      { "id": "the3", "type": "note", "at": "tren-3", "state": "red", "show": false },
+      { "id": "the4", "type": "note", "at": "tren-4", "state": "red", "show": false },
+      { "id": "dh", "type": "meter", "at": "dong-ho", "state": "mid", "label": "THỜI GIAN" },
+      { "id": "thung", "type": "crate", "at": "giua", "label": "CẢ XƯỞNG", "show": false }
+    ],
+    "intro": [
+      { "do": "caption", "text": "Sau trận mưa lớn, vài máy trong xưởng bị hỏng. Hỏng máy nào, hỏng ra sao, chỉ biết khi mở ra xem." },
+      { "do": "move", "actor": "sau", "to": "truoc-4", "text": "Cô Sáu tới." },
+      { "do": "say", "actor": "sau", "text": "Đi sửa chỗ không hỏng là tôi càu nhàu đấy nhé!", "mood": "angry" },
+      { "do": "say", "actor": "nam", "text": "Giao đúng máy là tôi sửa. Máy nào sửa riêng máy đó, không ai vướng ai.", "mood": "normal" },
+      { "do": "caption", "text": "Anh Tú cần tổ chức việc sửa chữa." }
+    ]
+  },
+  "decision": { "prompt": "Anh Tú nên tổ chức việc sửa chữa thế nào?" },
+  "options": [
+    {
+      "optId": "a", "outcome": "ok",
+      "label": "Anh Tú đi xem từng máy trước, đánh dấu máy hỏng, rồi giao mỗi máy hỏng cho một thợ sửa cùng lúc.",
+      "clip": [
+        { "do": "move", "actor": "tu", "to": "truoc-3", "text": "Anh Tú đi kiểm từng máy." },
+        { "do": "show", "prop": "s3", "state": "broken", "text": "Máy 3 hỏng." },
+        { "do": "move", "actor": "tu", "to": "truoc-4" },
+        { "do": "show", "prop": "s4", "state": "broken", "text": "Máy 4 cũng hỏng." },
+        { "do": "show", "prop": "the3" },
+        { "do": "show", "prop": "the4" },
+        { "do": "say", "actor": "tu", "text": "Hỏng máy 3 và máy 4. Chú Năm lo máy 3, cô Sáu lo máy 4, làm cùng lúc.", "mood": "happy" },
+        { "do": "move", "actor": "nam", "to": "truoc-3" },
+        { "do": "move", "actor": "tu", "to": "truoc-2" },
+        { "do": "show", "prop": "s3", "state": "fixed" },
+        { "do": "show", "prop": "s4", "state": "fixed" },
+        { "do": "show", "prop": "dh", "state": "low" },
+        { "do": "flash", "target": "s4", "kind": "ok", "text": "Mỗi máy hỏng có đúng một người sửa, song song." },
+        { "do": "say", "actor": "sau", "text": "Đúng việc, đúng chỗ, xong sớm!", "mood": "happy" },
+        { "do": "caption", "text": "Kết quả: việc con chỉ biết sau khi xem, nên cần một bước điều phối xem trước rồi chia; các máy sửa độc lập nên làm song song được." }
+      ]
+    },
+    {
+      "optId": "b", "outcome": "miss",
+      "label": "Chưa cần xem máy: chia sẵn xưởng làm hai nửa, Chú Năm lo nửa trái, Cô Sáu lo nửa phải.",
+      "clip": [
+        { "do": "say", "actor": "tu", "text": "Khỏi xem. Chú Năm lo nửa trái, cô Sáu lo nửa phải!", "mood": "smug" },
+        { "do": "move", "actor": "nam", "to": "truoc-1" },
+        { "do": "move", "actor": "sau", "to": "truoc-3" },
+        { "do": "show", "prop": "s3", "state": "broken", "text": "Hóa ra máy 3 và máy 4 hỏng, đều nằm ở nửa phải." },
+        { "do": "show", "prop": "s4", "state": "broken" },
+        { "do": "say", "actor": "nam", "text": "Nửa trái của tôi có hỏng gì đâu...", "mood": "normal" },
+        { "do": "say", "actor": "sau", "text": "Một mình tôi hai máy à?!", "mood": "panic" },
+        { "do": "show", "prop": "dh", "state": "high" },
+        { "do": "flash", "target": "sau", "kind": "miss", "text": "Chia việc trước khi biết việc, nên lệch." },
+        { "do": "caption", "text": "Kết quả: chia sẵn theo khu (sectioning) chỉ hợp khi việc con biết trước. Ở đây một người ngồi chơi, một người quá tải." }
+      ]
+    },
+    {
+      "optId": "c", "outcome": "miss",
+      "label": "Một quy trình cố định cho cả xưởng: kiểm, sửa, thử, báo cáo; Chú Năm làm lần lượt từng máy từ đầu tới cuối.",
+      "clip": [
+        { "do": "say", "actor": "tu", "text": "Quy trình 4 bước cho toàn xưởng. Chú Năm làm lần lượt từ máy 1.", "mood": "normal" },
+        { "do": "move", "actor": "nam", "to": "truoc-1", "text": "Chú Năm tháo cả máy 1 dù nó không hỏng." },
+        { "do": "move", "actor": "nam", "to": "truoc-2" },
+        { "do": "move", "actor": "nam", "to": "truoc-3" },
+        { "do": "show", "prop": "s3", "state": "fixed" },
+        { "do": "move", "actor": "nam", "to": "truoc-4" },
+        { "do": "show", "prop": "s4", "state": "fixed" },
+        { "do": "show", "prop": "dh", "state": "high", "text": "Mất gần cả ngày." },
+        { "do": "say", "actor": "sau", "text": "Tôi ngồi chơi cả buổi, còn máy lành cũng bị tháo ra!", "mood": "angry" },
+        { "do": "flash", "target": "nam", "kind": "miss", "text": "Có quy trình nhưng không hợp với việc." },
+        { "do": "caption", "text": "Kết quả: chuỗi bước cố định không thích nghi với số máy hỏng chỉ biết khi xem, lại dồn mọi máy vào một người." }
+      ]
+    },
+    {
+      "optId": "d", "outcome": "waste",
+      "label": "Đóng cả xưởng vào một thùng hàng khổng lồ, chở đi sửa một lần cho xong.",
+      "clip": [
+        { "do": "say", "actor": "tu", "text": "Đóng hết vào một thùng, chở đi sửa một lượt!", "mood": "happy" },
+        { "do": "hide", "prop": "s1", "text": "Cả bốn máy bị đóng thùng." },
+        { "do": "hide", "prop": "s2" },
+        { "do": "hide", "prop": "s3" },
+        { "do": "hide", "prop": "s4" },
+        { "do": "show", "prop": "thung" },
+        { "do": "show", "prop": "dh", "state": "wild" },
+        { "do": "say", "actor": "nam", "text": "Thùng nặng quá, mà mở ra tôi cũng chẳng biết máy nào hỏng!", "mood": "panic" },
+        { "do": "flash", "target": "thung", "kind": "waste", "text": "Làm to hơn: tốn kém, khó kiểm soát." },
+        { "do": "caption", "text": "Kết quả: nhồi tất cả vào một lần thì tốn kém, chậm, khó kiểm tra từng phần, và bỏ lỡ việc các máy sửa độc lập được." }
+      ]
+    }
+  ],
+  "mapping": [
+    { "physical": "Anh Tú xem máy rồi chia việc", "tech": "Orchestrator (lượt điều phối)", "note": "Quyết định danh sách việc con lúc chạy." },
+    { "physical": "Chú Năm, Cô Sáu", "tech": "Worker", "note": "Mỗi worker nhận một việc con độc lập." },
+    { "physical": "Máy hỏng chỉ biết khi mở ra xem", "tech": "File cần sửa chỉ biết sau khi xem mã", "note": "Dấu hiệu chọn orchestrator-workers." },
+    { "physical": "Chia sẵn nửa trái, nửa phải", "tech": "Parallelization dạng sectioning", "note": "Chỉ hợp khi việc con biết trước." },
+    { "physical": "Một quy trình cho cả xưởng", "tech": "Prompt chaining cố định", "note": "Không thích nghi số việc lúc chạy." },
+    { "physical": "Đóng thùng cả xưởng", "tech": "Nhồi cả kho mã vào một lượt 1M token", "note": "Làm to hơn." }
+  ],
+  "breaks": [
+    "Thợ thật có thể tự gọi nhau giúp; worker thường chỉ nhận đúng phần việc được giao và trả kết quả về cho bên điều phối.",
+    "Anh Tú đi xem máy gần như miễn phí; lượt điều phối thật cũng tốn token, nên chỉ đáng dùng khi việc con thực sự chỉ biết lúc chạy."
+  ]
+}

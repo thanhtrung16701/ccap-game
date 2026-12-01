@@ -1,0 +1,8 @@
+[
+  {"id": "P1", "name": "Đơn giản nhất mà đủ", "text": "Workflow trước agent, một lượt gọi trước nhiều lượt. Chỉ thêm phức tạp khi eval chứng minh cần."},
+  {"id": "P2", "name": "Xác định trước, làm sau", "text": "Câu \"BEFORE\" luôn chọn bước Define / Identify / Outline / Reproduce. Triển khai, viết tài liệu, khuyến nghị là bước sau."},
+  {"id": "P3", "name": "Chẩn đoán trước khi sửa", "text": "Lỗi mới xuất hiện: tái hiện, cô lập một biến, so với bản tốt gần nhất. Không retry, cài lại hay đổi model khi chưa biết nguyên nhân."},
+  {"id": "P4", "name": "Nhiều lớp, đúng tầng", "text": "Prompt + kiểm tra lúc chạy + schema + con người. Kiểm soát đặt ở tầng sớm nhất: RBAC ở tầng truy xuất, allow-list ở tầng điều phối, chính sách ở managed settings."},
+  {"id": "P5", "name": "Con người ở quyết định tác động lớn", "text": "Tiền, sức khỏe, tuyển dụng, pháp lý: người duyệt trước hành động, lấy mẫu theo rủi ro, log kiểm toán, có người chịu trách nhiệm."},
+  {"id": "P6", "name": "Đo bằng dữ liệu, không bằng cảm giác", "text": "Eval trên dữ liệu đại diện, tập test giữ riêng, metric khớp mục tiêu. Tỉ lệ chấp nhận, số dòng code, \"khớp với chuyên viên\" chỉ là proxy."}
+]

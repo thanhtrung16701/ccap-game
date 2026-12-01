@@ -1,0 +1,25 @@
+{
+  "id": "d4-lab",
+  "kind": "lab",
+  "domain": "D4",
+  "title": "Phòng thí nghiệm eval",
+  "blurb": "Chỉnh prompt nhiều vòng, đo trên tập dev, tập giữ riêng và bộ hồi quy, rồi chọn bản ra mắt.",
+  "src": "D4 · Cốt lõi (Tập test giữ riêng, Kiểm thử hồi quy) + Quy tắc quyết định",
+  "refQ": [152, 34, 128, 48],
+  "brief": "Bạn chỉnh prompt phân loại khiếu nại của Hạc Giấy qua nhiều phiên bản. Mỗi lần đổi, điểm trên tập dev (200 câu) hiện ngay. Tập giữ riêng (200 câu) được niêm phong: mở ra là biết chất lượng thật, nhưng mở nhiều lần để chọn thì nó không còn “giữ riêng” nữa. Bộ hồi quy 20 ca tham chiếu cho biết thay đổi có làm hỏng thứ đang chạy tốt không. Chọn một phiên bản để ra mắt.",
+  "principle": "P6",
+  "lesson": "Điểm dev tăng chưa chắc chất lượng thật tăng. Chọn bản cuối bằng tập giữ riêng chưa từng dùng để chỉnh, chạy hồi quy trước khi ra mắt, và giữ đúng ràng buộc đã nêu (ở đây là ngân sách).",
+  "relatedCases": ["d4-heldout-001", "d4-regression-001"],
+  "base": {"dev": 78, "held": 77, "cost": 1.0},
+  "budget": 1.5,
+  "regressionSize": 20,
+  "metaphor": "Lớp buổi tối: tập dev là đề ôn bé Bi luyện hằng ngày, tập giữ riêng là đề niêm phong, bộ hồi quy là bộ đề tổng hợp các bài Bi đã làm tốt.",
+  "tweaks": [
+    {"id": "defs", "name": "Viết định nghĩa rõ cho từng nhãn", "life": "Giảng lại cho Bi định nghĩa từng loại bài", "dev": 6, "held": 6, "cost": 0.05},
+    {"id": "edge", "name": "Thêm ví dụ ca biên từ phân bố thật, nhiều khu vực", "life": "Cho Bi làm đề của nhiều trường khác nhau", "dev": 3, "held": 5, "cost": 0.1},
+    {"id": "format", "name": "Mô tả định dạng đầu ra rõ ràng", "life": "Dặn Bi trình bày bài theo mẫu", "dev": 2, "held": 2, "cost": 0},
+    {"id": "patch", "name": "Thêm quy tắc vá riêng cho từng câu dev đang sai", "life": "Dạy mẹo riêng cho đúng từng câu Bi làm sai trong đề ôn", "dev": 9, "held": -2, "cost": 0.05, "breaks": ["r07", "r12", "r15"], "trap": "T10", "note": "Vá theo từng câu của tập dev là học tủ: dev tăng, giữ riêng giảm, và các quy tắc vá đá nhau làm hỏng 3 ca hồi quy."},
+    {"id": "memorize", "name": "Dán 30 câu dev kèm đáp án vào prompt làm ví dụ", "life": "Cho Bi học thuộc đáp án 30 câu đề ôn", "dev": 12, "held": 0, "cost": 0.4, "trap": "T10", "note": "Đưa chính tập dev vào prompt thì điểm dev không còn đo được gì: tăng 12 điểm mà chất lượng thật không đổi."},
+    {"id": "bigger", "name": "Đổi sang model lớn nhất", "life": "Thuê gia sư đắt nhất thị trấn", "dev": 3, "held": 3, "cost": 1.2, "trap": "T2", "note": "Có cải thiện nhưng chi phí vượt ngân sách đã nêu; cấu trúc prompt mới là đòn bẩy rẻ hơn."}
+  ]
+}

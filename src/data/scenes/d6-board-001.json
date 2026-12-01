@@ -1,0 +1,89 @@
+{
+  "case": "d6-board-001",
+  "title": "Hai mươi phút trước hội đồng",
+  "place": "phong-hop",
+  "cast": ["kiet", "dai", "lien", "vy"],
+  "alt": "Phòng họp hội đồng. Ông Đại, bà Liên và chị Vy ngồi sau bàn họp. Anh Kiệt đứng cạnh bảng trắng để trình bày kết quả thí điểm trợ lý xử lý hồ sơ bồi thường.",
+  "setup": {
+    "actors": [
+      { "id": "dai", "at": "ghe-1", "mood": "normal" },
+      { "id": "lien", "at": "ghe-2", "mood": "normal" },
+      { "id": "vy", "at": "ghe-3", "mood": "normal" },
+      { "id": "kiet", "at": "dien-gia", "mood": "happy" }
+    ],
+    "props": [
+      { "id": "bang", "type": "whiteboard", "at": "bang-trang", "label": "" },
+      { "id": "ban", "type": "table", "at": "ban-hop" },
+      { "id": "bao-cao", "type": "stack", "at": "tren-ban-2", "show": false }
+    ],
+    "intro": [
+      { "do": "caption", "text": "Phòng họp hội đồng, 20 phút. Anh Kiệt trình bày kết quả thí điểm trợ lý xử lý hồ sơ bồi thường." },
+      { "do": "say", "actor": "dai", "text": "Tôi cần biết: có đáng tiền không?", "mood": "normal" },
+      { "do": "say", "actor": "lien", "text": "Tôi cần biết: rủi ro ở đâu?", "mood": "normal" },
+      { "do": "say", "actor": "vy", "text": "Tôi cần biết: mở rộng ra toàn công ty thì hệ thống có chịu nổi không?", "mood": "normal" },
+      { "do": "caption", "text": "Hội đồng phải quyết định có mở rộng hay không. Anh Kiệt mở đầu thế nào?" }
+    ]
+  },
+  "decision": { "prompt": "Anh Kiệt nên mở đầu bài trình bày thế nào?" },
+  "options": [
+    {
+      "optId": "a", "outcome": "ok",
+      "label": "Nói ngay việc hội đồng cần quyết và khuyến nghị của mình, rồi trả lời lần lượt mối quan tâm của từng người.",
+      "clip": [
+        { "do": "show", "prop": "bang", "label": "CẦN QUYẾT: mở rộng?|Khuyến nghị: 2 giai đoạn|Chi phí·Pháp lý·Vận hành" },
+        { "do": "say", "actor": "kiet", "text": "Hôm nay xin hội đồng quyết một việc: có mở rộng không. Khuyến nghị của em: mở rộng theo hai giai đoạn.", "mood": "normal" },
+        { "do": "say", "actor": "kiet", "text": "Anh Đại: chi phí và lợi ích. Chị Liên: rủi ro pháp lý và cách kiểm soát. Chị Vy: tích hợp và vận hành.", "mood": "happy" },
+        { "do": "say", "actor": "lien", "text": "Rủi ro có nêu, có người chịu trách nhiệm. Được.", "mood": "normal" },
+        { "do": "flash", "target": "bang", "kind": "ok", "text": "Quyết định rõ, ai cũng thấy mối quan tâm của mình." },
+        { "do": "say", "actor": "dai", "text": "Mười lăm phút đã chốt. Duyệt giai đoạn một!", "mood": "happy" },
+        { "do": "caption", "text": "Kết quả: lãnh đạo đọc để ra quyết định. Nêu quyết định trước, rồi kết quả kinh doanh, đánh đổi và rủi ro theo đúng người nghe." }
+      ]
+    },
+    {
+      "optId": "b", "outcome": "miss",
+      "label": "Vẽ sơ đồ kiến trúc và luồng xử lý chi tiết lên bảng trước để mọi người hiểu hệ thống chạy thế nào.",
+      "clip": [
+        { "do": "show", "prop": "bang", "label": "API → Hàng đợi → Worker|→ Claude → CSDL|(sequence diagram)" },
+        { "do": "say", "actor": "kiet", "text": "Đầu tiên, yêu cầu đi qua API gateway, vào hàng đợi, rồi worker gọi model...", "mood": "happy" },
+        { "do": "say", "actor": "dai", "text": "Rốt cuộc tôi cần quyết cái gì?", "mood": "angry" },
+        { "do": "say", "actor": "vy", "text": "Sơ đồ này đưa đội triển khai đọc thì hợp.", "mood": "normal" },
+        { "do": "flash", "target": "bang", "kind": "miss", "text": "Đúng tài liệu, sai người đọc." },
+        { "do": "caption", "text": "Kết quả: sơ đồ chi tiết dành cho đội triển khai. Hội đồng mất thời gian mà chưa biết mình cần quyết gì." }
+      ]
+    },
+    {
+      "optId": "c", "outcome": "miss",
+      "label": "Đặt lên bàn bản báo cáo 40 trang đầy đủ số liệu, rồi để hội đồng hỏi đáp tự do.",
+      "clip": [
+        { "do": "show", "prop": "bao-cao", "text": "Bản báo cáo 40 trang đặt lên bàn." },
+        { "do": "say", "actor": "kiet", "text": "Mời hội đồng xem báo cáo, mình hỏi đáp tự do ạ!", "mood": "happy" },
+        { "do": "say", "actor": "lien", "text": "40 trang trong 20 phút?", "mood": "angry" },
+        { "do": "say", "actor": "dai", "text": "Hết giờ rồi mà chưa ai biết hôm nay cần quyết gì.", "mood": "panic" },
+        { "do": "flash", "target": "bao-cao", "kind": "miss", "text": "Đầy đủ nhưng không dẫn tới quyết định." },
+        { "do": "caption", "text": "Kết quả: tài liệu đầy đủ không thay được một mở đầu nêu rõ quyết định và khuyến nghị." }
+      ]
+    },
+    {
+      "optId": "d", "outcome": "miss",
+      "label": "Chỉ nói lợi ích và các con số đẹp, tránh nhắc rủi ro để hội đồng không do dự.",
+      "clip": [
+        { "do": "show", "prop": "bang", "label": "LỢI ÍCH|Nhanh hơn 4 lần|Tiết kiệm 30%" },
+        { "do": "say", "actor": "kiet", "text": "Toàn tin vui thôi ạ!", "mood": "smug" },
+        { "do": "say", "actor": "lien", "text": "Còn rủi ro pháp lý? Dữ liệu sức khỏe của khách hàng thì sao?", "mood": "angry" },
+        { "do": "say", "actor": "dai", "text": "Không nghe rủi ro thì tôi không dám ký.", "mood": "angry" },
+        { "do": "flash", "target": "lien", "kind": "miss", "text": "Giấu rủi ro thì hội đồng không quyết được." },
+        { "do": "caption", "text": "Kết quả: hội đồng có trách nhiệm quản trị; giấu rủi ro chỉ khiến họ không tin và không quyết." }
+      ]
+    }
+  ],
+  "mapping": [
+    { "physical": "Ông Đại, bà Liên, chị Vy", "tech": "CFO, pháp chế, CIO", "note": "Mỗi người một mối quan tâm." },
+    { "physical": "Câu mở đầu của anh Kiệt", "tech": "Tóm tắt cho lãnh đạo", "note": "Quyết định, kết quả kinh doanh, đánh đổi, rủi ro." },
+    { "physical": "Sơ đồ chi tiết trên bảng", "tech": "Tài liệu cho đội triển khai", "note": "Đúng nội dung, sai người đọc." },
+    { "physical": "Báo cáo 40 trang", "tech": "Thông tin đầy đủ nhưng thiếu trọng tâm", "note": "Không dẫn tới quyết định." }
+  ],
+  "breaks": [
+    "Trong cảnh này hội đồng nói ra ngay mình cần gì; ngoài đời bạn phải tự tìm hiểu mối quan tâm của từng người trước buổi họp.",
+    "Nêu quyết định trước không có nghĩa bỏ chi tiết: tài liệu kỹ thuật vẫn cần, chỉ là cho đúng người đọc khác."
+  ]
+}

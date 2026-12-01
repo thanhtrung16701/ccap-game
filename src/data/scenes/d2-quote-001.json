@@ -1,0 +1,83 @@
+{
+  "case": "d2-quote-001",
+  "title": "Bác Thông và Điều 14.3",
+  "place": "phong-doc",
+  "cast": ["thong", "lien"],
+  "alt": "Phòng đọc thuê. Bác Thông ngồi sau bàn, trước mặt là cuốn hợp đồng dày đang mở. Bà Liên đứng cạnh bàn, tay cầm câu hỏi.",
+  "setup": {
+    "actors": [
+      {"id": "thong", "at": "nguoi-doc", "mood": "smug"},
+      {"id": "lien", "at": "khach", "mood": "normal", "dir": -1}
+    ],
+    "props": [
+      {"id": "ban", "type": "table", "at": "ban-doc"},
+      {"id": "hd", "type": "binder", "at": "ban-trai", "state": "open"},
+      {"id": "giay", "type": "papers", "at": "ban-phai", "show": false},
+      {"id": "nhac", "type": "note", "at": "ban-phai", "state": "red", "show": false},
+      {"id": "dh", "type": "meter", "at": "dong-ho", "state": "low", "label": "TIỀN THUÊ", "show": false}
+    ],
+    "intro": [
+      {"do": "caption", "text": "Phòng đọc thuê. Bà Liên nhờ bác Thông đọc hợp đồng thuê kho dài 60 trang."},
+      {"do": "say", "actor": "lien", "text": "Bên thuê có được cho thuê lại không, thưa bác?", "mood": "normal"},
+      {"do": "say", "actor": "thong", "text": "Theo Điều 14.3 thì được nhé!", "mood": "smug"},
+      {"do": "say", "actor": "lien", "text": "Hợp đồng này làm gì có Điều 14.3?", "mood": "angry"},
+      {"do": "caption", "text": "Bác Thông đọc nhanh, nhưng thỉnh thoảng viện dẫn điều khoản không có thật."}
+    ]
+  },
+  "decision": {"prompt": "Bà Liên nên dặn bác Thông làm việc thế nào?"},
+  "options": [
+    {
+      "optId": "a", "outcome": "ok",
+      "label": "Dặn bác Thông chép nguyên văn những đoạn liên quan ra giấy trước, rồi chỉ kết luận dựa trên đoạn đã chép; không tìm thấy thì nói không có.",
+      "clip": [
+        {"do": "show", "prop": "giay", "text": "Bác Thông chép nguyên văn ba đoạn liên quan."},
+        {"do": "say", "actor": "thong", "text": "Đoạn chép có Điều 14.1 và 14.2... không có 14.3. Về cho thuê lại, hợp đồng không nói gì.", "mood": "normal"},
+        {"do": "say", "actor": "lien", "text": "Câu trả lời “không có” còn quý hơn một điều khoản bịa.", "mood": "happy"},
+        {"do": "flash", "target": "giay", "kind": "ok", "text": "Kết luận bám vào đoạn chép thật."},
+        {"do": "caption", "text": "Kết quả: trích nguyên văn trước, phân tích sau. Thứ gì không có trong đoạn trích thì không được nêu."}
+      ]
+    },
+    {
+      "optId": "b", "outcome": "waste",
+      "label": "Thuê phòng đọc rộng gấp đôi và đưa thêm giấy để bác Thông viết dài hơn.",
+      "clip": [
+        {"do": "show", "prop": "dh", "state": "wild", "text": "Tiền thuê phòng tăng gấp đôi."},
+        {"do": "say", "actor": "thong", "text": "Rộng rãi quá! Theo Điều 14.3, và cả Điều 14.4 nữa...", "mood": "smug"},
+        {"do": "say", "actor": "lien", "text": "Giờ bịa hai điều thay vì một!", "mood": "panic"},
+        {"do": "flash", "target": "dh", "kind": "waste", "text": "Chỗ rộng hơn, bịa vẫn bịa."},
+        {"do": "caption", "text": "Kết quả: hợp đồng vốn đã vừa bàn; lỗi nằm ở cách làm việc, không ở chỗ ngồi."}
+      ]
+    },
+    {
+      "optId": "c", "outcome": "miss",
+      "label": "Bảo bác Thông bình tĩnh, đọc chậm và đều giọng hơn.",
+      "clip": [
+        {"do": "say", "actor": "thong", "text": "Theo... Điều... mười bốn... chấm ba...", "mood": "normal"},
+        {"do": "say", "actor": "lien", "text": "Đọc chậm thì vẫn là Điều 14.3 không có thật!", "mood": "angry"},
+        {"do": "flash", "target": "thong", "kind": "miss", "text": "Bình tĩnh không phải là bám vào văn bản."},
+        {"do": "caption", "text": "Kết quả: đọc đều hơn không làm câu trả lời bám nguồn hơn. Temperature không phải cơ chế bám nguồn, và đã bị loại khỏi API."}
+      ]
+    },
+    {
+      "optId": "d", "outcome": "half",
+      "label": "Dán tờ giấy đỏ lên bàn: “Tuyệt đối không được bịa!”.",
+      "clip": [
+        {"do": "show", "prop": "nhac", "text": "Tờ giấy đỏ được dán lên bàn."},
+        {"do": "say", "actor": "thong", "text": "Bác có bịa đâu, bác nhớ rõ ràng là Điều 14.3 mà!", "mood": "smug"},
+        {"do": "flash", "target": "nhac", "kind": "half", "text": "Đúng ý, nhưng thiếu cách làm."},
+        {"do": "caption", "text": "Kết quả: lời dặn đúng hướng nhưng không đổi cách làm việc. Phải có bước buộc chép đoạn gốc trước khi kết luận."}
+      ]
+    }
+  ],
+  "mapping": [
+    {"physical": "Bác Thông đọc hợp đồng", "tech": "Claude phân tích tài liệu dài"},
+    {"physical": "Chép nguyên văn ra giấy trước", "tech": "Trích nguyên văn vào thẻ trước khi phân tích"},
+    {"physical": "Điều 14.3 không có thật", "tech": "Trích dẫn bịa"},
+    {"physical": "Phòng rộng gấp đôi", "tech": "Model context lớn hơn, max_tokens cao hơn"},
+    {"physical": "Đọc chậm, đều giọng", "tech": "Temperature"}
+  ],
+  "breaks": [
+    "Bác Thông bịa vì nhớ nhầm; model không “nhớ” hợp đồng mà sinh ra chữ có vẻ hợp lý, nên cần bước trích đoạn để kiểm được.",
+    "Trích nguyên văn giảm mạnh việc bịa nhưng không xóa hẳn; khi cần chính xác cao vẫn nên có bước kiểm chứng trích dẫn."
+  ]
+}

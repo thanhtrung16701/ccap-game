@@ -1,0 +1,233 @@
+[
+  {
+    "id": "d4-heldout-001",
+    "title": "96% sau 9 vòng chỉnh",
+    "domain": "D4",
+    "src": "D4 · Quy tắc quyết định · Chỉnh nhiều vòng trên cùng tập dev",
+    "refQ": [
+      152
+    ],
+    "difficulty": 1,
+    "stem": "Đội chỉnh prompt phân loại khiếu nại qua 9 vòng. Mỗi vòng chạy trên cùng tập dev 200 ví dụ rồi sửa prompt cho các ca sai. Độ chính xác trên tập dev tăng từ 81% lên 96%. Trưởng nhóm định đưa con số 96% vào báo cáo xin duyệt ra mắt.",
+    "question": "Cần làm gì TRƯỚC khi báo cáo độ chính xác để xin duyệt?",
+    "signals": [
+      "9 vòng",
+      "cùng tập dev 200 ví dụ",
+      "TRƯỚC khi báo cáo"
+    ],
+    "pick": 1,
+    "options": [
+      {
+        "id": "a",
+        "correct": true,
+        "principle": "P6",
+        "text": "Chạy prompt bản cuối trên một tập test giữ riêng, đại diện cho dữ liệu thật và chưa từng dùng để chỉnh, rồi báo con số đó.",
+        "why": "Sau 9 vòng chỉnh, prompt đã khớp với chính 200 ví dụ dev. Chỉ tập chưa từng dùng để chỉnh mới cho biết chất lượng thật."
+      },
+      {
+        "id": "b",
+        "trap": "T2",
+        "text": "Mở rộng tập dev lên 500 ví dụ và chỉnh thêm vài vòng cho tới khi đạt 98%.",
+        "why": "Làm to hơn mà vẫn đo trên dữ liệu dùng để chỉnh. Con số càng cao càng dễ là quá khớp."
+      },
+      {
+        "id": "c",
+        "trap": "T10",
+        "text": "Báo con số 96% kèm ghi chú rằng nó được đo trên tập dev.",
+        "why": "Minh bạch là tốt nhưng chưa đủ: người duyệt vẫn không có bằng chứng về chất lượng thật. Chữa triệu chứng, không chữa gốc."
+      },
+      {
+        "id": "d",
+        "trap": "T2",
+        "text": "Chuyển sang model lớn hơn để bảo đảm độ chính xác giữ được khi ra mắt.",
+        "why": "Đổi model không trả lời câu hỏi đo lường và lại làm con số 96% mất giá trị vì đã đổi một biến."
+      }
+    ],
+    "lesson": "Chọn bản cuối và báo cáo trên tập test giữ riêng; điểm trên tập dev đã chỉnh không phải bằng chứng."
+  },
+  {
+    "id": "d4-regression-001",
+    "title": "Sửa chỗ này, hỏng chỗ kia",
+    "domain": "D4",
+    "src": "D4 · Quy tắc quyết định · Sau khi sửa prompt template, các ca từng đạt giờ trượt",
+    "refQ": [
+      34
+    ],
+    "difficulty": 1,
+    "stem": "Đội sửa prompt template của trợ lý tóm tắt hợp đồng để xử lý tốt hơn hợp đồng thuê kho. Bản sửa chạy tốt trên 15 hợp đồng thuê kho mới và được phát hành. Một tuần sau, pháp chế báo nhiều bản tóm tắt hợp đồng lao động, trước đây vẫn đạt, nay thiếu điều khoản chấm dứt.",
+    "question": "Thực hành nào lẽ ra đã phát hiện lỗi này trước khi phát hành?",
+    "signals": [
+      "15 hợp đồng thuê kho mới",
+      "trước đây vẫn đạt",
+      "trước khi phát hành"
+    ],
+    "pick": 1,
+    "options": [
+      {
+        "id": "a",
+        "correct": true,
+        "principle": "P6",
+        "text": "Mỗi lần đổi prompt, chạy kiểm thử hồi quy trên một tập tham chiếu ổn định gồm mọi loại hợp đồng, ghi điểm theo phiên bản.",
+        "why": "Tập tham chiếu có cả hợp đồng lao động sẽ cho thấy điểm tụt ngay khi so với phiên bản trước, trước khi tới tay người dùng."
+      },
+      {
+        "id": "b",
+        "trap": "T10",
+        "text": "Kiểm tra kỹ hơn trên hợp đồng thuê kho, thêm 15 hợp đồng thuê kho nữa trước khi phát hành.",
+        "why": "Đo kỹ hơn nhưng đo sai chỗ: lỗi nằm ở loại hợp đồng không được kiểm."
+      },
+      {
+        "id": "c",
+        "trap": "T7",
+        "text": "Hễ có phàn nàn thì rollback ngay về template cũ.",
+        "why": "Phản ứng sau khi lỗi đã tới tay người dùng, và chưa chẩn đoán gì; không giúp phát hiện trước khi phát hành."
+      },
+      {
+        "id": "d",
+        "trap": "T2",
+        "text": "Dùng model mạnh nhất để bản sửa không làm hỏng các loại hợp đồng khác.",
+        "why": "Làm to hơn không thay được việc đo: không có tập tham chiếu thì vẫn không biết có hồi quy hay không."
+      }
+    ],
+    "lesson": "Đổi prompt hoặc model là chạy lại tập tham chiếu ổn định, so điểm với phiên bản trước."
+  },
+  {
+    "id": "d4-diagnose-001",
+    "title": "JSON hỏng sau bảo trì",
+    "domain": "D4",
+    "src": "D4 · Quy tắc quyết định · JSON lỗi sau bảo trì",
+    "refQ": [
+      31
+    ],
+    "difficulty": 2,
+    "stem": "Sau đợt bảo trì cuối tuần, gồm cập nhật prompt template và nâng cấp thư viện gọi API, khoảng 15% đầu ra của pipeline trích xuất trả về JSON không hợp lệ. Trước đợt bảo trì, tỉ lệ lỗi gần như bằng 0. Chưa ai biết thay đổi nào gây ra lỗi.",
+    "question": "Bước đầu tiên nên làm là gì?",
+    "signals": [
+      "Sau đợt bảo trì",
+      "khoảng 15%",
+      "Chưa ai biết thay đổi nào gây ra lỗi"
+    ],
+    "pick": 1,
+    "options": [
+      {
+        "id": "a",
+        "text": "So với phiên bản tốt gần nhất: chạy lại các yêu cầu cũ trên cả hai phiên bản, xem đầu ra thô, đổi từng thay đổi một để cô lập nguyên nhân.",
+        "why": "Chẩn đoán trước khi sửa: tái hiện, cô lập một biến, so với bản tốt gần nhất. Biết nguyên nhân rồi mới sửa đúng chỗ.",
+        "correct": true,
+        "principle": "P3"
+      },
+      {
+        "id": "b",
+        "text": "Rollback ngay toàn bộ đợt bảo trì rồi tính sau.",
+        "why": "Hành động trước khi chẩn đoán: có thể mất cả bản vá tốt trong đợt, và vẫn không biết nguyên nhân để lần sau tránh.",
+        "trap": "T7"
+      },
+      {
+        "id": "c",
+        "text": "Thêm bước tự động sửa JSON hỏng ở cuối pipeline.",
+        "why": "Chữa triệu chứng: JSON được vá nhưng nguyên nhân còn nguyên, và dữ liệu sai bên trong JSON vẫn lọt qua.",
+        "trap": "T10"
+      },
+      {
+        "id": "d",
+        "text": "Chuyển sang model mạnh hơn để giảm lỗi định dạng.",
+        "why": "Đổi model khi chưa biết nguyên nhân: thêm một biến mới, tốn hơn, trong khi lỗi có thể nằm ở template hoặc thư viện.",
+        "trap": "T7"
+      }
+    ],
+    "lesson": "Lỗi mới sau thay đổi: so với bản tốt gần nhất, chạy lại yêu cầu cũ, xem đầu ra thô, cô lập từng biến."
+  },
+  {
+    "id": "d4-smart-001",
+    "title": "“Ngắn gọn và hữu ích” là bao nhiêu?",
+    "domain": "D4",
+    "src": "D4 · Quy tắc quyết định · “Ngắn gọn và hữu ích” → viết lại theo SMART",
+    "refQ": [
+      147,
+      151
+    ],
+    "difficulty": 1,
+    "stem": "Tiêu chí thành công của trợ lý tóm tắt hồ sơ đang ghi: “Bản tóm tắt phải ngắn gọn và hữu ích.” Đội cần viết lại tiêu chí này để dùng trong eval trước khi ra mắt.",
+    "question": "Tiêu chí viết lại nào tốt nhất?",
+    "signals": [
+      "ngắn gọn và hữu ích",
+      "dùng trong eval"
+    ],
+    "pick": 1,
+    "options": [
+      {
+        "id": "a",
+        "text": "Điểm trung bình đạt ít nhất 4/5 theo rubric chi tiết (đủ ý chính, đúng số liệu, dưới 150 từ), chấm trên 500 mẫu đại diện.",
+        "why": "Cụ thể, đo được, khả thi và liên quan: rubric nói rõ “hữu ích” là gì, có ngưỡng, có cỡ mẫu đại diện.",
+        "correct": true,
+        "principle": "P6"
+      },
+      {
+        "id": "b",
+        "text": "Bản tóm tắt phải chính xác 100% ở mọi hồ sơ.",
+        "why": "Tuyệt đối hóa: 100% không khả thi, và câu này cũng không nói gì về “ngắn gọn” hay “hữu ích”.",
+        "trap": "T1"
+      },
+      {
+        "id": "c",
+        "text": "Người dùng cảm thấy bản tóm tắt ngắn gọn và hữu ích.",
+        "why": "Vẫn mơ hồ: không có thang đo, ngưỡng hay cỡ mẫu. Chỉ là viết lại câu cũ bằng chữ khác.",
+        "trap": "T10"
+      },
+      {
+        "id": "d",
+        "text": "Độ dài trung bình của bản tóm tắt dưới 100 từ.",
+        "why": "Đo được nhưng chỉ đo “ngắn”, bỏ hẳn “hữu ích”. Một bản tóm tắt rỗng cũng đạt.",
+        "trap": "T10"
+      }
+    ],
+    "lesson": "Tiêu chí thành công phải cụ thể, đo được, khả thi, liên quan. Ví dụ: từ 4/5 theo rubric trên 500 mẫu."
+  },
+  {
+    "id": "d4-grader-001",
+    "title": "Ai chấm tiêu chí nào?",
+    "domain": "D4",
+    "src": "D4 · Cốt lõi · 3 cách chấm",
+    "refQ": [],
+    "difficulty": 2,
+    "stem": "Đội xây eval cho trợ lý trả lời khiếu nại. Mỗi câu trả lời phải đạt hai tiêu chí: thứ nhất, đúng định dạng JSON với đủ 4 trường bắt buộc; thứ hai, giọng điệu đồng cảm và đúng chính sách xin lỗi của công ty. Bộ eval có 2.000 mẫu và sẽ chạy lại sau mỗi lần đổi prompt.",
+    "question": "Nên chấm hai tiêu chí này thế nào?",
+    "signals": [
+      "đúng định dạng JSON với đủ 4 trường bắt buộc",
+      "giọng điệu đồng cảm",
+      "chạy lại sau mỗi lần đổi prompt"
+    ],
+    "pick": 1,
+    "options": [
+      {
+        "id": "a",
+        "text": "Chấm định dạng bằng code; chấm giọng điệu bằng LLM theo rubric chi tiết, yêu cầu suy luận trước khi cho điểm, dùng model khác model sinh, và đối chiếu với người chấm trên một mẫu nhỏ.",
+        "why": "Quy tắc cứng thì code chấm nhanh và tin cậy; phán đoán có sắc thái thì LLM chấm theo rubric. Đối chiếu với người trên mẫu nhỏ để tin được kết quả LLM chấm.",
+        "correct": true,
+        "principle": "P6"
+      },
+      {
+        "id": "b",
+        "text": "Thuê chuyên viên chấm tay cả hai tiêu chí trên toàn bộ 2.000 mẫu sau mỗi lần đổi prompt.",
+        "why": "Chấm bằng người chậm, đắt, khó lặp lại mỗi lần đổi prompt; quy tắc định dạng thì code chấm tốt hơn. Người nên dùng để kiểm chứng, không chấm toàn bộ.",
+        "trap": "T2"
+      },
+      {
+        "id": "c",
+        "text": "Cho chính model sinh câu trả lời tự chấm cả hai tiêu chí theo thang 1 đến 10.",
+        "why": "Hiểu sai cơ chế: model chấm nên khác model sinh và cần rubric chi tiết; còn định dạng JSON thì code kiểm chính xác hơn.",
+        "trap": "T9"
+      },
+      {
+        "id": "d",
+        "text": "Chấm cả hai bằng code: kiểm JSON, và đếm số lần xuất hiện từ “xin lỗi” để đo giọng đồng cảm.",
+        "why": "Đúng một nửa: code hợp với định dạng, nhưng đếm từ khóa chỉ là proxy cho giọng điệu và rất dễ bị lách.",
+        "trap": "T10"
+      }
+    ],
+    "lesson": "Quy tắc cứng → code chấm. Sắc thái → LLM chấm theo rubric, model khác. Người: kiểm chứng trên mẫu nhỏ, tránh chấm toàn bộ.",
+    "facts": [
+      "eval-grading"
+    ]
+  }
+]

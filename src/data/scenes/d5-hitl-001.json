@@ -1,0 +1,97 @@
+{
+  "case": "d5-hitl-001",
+  "title": "Con dấu trước cửa két",
+  "place": "van-phong",
+  "cast": ["toan", "khang", "thu-rac"],
+  "alt": "Phòng nghiệp vụ tầng 3. Bên trái là cửa két tiền. Anh Khang ngồi sau bàn với cuốn sổ duyệt, cậu Toàn đứng giữa phòng cầm hồ sơ bồi thường.",
+  "setup": {
+    "actors": [
+      {"id": "toan", "at": "truoc-2", "mood": "happy"},
+      {"id": "khang", "at": "sau-ban", "mood": "normal"},
+      {"id": "thu-rac", "at": "ngoai-phai", "mood": "smug", "dir": -1}
+    ],
+    "props": [
+      {"id": "ket", "type": "door", "at": "cua-1", "state": "closed", "label": "KÉT TIỀN"},
+      {"id": "ban", "type": "counter", "at": "ban"},
+      {"id": "hs", "type": "folder", "at": "tren-ban-trai", "state": "open"},
+      {"id": "so", "type": "ledger", "at": "tren-ban-phai", "show": false},
+      {"id": "thu", "type": "letter", "at": "tren-ban-phai", "state": "sealed", "show": false}
+    ],
+    "intro": [
+      {"do": "caption", "text": "Phòng nghiệp vụ tầng 3. Cậu Toàn đọc hồ sơ bồi thường, đề xuất số tiền, rồi tự mở két chi cho khách."},
+      {"do": "say", "actor": "toan", "text": "Tiền ra khỏi két là đi luôn, khỏi đòi lại nhé!", "mood": "happy"},
+      {"do": "say", "actor": "khang", "text": "Ban lãnh đạo muốn có người duyệt ở những khoản lớn. Tôi nên đứng ở đâu đây?", "mood": "normal"},
+      {"do": "caption", "text": "Anh Khang nên đứng ở chỗ nào?"}
+    ]
+  },
+  "decision": {"prompt": "Anh Khang nên đứng duyệt ở đâu?"},
+  "options": [
+    {
+      "optId": "a", "outcome": "ok",
+      "label": "Đứng ngay trước cửa két: cậu Toàn đưa số tiền đề xuất kèm hồ sơ, anh Khang đóng dấu thì két mới mở, lần duyệt nào cũng ghi sổ.",
+      "clip": [
+        {"do": "move", "actor": "khang", "to": "truoc-1", "text": "Anh Khang đứng gác trước cửa két."},
+        {"do": "move", "actor": "thu-rac", "to": "khach", "text": "Gã Thư Rác nộp một hồ sơ bồi thường."},
+        {"do": "say", "actor": "toan", "text": "Hồ sơ này em đề xuất chi 200 triệu ạ!", "mood": "happy"},
+        {"do": "say", "actor": "khang", "text": "Hóa đơn viện phí ghi ngày chủ nhật, mà hôm đó viện đóng cửa? Không duyệt.", "mood": "angry"},
+        {"do": "flash", "target": "ket", "kind": "ok", "text": "Chặn kịp trước khi tiền ra khỏi két."},
+        {"do": "show", "prop": "so", "text": "Quyết định được ghi vào sổ duyệt."},
+        {"do": "mood", "actor": "thu-rac", "mood": "panic"},
+        {"do": "caption", "text": "Kết quả: người duyệt đứng giữa đề xuất và hành động không rút lại được, nên còn kịp chặn. Sổ duyệt dùng cho kiểm toán và để học về sau."}
+      ]
+    },
+    {
+      "optId": "b", "outcome": "late",
+      "label": "Để cậu Toàn chi tiền như cũ, cuối ngày anh Khang xem lại các khoản đã chi.",
+      "clip": [
+        {"do": "move", "actor": "thu-rac", "to": "khach", "text": "Gã Thư Rác nộp một hồ sơ bồi thường."},
+        {"do": "say", "actor": "thu-rac", "text": "Chi cho tôi 200 triệu nhé.", "mood": "smug"},
+        {"do": "move", "actor": "toan", "to": "truoc-1"},
+        {"do": "show", "prop": "ket", "state": "open", "text": "Cậu Toàn mở két chi tiền."},
+        {"do": "move", "actor": "thu-rac", "to": "ngoai-phai", "text": "Gã Thư Rác ôm tiền đi mất."},
+        {"do": "caption", "text": "Cuối ngày."},
+        {"do": "say", "actor": "khang", "text": "Khoản này hóa đơn giả! Nhưng... tiền đi mất rồi.", "mood": "panic"},
+        {"do": "flash", "target": "ket", "kind": "late", "text": "Phát hiện được, nhưng không lấy lại được."},
+        {"do": "caption", "text": "Kết quả: rà soát sau hành động chỉ phát hiện, không chặn. Với khoản không đảo ngược được, người duyệt phải đứng trước."}
+      ]
+    },
+    {
+      "optId": "c", "outcome": "half",
+      "label": "Anh Khang đứng ở cửa vào, kiểm hồ sơ trước khi đưa cho cậu Toàn; cậu Toàn tự quyết số tiền và tự chi.",
+      "clip": [
+        {"do": "move", "actor": "khang", "to": "truoc-3", "text": "Anh Khang đứng ở đầu vào, kiểm hồ sơ."},
+        {"do": "say", "actor": "khang", "text": "Hồ sơ đủ giấy tờ, chuyển vào!", "mood": "normal"},
+        {"do": "say", "actor": "toan", "text": "Hồ sơ hợp lệ... em đề xuất chi 2 tỷ cho chắc!", "mood": "happy"},
+        {"do": "move", "actor": "toan", "to": "truoc-1"},
+        {"do": "show", "prop": "ket", "state": "open"},
+        {"do": "say", "actor": "khang", "text": "Tôi duyệt hồ sơ, chứ có thấy con số 2 tỷ đâu!", "mood": "panic"},
+        {"do": "flash", "target": "ket", "kind": "half", "text": "Có người duyệt, nhưng đứng sai chỗ."},
+        {"do": "caption", "text": "Kết quả: có con người nhưng đứng ở đầu vào, không thấy quyết định của cậu Toàn. Người duyệt phải nhìn thấy đề xuất trước khi hành động."}
+      ]
+    },
+    {
+      "optId": "d", "outcome": "leak",
+      "label": "Bỏ người duyệt, để cậu Toàn tự chi, mỗi lần chi thì gửi thư báo cho khách.",
+      "clip": [
+        {"do": "move", "actor": "thu-rac", "to": "khach", "text": "Gã Thư Rác nộp một hồ sơ bồi thường."},
+        {"do": "move", "actor": "toan", "to": "truoc-1"},
+        {"do": "show", "prop": "ket", "state": "open", "text": "Cậu Toàn tự chi tiền."},
+        {"do": "show", "prop": "thu", "text": "Thư báo được gửi đi đúng hẹn."},
+        {"do": "say", "actor": "thu-rac", "text": "Thư báo đẹp lắm, cảm ơn nhé!", "mood": "smug"},
+        {"do": "flash", "target": "ket", "kind": "leak", "text": "Minh bạch đấy, nhưng không ai chặn."},
+        {"do": "caption", "text": "Kết quả: tự động hóa toàn bộ một quyết định tiền bạc. Thư báo sau khi chi không thay được người duyệt trước khi chi."}
+      ]
+    }
+  ],
+  "mapping": [
+    {"physical": "Cậu Toàn đề xuất và mở két", "tech": "Agent đề xuất và gọi tool chuyển khoản"},
+    {"physical": "Cửa két", "tech": "Hành động không đảo ngược được"},
+    {"physical": "Anh Khang đóng dấu trước cửa két", "tech": "Người duyệt giữa đầu ra của model và hành động"},
+    {"physical": "Sổ duyệt", "tech": "Log quyết định, dữ liệu có nhãn"},
+    {"physical": "Xem lại cuối ngày", "tech": "Rà soát sau hành động"}
+  ],
+  "breaks": [
+    "Ngoài đời người duyệt tự nhìn thấy mọi thứ; hệ thống phải đưa đề xuất kèm bằng chứng ra trước mặt người duyệt, nếu không họ dễ bấm duyệt theo quán tính.",
+    "Không phải khoản nào cũng cần người duyệt: với lượng lớn, lấy mẫu theo rủi ro và để người tập trung vào quyết định tác động lớn."
+  ]
+}

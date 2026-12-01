@@ -1,0 +1,12 @@
+[
+  {"id": "T1", "name": "Tuyệt đối hóa", "signs": "always, never, entirely, every request, categorically"},
+  {"id": "T2", "name": "Làm to hơn", "signs": "Increase…, model mạnh nhất, 1M context, effort max, tăng top-k"},
+  {"id": "T3", "name": "Tắt hẳn một lớp kiểm soát", "signs": "Disable…, remove all, skip review, no human review, bypassPermissions"},
+  {"id": "T4", "name": "Chỉ một lớp", "signs": "single system prompt, rely only on, một bộ lọc duy nhất"},
+  {"id": "T5", "name": "Sai tầng / sai phạm vi", "signs": "lọc ở tầng hiển thị, kiểm tra sau hành động, all tools, user scope cho nhu cầu cả team"},
+  {"id": "T6", "name": "Bỏ qua con người / quản trị", "signs": "fully automate, không công bố có AI, không log kiểm toán"},
+  {"id": "T7", "name": "Hành động trước khi chẩn đoán", "signs": "retry, reinstall, switch, roll back immediately"},
+  {"id": "T8", "name": "Sai thứ tự", "signs": "Document / Recommend / Deploy trong câu \"BEFORE\""},
+  {"id": "T9", "name": "Hiểu sai cơ chế", "signs": "temperature làm guardrail, fallback xử lý quá tải, Files API để giảm chi phí, allowed_tools chặn bypassPermissions"},
+  {"id": "T10", "name": "Đúng một phần / lệch trọng tâm", "signs": "chữa triệu chứng, dùng proxy, bỏ qua ưu tiên đã nêu (bẫy khó nhất)"}
+]

@@ -1,0 +1,82 @@
+{
+  "case": "d2-conflict-001",
+  "title": "Hai tờ giấy dặn ngược nhau",
+  "place": "phong-doc",
+  "cast": ["thong", "khang"],
+  "alt": "Phòng đọc thuê. Bác Thông ngồi sau bàn, trên bàn dựng hai tấm biển: Không đoán, và Điền đủ hết. Anh Khang đứng cạnh bàn.",
+  "setup": {
+    "actors": [
+      {"id": "thong", "at": "nguoi-doc", "mood": "panic"},
+      {"id": "khang", "at": "khach", "mood": "normal", "dir": -1}
+    ],
+    "props": [
+      {"id": "ban", "type": "table", "at": "ban-doc"},
+      {"id": "s1", "type": "sign", "at": "bien-trai", "label": "KHÔNG ĐOÁN"},
+      {"id": "s2", "type": "sign", "at": "bien-phai", "label": "ĐIỀN ĐỦ HẾT"},
+      {"id": "num", "type": "dial", "at": "num", "state": "medium"},
+      {"id": "dh", "type": "meter", "at": "dong-ho", "state": "mid", "label": "TIỀN & THỜI GIAN"}
+    ],
+    "intro": [
+      {"do": "caption", "text": "Phòng đọc thuê. Bác Thông điền phiếu thông tin từ hồ sơ khách, theo hai tấm biển dặn trên bàn."},
+      {"do": "say", "actor": "khang", "text": "Hồ sơ này không có số điện thoại, bác điền thế nào?", "mood": "normal"},
+      {"do": "say", "actor": "thong", "text": "Biển trái bảo không đoán, biển phải bảo điền đủ hết... Hôm qua bác để trống, hôm nay bác... nghĩ ra một số!", "mood": "panic"},
+      {"do": "caption", "text": "Phiếu lúc thì trống, lúc thì có số điện thoại bịa."}
+    ]
+  },
+  "decision": {"prompt": "Anh Khang nên sửa hai tấm biển thế nào?"},
+  "options": [
+    {
+      "optId": "a", "outcome": "ok",
+      "label": "Bỏ tấm biển “điền đủ hết”, thay bằng “thiếu thì để trống”.",
+      "clip": [
+        {"do": "hide", "prop": "s2", "text": "Tấm biển “điền đủ hết” bị gỡ."},
+        {"do": "show", "prop": "s2", "label": "THIẾU: ĐỂ TRỐNG", "text": "Biển mới: thiếu thì để trống."},
+        {"do": "say", "actor": "thong", "text": "Hồ sơ không có số điện thoại? Ghi: không có. Nhẹ cả người!", "mood": "happy"},
+        {"do": "flash", "target": "s2", "kind": "ok", "text": "Hết mâu thuẫn, hết bịa."},
+        {"do": "caption", "text": "Kết quả: bỏ chỉ dẫn gây lỗi thì cách làm nhất quán. Phiếu không còn lúc trống lúc bịa."}
+      ]
+    },
+    {
+      "optId": "b", "outcome": "waste",
+      "label": "Vặn núm cẩn thận lên tối đa để bác Thông tự cân nhắc thật kỹ.",
+      "clip": [
+        {"do": "show", "prop": "num", "state": "max", "text": "Núm cẩn thận vặn lên tối đa."},
+        {"do": "say", "actor": "thong", "text": "Bác nghĩ thật lâu... vẫn không biết nên nghe tấm nào!", "mood": "panic"},
+        {"do": "show", "prop": "dh", "state": "wild"},
+        {"do": "flash", "target": "dh", "kind": "waste", "text": "Nghĩ lâu hơn, tốn hơn, mâu thuẫn vẫn còn."},
+        {"do": "caption", "text": "Kết quả: cẩn thận hơn không giải được hai lời dặn ngược nhau, chỉ tốn thêm thời gian và tiền."}
+      ]
+    },
+    {
+      "optId": "c", "outcome": "half",
+      "label": "Giữ nguyên hai biển, anh Khang soát sau và gạch số điện thoại nào sai định dạng.",
+      "clip": [
+        {"do": "say", "actor": "khang", "text": "Số nào thiếu chữ số thì tôi gạch.", "mood": "normal"},
+        {"do": "say", "actor": "thong", "text": "Lần này bác nghĩ ra một số đủ mười chữ số, nghe rất thật!", "mood": "smug"},
+        {"do": "say", "actor": "khang", "text": "Đúng định dạng... nên lọt qua.", "mood": "panic"},
+        {"do": "flash", "target": "khang", "kind": "half", "text": "Bắt được số sai kiểu, không bắt được số bịa."},
+        {"do": "caption", "text": "Kết quả: chữa triệu chứng. Số bịa mà đúng định dạng vẫn lọt, còn hai lời dặn vẫn cãi nhau."}
+      ]
+    },
+    {
+      "optId": "d", "outcome": "miss",
+      "label": "Ghi thêm lên biển “không đoán”: QUAN TRỌNG NHẤT, giữ nguyên biển còn lại.",
+      "clip": [
+        {"do": "show", "prop": "s1", "label": "KHÔNG ĐOÁN !!!"},
+        {"do": "say", "actor": "thong", "text": "Biển này quan trọng nhất... nhưng biển kia bảo LUÔN điền đủ hết...", "mood": "panic"},
+        {"do": "flash", "target": "s2", "kind": "miss", "text": "Nhấn mạnh một bên, mâu thuẫn vẫn nằm đó."},
+        {"do": "caption", "text": "Kết quả: viết to hơn không xóa được lời dặn ngược lại. Phải bỏ hoặc viết lại chỉ dẫn gây lỗi."}
+      ]
+    }
+  ],
+  "mapping": [
+    {"physical": "Hai tấm biển dặn ngược nhau", "tech": "Hai chỉ dẫn mâu thuẫn trong system prompt"},
+    {"physical": "Biển “thiếu thì để trống”", "tech": "Chỉ dẫn viết lại: trường thiếu ghi giá trị rỗng"},
+    {"physical": "Núm cẩn thận lên tối đa", "tech": "Tăng effort"},
+    {"physical": "Anh Khang gạch số sai định dạng", "tech": "Hậu kiểm định dạng ở đầu ra"}
+  ],
+  "breaks": [
+    "Bác Thông biết mình đang bối rối; model không báo là chỉ dẫn mâu thuẫn, nên phải đọc lại prompt khi thấy hành vi lúc thế này lúc thế khác.",
+    "Hậu kiểm định dạng vẫn có ích như một lớp phụ; chỉ không thay được việc sửa gốc."
+  ]
+}

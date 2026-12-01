@@ -1,0 +1,9 @@
+[
+  {"id": "D3", "name": "Tích hợp", "weight": 19, "examCount": 12, "idea": "Kiểm soát đặt ở tầng sớm nhất, quyền tối thiểu"},
+  {"id": "D1", "name": "Thiết kế giải pháp", "weight": 17, "examCount": 11, "idea": "Đơn giản nhất mà đủ: workflow trước agent"},
+  {"id": "D4", "name": "Eval, kiểm thử, tối ưu", "weight": 16, "examCount": 10, "idea": "Đo bằng dữ liệu đại diện, tập test giữ riêng"},
+  {"id": "D5", "name": "Quản trị, an toàn, rủi ro", "weight": 14, "examCount": 9, "idea": "Nhiều lớp, có lớp bảo đảm bằng code, có người duyệt"},
+  {"id": "D6", "name": "Bên liên quan, vòng đời", "weight": 14, "examCount": 9, "idea": "Xác định trước, làm sau; nói đúng người đọc"},
+  {"id": "D2", "name": "Model, prompt, context", "weight": 13, "examCount": 8, "idea": "Phần tĩnh trước để cache; hạ effort trước khi đổi model"},
+  {"id": "D7", "name": "Claude Code", "weight": 7, "examCount": 4, "idea": "Managed > CLI > local > project > user; deny thắng tất cả"}
+]

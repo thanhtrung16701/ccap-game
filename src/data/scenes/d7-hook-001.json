@@ -1,0 +1,92 @@
+{
+  "case": "d7-hook-001",
+  "title": "Chuông ở cửa phòng chuyển tiền",
+  "place": "toa-hanh-chinh",
+  "cast": ["toan", "vy"],
+  "alt": "Tòa hành chính. Bên phải là cửa phòng chuyển tiền, cậu Toàn đeo thẻ được phép ra vào. Chị Vy ngồi sau bàn có điện thoại. Giữa sảnh là bảng tin nhóm.",
+  "setup": {
+    "actors": [
+      {"id": "toan", "at": "giua", "mood": "happy"},
+      {"id": "vy", "at": "sau-ban", "mood": "normal", "dir": -1}
+    ],
+    "props": [
+      {"id": "bang", "type": "noticeboard", "at": "bang-nhom", "label": "BẢNG TIN NHÓM"},
+      {"id": "cua", "type": "door", "at": "cua-phong", "state": "closed", "label": "CHI TIỀN"},
+      {"id": "ban", "type": "schooldesk", "at": "ban"},
+      {"id": "dt", "type": "phone", "at": "tren-ban-trai", "state": "idle"},
+      {"id": "chot", "type": "gate", "at": "chot", "state": "open", "show": false},
+      {"id": "huong-dan", "type": "papers", "at": "dan-bang", "show": false}
+    ],
+    "intro": [
+      {"do": "caption", "text": "Tòa hành chính. Cậu Toàn có thẻ được phép vào phòng chuyển tiền, để chạy việc đối soát mỗi đêm khỏi phải hỏi ai."},
+      {"do": "say", "actor": "vy", "text": "Quy định mới: lệnh chuyển tiền nào cũng phải có người xác nhận, kể cả người có thẻ.", "mood": "normal"},
+      {"do": "say", "actor": "toan", "text": "Thẻ em được phép rồi mà chị!", "mood": "happy"},
+      {"do": "caption", "text": "Chị Vy cần quy định được thực thi chắc chắn, không phụ thuộc trí nhớ của ai."}
+    ]
+  },
+  "decision": {"prompt": "Chị Vy nên làm gì để quy định được thực thi?"},
+  "options": [
+    {
+      "optId": "a", "outcome": "ok",
+      "label": "Lắp chốt tự động ở cửa phòng chuyển tiền: dù ai có thẻ, mỗi lần vào chốt đều bấm chuông hỏi chị Vy và chờ chị xác nhận.",
+      "clip": [
+        {"do": "show", "prop": "chot", "state": "closed", "text": "Chốt tự động được lắp trước cửa."},
+        {"do": "move", "actor": "toan", "to": "truoc-bang"},
+        {"do": "show", "prop": "dt", "state": "ringing", "text": "Chuông reo trên bàn chị Vy."},
+        {"do": "say", "actor": "vy", "text": "Chuyển 500 triệu cho đối tác nào? ... Đúng lệnh đối soát. Xác nhận.", "mood": "normal"},
+        {"do": "show", "prop": "dt", "state": "idle"},
+        {"do": "show", "prop": "chot", "state": "open"},
+        {"do": "show", "prop": "cua", "state": "open"},
+        {"do": "move", "actor": "toan", "to": "trong-cua"},
+        {"do": "flash", "target": "chot", "kind": "ok", "text": "Có thẻ vẫn phải qua chuông, lần nào cũng thế."},
+        {"do": "caption", "text": "Kết quả: chốt ép quy định bằng cơ chế, chạy trước cả thẻ được phép. Việc hợp lệ vẫn chạy, chỉ thêm một bước xác nhận."}
+      ]
+    },
+    {
+      "optId": "b", "outcome": "leak",
+      "label": "Dán lên bảng tin nhóm: “Trước khi chuyển tiền nhớ hỏi chị Vy”.",
+      "clip": [
+        {"do": "show", "prop": "huong-dan", "text": "Tờ nhắc được dán lên bảng tin nhóm."},
+        {"do": "say", "actor": "toan", "text": "Nửa đêm rồi, thẻ em được phép mà, hỏi chi cho mất ngủ!", "mood": "happy"},
+        {"do": "show", "prop": "cua", "state": "open"},
+        {"do": "move", "actor": "toan", "to": "trong-cua"},
+        {"do": "flash", "target": "cua", "kind": "leak", "text": "Tờ nhắc không chặn được thẻ."},
+        {"do": "caption", "text": "Kết quả: lời nhắc chỉ là chỉ dẫn. Thẻ được phép vẫn mở cửa mà không cần hỏi ai."}
+      ]
+    },
+    {
+      "optId": "c", "outcome": "over",
+      "label": "Thu hết thẻ, khóa phòng chuyển tiền; từ nay chị Vy tự tay làm mọi lệnh.",
+      "clip": [
+        {"do": "show", "prop": "cua", "state": "locked", "text": "Phòng chuyển tiền bị khóa."},
+        {"do": "say", "actor": "vy", "text": "Từ nay mọi lệnh qua tay chị.", "mood": "normal"},
+        {"do": "say", "actor": "toan", "text": "200 lệnh đối soát mỗi đêm, chị thức trắng à?", "mood": "panic"},
+        {"do": "flash", "target": "cua", "kind": "over", "text": "Chặn luôn cả việc hợp lệ."},
+        {"do": "caption", "text": "Kết quả: quy định chỉ cần người xác nhận, không cấm tự động hóa. Khóa hẳn thì việc đối soát đứng."}
+      ]
+    },
+    {
+      "optId": "d", "outcome": "leak",
+      "label": "Chuyển cả phòng sang chế độ làm việc mặc định, tin rằng thẻ được phép sẽ hết tác dụng.",
+      "clip": [
+        {"do": "say", "actor": "vy", "text": "Từ nay làm việc ở chế độ mặc định nhé.", "mood": "normal"},
+        {"do": "say", "actor": "toan", "text": "Chế độ mặc định thì thẻ được phép vẫn là thẻ được phép mà chị!", "mood": "happy"},
+        {"do": "show", "prop": "cua", "state": "open"},
+        {"do": "move", "actor": "toan", "to": "trong-cua"},
+        {"do": "flash", "target": "cua", "kind": "leak", "text": "Hiểu sai cách thẻ hoạt động."},
+        {"do": "caption", "text": "Kết quả: đổi chế độ không làm mất hiệu lực của quyền đã cho phép. Lệnh chuyển tiền vẫn chạy không hỏi."}
+      ]
+    }
+  ],
+  "mapping": [
+    {"physical": "Thẻ được phép vào phòng", "tech": "Tool chuyển tiền trong allowedTools"},
+    {"physical": "Chốt tự động bấm chuông hỏi", "tech": "Hook PreToolUse trả “ask”", "note": "Chạy trước khi xét allow."},
+    {"physical": "Tờ nhắc trên bảng tin", "tech": "Dòng chỉ dẫn trong CLAUDE.md"},
+    {"physical": "Chế độ làm việc mặc định", "tech": "Permission mode default"},
+    {"physical": "Chị Vy xác nhận", "tech": "Người xác nhận hành động rủi ro"}
+  ],
+  "breaks": [
+    "Chuông ở đây gọi chị Vy; trong Claude Code, “ask” hỏi người đang dùng phiên làm việc đó, nên vẫn cần quy định ai được xác nhận.",
+    "Với CI không có người ngồi trước máy, “ask” không có ai trả lời; khi đó phải thiết kế lại luồng duyệt, ví dụ tách bước chuyển tiền ra khỏi CI."
+  ]
+}

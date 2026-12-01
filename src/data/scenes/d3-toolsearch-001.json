@@ -1,0 +1,90 @@
+{
+  "case": "d3-toolsearch-001",
+  "title": "64 cuốn sổ tay trên quầy cô Lan",
+  "place": "kho-ho-so",
+  "cast": ["lan", "khang"],
+  "alt": "Kho hồ sơ tầng 2. Quầy của cô Lan ngập sổ tay nghiệp vụ, chồng bên trái, chồng bên phải. Anh Khang đứng trước quầy chờ câu trả lời.",
+  "setup": {
+    "actors": [
+      {"id": "lan", "at": "sau-quay", "mood": "panic"},
+      {"id": "khang", "at": "khach", "mood": "angry", "dir": -1}
+    ],
+    "props": [
+      {"id": "quay", "type": "counter", "at": "quay"},
+      {"id": "chong", "type": "pile", "at": "ban-trai"},
+      {"id": "sach", "type": "stack", "at": "ban-phai"},
+      {"id": "muc-luc", "type": "binder", "at": "ban-trai", "state": "default", "show": false},
+      {"id": "giay", "type": "papers", "at": "ban-trai", "show": false},
+      {"id": "nhac", "type": "note", "at": "ban-phai", "show": false},
+      {"id": "bien", "type": "sign", "at": "tu-ke", "label": "QUẦY THUÊ THÊM", "show": false}
+    ],
+    "intro": [
+      {"do": "caption", "text": "Kho hồ sơ tầng 2. Mỗi lần trả lời khách, cô Lan bày đủ 64 cuốn sổ tay nghiệp vụ lên quầy, dù câu hỏi chỉ cần vài cuốn."},
+      {"do": "say", "actor": "khang", "text": "Khách hỏi đổi người thụ hưởng hợp đồng thì làm thế nào ạ?", "mood": "angry"},
+      {"do": "say", "actor": "lan", "text": "Chờ cô... cuốn “Hợp đồng” nằm đâu trong đống này nhỉ? Hôm qua cô cầm nhầm cuốn “Bồi thường xe” đấy.", "mood": "panic"},
+      {"do": "caption", "text": "Quầy thì chật, sổ thì nhiều, cô Lan cứ cầm nhầm."}
+    ]
+  },
+  "decision": {"prompt": "Cô Lan nên sắp xếp quầy thế nào?"},
+  "options": [
+    {
+      "optId": "a", "outcome": "ok",
+      "label": "Cất 64 cuốn lên kệ, trên quầy chỉ để cuốn mục lục; cần cuốn nào thì tra mục lục rồi lấy đúng cuốn đó.",
+      "clip": [
+        {"do": "hide", "prop": "chong", "text": "64 cuốn sổ tay được cất lên kệ."},
+        {"do": "hide", "prop": "sach"},
+        {"do": "show", "prop": "muc-luc", "text": "Trên quầy chỉ còn cuốn mục lục."},
+        {"do": "say", "actor": "lan", "text": "Đổi người thụ hưởng... tra mục lục: sổ “Hợp đồng”, trang 12. Lấy đúng cuốn đó!", "mood": "happy"},
+        {"do": "show", "prop": "muc-luc", "state": "open"},
+        {"do": "flash", "target": "quay", "kind": "ok", "text": "Quầy gọn, lấy đúng cuốn, trả lời đúng."},
+        {"do": "mood", "actor": "khang", "mood": "happy"},
+        {"do": "caption", "text": "Kết quả: chỉ lấy cuốn cần cho câu đang hỏi. Quầy không ngập, cô Lan không cầm nhầm sổ."}
+      ]
+    },
+    {
+      "optId": "b", "outcome": "waste",
+      "label": "Thuê thêm một quầy dài gấp đôi để bày đủ 64 cuốn cho thoáng.",
+      "clip": [
+        {"do": "show", "prop": "bien", "text": "Một quầy thuê thêm được kê bên cạnh, tiền thuê gấp đôi."},
+        {"do": "say", "actor": "lan", "text": "Bày đủ 64 cuốn rồi! Giờ... cuốn “Hợp đồng” là cuốn nào nhỉ?", "mood": "panic"},
+        {"do": "say", "actor": "khang", "text": "Cô lại cầm cuốn “Bồi thường xe” rồi kìa!", "mood": "angry"},
+        {"do": "flash", "target": "quay", "kind": "waste", "text": "Bày được hết không có nghĩa là lấy đúng."},
+        {"do": "caption", "text": "Kết quả: tốn thêm tiền thuê mà vẫn cầm nhầm. Chỗ rộng hơn không giúp chọn đúng giữa quá nhiều thứ."}
+      ]
+    },
+    {
+      "optId": "c", "outcome": "half",
+      "label": "Cắt mỗi cuốn sổ tay còn một trang tóm tắt cho gọn quầy.",
+      "clip": [
+        {"do": "hide", "prop": "chong", "text": "64 cuốn sổ được cắt còn 64 trang tóm tắt."},
+        {"do": "hide", "prop": "sach"},
+        {"do": "show", "prop": "giay"},
+        {"do": "say", "actor": "lan", "text": "Gọn hẳn! Nhưng trang “Hợp đồng A” với trang “Hợp đồng B” giờ đọc giống hệt nhau...", "mood": "panic"},
+        {"do": "flash", "target": "giay", "kind": "half", "text": "Gọn hơn, nhưng vẫn 64 thứ để chọn và mô tả mơ hồ hơn."},
+        {"do": "caption", "text": "Kết quả: đúng một phần. Đỡ chật, nhưng chọn giữa 64 trang sơ sài còn dễ nhầm hơn."}
+      ]
+    },
+    {
+      "optId": "d", "outcome": "miss",
+      "label": "Dán lên quầy tờ giấy: “Luôn đọc hết 64 cuốn trước khi trả lời”.",
+      "clip": [
+        {"do": "show", "prop": "nhac", "text": "Tờ giấy nhắc được dán lên quầy."},
+        {"do": "say", "actor": "lan", "text": "Đọc hết 64 cuốn... khách có đợi được không?", "mood": "panic"},
+        {"do": "say", "actor": "khang", "text": "Tôi đợi từ sáng tới giờ rồi đấy!", "mood": "angry"},
+        {"do": "flash", "target": "quay", "kind": "miss", "text": "Lời dặn không làm quầy bớt chật."},
+        {"do": "caption", "text": "Kết quả: lệch trọng tâm. Nhắc phải cẩn thận không làm số sổ ít đi; quầy vẫn ngập và vẫn dễ cầm nhầm."}
+      ]
+    }
+  ],
+  "mapping": [
+    {"physical": "64 cuốn sổ tay trên quầy", "tech": "64 định nghĩa tool trong context mỗi lượt"},
+    {"physical": "Mặt quầy", "tech": "Cửa sổ context"},
+    {"physical": "Cuốn mục lục, tra rồi lấy đúng cuốn", "tech": "Tool Search với defer_loading", "note": "Chỉ nạp định nghĩa tool khi cần."},
+    {"physical": "Quầy dài gấp đôi", "tech": "Model có context lớn hơn"},
+    {"physical": "Trang tóm tắt sơ sài", "tech": "Rút ngắn mô tả tool"}
+  ],
+  "breaks": [
+    "Tra mục lục tốn thêm vài bước; Tool Search cũng thêm một bước tìm trong lượt gọi, nên khi chỉ có vài tool (dưới khoảng 10) thì không đáng.",
+    "Mô tả tool ngắn gọn, rõ ràng vẫn là việc tốt; chỉ sai khi coi đó là cách xử lý 64 tool."
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "case": "d3-usertoken-001",
+  "title": "Chiếc thẻ chung của cả tầng",
+  "place": "kho-ho-so",
+  "cast": ["lan", "kiet"],
+  "alt": "Kho hồ sơ tầng 2. Cô Lan đứng sau quầy, trên quầy có một chiếc thẻ mượn hồ sơ dùng chung và cuốn sổ mượn. Anh Kiệt đứng trước quầy.",
+  "setup": {
+    "actors": [
+      {"id": "lan", "at": "sau-quay", "mood": "angry"},
+      {"id": "kiet", "at": "khach", "mood": "panic", "dir": -1}
+    ],
+    "props": [
+      {"id": "quay", "type": "counter", "at": "quay"},
+      {"id": "hs-yte", "type": "folder", "at": "ke-tu", "state": "closed", "mark": "y-te"},
+      {"id": "hs-thuong", "type": "folder", "at": "ke-tu2", "state": "closed"},
+      {"id": "the", "type": "idcard", "at": "ban-trai"},
+      {"id": "so", "type": "ledger", "at": "ban-phai"},
+      {"id": "the-kiet", "type": "idcard", "at": "ban-trai", "show": false},
+      {"id": "bien", "type": "sign", "at": "tu-ke", "label": "TỰ KHAI TÊN", "show": false}
+    ],
+    "intro": [
+      {"do": "caption", "text": "Kho hồ sơ tầng 2. Cả năm phòng ban dùng chung một chiếc thẻ mượn hồ sơ, đặt ngay trên quầy."},
+      {"do": "say", "actor": "lan", "text": "Sổ mượn ghi: thẻ chung, thẻ chung, thẻ chung... Hôm qua ai lấy 30 hồ sơ khách hàng vậy?", "mood": "angry"},
+      {"do": "say", "actor": "kiet", "text": "Không phải em! Mà... ai cũng dùng thẻ đó mà cô.", "mood": "panic"},
+      {"do": "caption", "text": "Cô Lan phải sửa lại cách mượn hồ sơ."}
+    ]
+  },
+  "decision": {"prompt": "Cô Lan nên đổi cách mượn hồ sơ thế nào?"},
+  "options": [
+    {
+      "optId": "a", "outcome": "ok",
+      "label": "Phát cho mỗi người một thẻ có tên, thẻ của ai chỉ mở được ngăn của phòng người đó, sổ mượn ghi tên người cầm thẻ.",
+      "clip": [
+        {"do": "hide", "prop": "the", "text": "Thẻ chung bị thu lại."},
+        {"do": "show", "prop": "the-kiet", "text": "Anh Kiệt nhận thẻ mang tên mình."},
+        {"do": "say", "actor": "kiet", "text": "Thẻ của em chỉ mở được ngăn của phòng kinh doanh thôi ạ?", "mood": "normal"},
+        {"do": "say", "actor": "lan", "text": "Đúng thế. Và sổ ghi: Kiệt, 9 giờ 05, mượn hồ sơ KH-12.", "mood": "happy"},
+        {"do": "flash", "target": "so", "kind": "ok", "text": "Ai mượn gì, lúc nào, đều có tên."},
+        {"do": "caption", "text": "Kết quả: mỗi người một danh tính, quyền đi theo người, sổ ghi đúng người mượn. Lần sau có chuyện thì biết ngay ai."}
+      ]
+    },
+    {
+      "optId": "b", "outcome": "half",
+      "label": "Giữ thẻ chung, nhưng mỗi tuần đổi sang một thẻ chung mới.",
+      "clip": [
+        {"do": "hide", "prop": "the", "text": "Thẻ chung cũ bị hủy."},
+        {"do": "show", "prop": "the", "text": "Một thẻ chung mới tinh được đặt lên quầy."},
+        {"do": "say", "actor": "lan", "text": "Kẻ nào nhặt được thẻ cũ thì hết đường dùng!", "mood": "happy"},
+        {"do": "say", "actor": "kiet", "text": "Nhưng hôm qua ai lấy 30 hồ sơ thì sổ vẫn ghi... thẻ chung.", "mood": "normal"},
+        {"do": "flash", "target": "so", "kind": "half", "text": "Thẻ mới, sổ vẫn chỉ ghi “thẻ chung”."},
+        {"do": "caption", "text": "Kết quả: đổi thẻ giảm hại khi thẻ rơi vào tay người lạ, nhưng vẫn không biết ai đã mượn. Chữa triệu chứng, chưa chữa nguyên nhân."}
+      ]
+    },
+    {
+      "optId": "c", "outcome": "miss",
+      "label": "Dựng biển ở quầy: ai mượn hồ sơ thì tự khai tên vào sổ.",
+      "clip": [
+        {"do": "show", "prop": "bien", "text": "Biển “tự khai tên” được dựng trước quầy."},
+        {"do": "say", "actor": "kiet", "text": "Em khai: ông Ba Bị, mượn 30 hồ sơ!", "mood": "smug"},
+        {"do": "say", "actor": "lan", "text": "Ơ... sổ thì ghi được, nhưng có ai kiểm tên đâu.", "mood": "panic"},
+        {"do": "flash", "target": "so", "kind": "miss", "text": "Tên tự khai không phải danh tính."},
+        {"do": "caption", "text": "Kết quả: tự khai thì ai cũng khai được tên bất kỳ. Cần danh tính đã xác thực, không phải lời khai."}
+      ]
+    },
+    {
+      "optId": "d", "outcome": "leak",
+      "label": "Bỏ luôn sổ mượn cho đỡ tốn giấy, vì thẻ chung đã cất trong hộp có khóa.",
+      "clip": [
+        {"do": "hide", "prop": "so", "text": "Sổ mượn bị bỏ."},
+        {"do": "say", "actor": "lan", "text": "Đỡ tốn giấy, mà thẻ thì cất trong hộp khóa rồi.", "mood": "happy"},
+        {"do": "hide", "prop": "hs-thuong", "text": "Sáng hôm sau, thêm một ngăn hồ sơ trống trơn."},
+        {"do": "say", "actor": "kiet", "text": "Lần này còn không có cả chữ “thẻ chung” để tra!", "mood": "panic"},
+        {"do": "flash", "target": "quay", "kind": "leak", "text": "Mất hồ sơ mà không còn dấu vết nào."},
+        {"do": "caption", "text": "Kết quả: bỏ sổ là bỏ luôn khả năng truy vết. Vấn đề là không biết ai làm gì; bớt ghi chép chỉ làm nó tệ hơn."}
+      ]
+    }
+  ],
+  "mapping": [
+    {"physical": "Thẻ mượn dùng chung", "tech": "API key dùng chung"},
+    {"physical": "Thẻ có tên từng người", "tech": "Token theo người dùng", "note": "Quyền đi theo người."},
+    {"physical": "Sổ mượn ghi tên người cầm thẻ", "tech": "Log ghi actor ở mỗi lượt gọi"},
+    {"physical": "Đổi thẻ chung mỗi tuần", "tech": "Xoay vòng key"},
+    {"physical": "Tên tự khai", "tech": "Tên người dùng tự khai trong prompt", "note": "Không được xác thực."}
+  ],
+  "breaks": [
+    "Ngoài đời mỗi người tự cầm thẻ; trong hệ thống, ứng dụng thường gọi thay mặt người dùng và truyền danh tính đã xác thực xuống, người dùng không cầm key.",
+    "Xoay vòng key vẫn là việc nên làm; nó chỉ không trả lời được câu hỏi ai đã gọi."
+  ]
+}

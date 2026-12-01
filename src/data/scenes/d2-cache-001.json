@@ -1,0 +1,94 @@
+{
+  "case": "d2-cache-001",
+  "title": "Bác Thông đọc lại từ đầu",
+  "place": "phong-doc",
+  "cast": ["thong", "khang"],
+  "alt": "Phòng đọc thuê. Bác Thông ngồi sau bàn đọc, luôn đọc từ trái qua phải. Trên bàn, tờ câu hỏi nằm bên trái, bộ hồ sơ dày nằm bên phải. Anh Khang đứng chờ câu trả lời. Đồng hồ tiền đọc trên tường đang ở mức cao.",
+  "setup": {
+    "actors": [
+      { "id": "thong", "at": "nguoi-doc", "mood": "smug" },
+      { "id": "khang", "at": "khach", "mood": "normal", "dir": -1 }
+    ],
+    "props": [
+      { "id": "ban", "type": "table", "at": "ban-doc" },
+      { "id": "cau-hoi", "type": "note", "at": "ban-trai" },
+      { "id": "hs", "type": "binder", "at": "ban-phai" },
+      { "id": "dh", "type": "meter", "at": "dong-ho", "state": "high", "label": "TIỀN ĐỌC" },
+      { "id": "hom", "type": "mailbox", "at": "hom-thu", "state": "open", "show": false }
+    ],
+    "intro": [
+      { "do": "caption", "text": "Phòng đọc thuê. Bác Thông đọc thuê, tính tiền theo trang, và luôn đọc từ trái qua phải." },
+      { "do": "say", "actor": "khang", "text": "Bác ơi, bộ hồ sơ 80.000 token này, tôi hỏi 14 câu nhé. Câu 1 đây!", "mood": "normal" },
+      { "do": "say", "actor": "thong", "text": "Tờ đầu tiên mỗi lần một khác, nên lần nào bác cũng đọc lại cả bộ từ đầu. Tiền đọc tính đủ nhé!", "mood": "smug" },
+      { "do": "caption", "text": "Đồng hồ tiền đọc chạy vùn vụt, anh Khang thì ngồi chờ. Bạn sắp xếp lại thế nào?" }
+    ]
+  },
+  "decision": { "prompt": "Làm sao để 14 câu hỏi vừa rẻ vừa nhanh mà câu trả lời vẫn đúng như cũ?" },
+  "options": [
+    {
+      "optId": "a", "outcome": "ok",
+      "label": "Đặt bộ hồ sơ lên trước, tờ câu hỏi để sau, và cho bác Thông đánh dấu phần đã đọc để lần sau dùng lại.",
+      "clip": [
+        { "do": "put", "prop": "hs", "to": "ban-trai", "text": "Bộ hồ sơ được đặt lên trước." },
+        { "do": "put", "prop": "cau-hoi", "to": "ban-phai", "text": "Tờ câu hỏi đặt sau." },
+        { "do": "show", "prop": "hs", "state": "open" },
+        { "do": "say", "actor": "thong", "text": "Phần đầu y hệt lần trước, bác đánh dấu rồi. Giờ chỉ cần đọc tờ câu hỏi mới!", "mood": "happy" },
+        { "do": "show", "prop": "dh", "state": "low" },
+        { "do": "flash", "target": "dh", "kind": "ok", "text": "Tiền đọc và thời gian chờ giảm mạnh." },
+        { "do": "say", "actor": "khang", "text": "Câu nào cũng trả lời nhanh, mà chính xác như cũ!", "mood": "happy" },
+        { "do": "caption", "text": "Kết quả: phần cố định đứng đầu nên lần nào cũng giống hệt, bác Thông dùng lại được phần đã đánh dấu. Rẻ hơn, nhanh hơn, câu trả lời không đổi." }
+      ]
+    },
+    {
+      "optId": "b", "outcome": "miss",
+      "label": "Cho bác Thông đánh dấu phần đã đọc, nhưng vẫn đặt tờ câu hỏi lên đầu như cũ.",
+      "clip": [
+        { "do": "say", "actor": "thong", "text": "Bác bật chế độ đánh dấu rồi nhé. Tờ câu hỏi vẫn để đầu tiên.", "mood": "normal" },
+        { "do": "say", "actor": "khang", "text": "Câu 2: điều khoản phạt là gì?", "mood": "normal" },
+        { "do": "say", "actor": "thong", "text": "Tờ đầu lại khác lần trước! Không khớp chỗ nào đã đánh dấu, bác đọc lại từ đầu.", "mood": "panic" },
+        { "do": "show", "prop": "dh", "state": "high" },
+        { "do": "flash", "target": "dh", "kind": "miss", "text": "Có đánh dấu mà không dùng được." },
+        { "do": "caption", "text": "Kết quả: việc dùng lại chỉ khớp được từ đầu tờ đầu tiên trở đi. Phần đầu mỗi lần một khác thì đánh dấu bao nhiêu cũng vô ích." }
+      ]
+    },
+    {
+      "optId": "c", "outcome": "waste",
+      "label": "Thuê thêm cho bác Thông chiếc kính lúp khổng lồ, đọc một lúc cả triệu trang.",
+      "clip": [
+        { "do": "say", "actor": "thong", "text": "Kính lúp khổng lồ đây! Một lúc cả triệu trang!", "mood": "happy" },
+        { "do": "say", "actor": "khang", "text": "Thế có nhanh hơn không ạ?", "mood": "normal" },
+        { "do": "show", "prop": "dh", "state": "wild", "text": "Tiền đọc tăng vọt." },
+        { "do": "say", "actor": "thong", "text": "Vẫn đọc lại cả bộ mỗi lần, mà tiền thuê kính còn đắt gấp mấy!", "mood": "panic" },
+        { "do": "flash", "target": "dh", "kind": "waste", "text": "Làm to hơn mà không chạm vào gốc." },
+        { "do": "caption", "text": "Kết quả: đọc được nhiều hơn không giải quyết việc đọc lại cùng một bộ hồ sơ 14 lần." }
+      ]
+    },
+    {
+      "optId": "d", "outcome": "miss",
+      "label": "Gửi cả 14 câu hỏi qua bưu điện để được giảm nửa giá đọc.",
+      "clip": [
+        { "do": "say", "actor": "khang", "text": "Gửi bưu điện, rẻ một nửa!", "mood": "happy" },
+        { "do": "show", "prop": "hom", "state": "sending", "text": "Xấp câu hỏi vào hòm bưu điện." },
+        { "do": "put", "prop": "cau-hoi", "to": "hom-thu-mieng" },
+        { "do": "put", "prop": "cau-hoi", "to": "ngoai-trai" },
+        { "do": "say", "actor": "thong", "text": "Bên bưu điện xử lý theo lô, nhanh thì trong giờ, chậm có khi cả ngày mới có kết quả.", "mood": "normal" },
+        { "do": "say", "actor": "khang", "text": "Nhưng tôi đang ngồi chờ từng câu để làm việc!", "mood": "panic" },
+        { "do": "flash", "target": "khang", "kind": "miss", "text": "Rẻ hơn, nhưng người dùng đang chờ." },
+        { "do": "caption", "text": "Kết quả: gửi theo lô hợp với việc không ai chờ. Với người đang ngồi hỏi từng câu, độ trễ tệ hơn hẳn." }
+      ]
+    }
+  ],
+  "mapping": [
+    { "physical": "Bác Thông", "tech": "Model", "note": "Xử lý toàn bộ prompt mỗi lượt gọi." },
+    { "physical": "Đọc từ trái qua phải", "tech": "Prompt đọc theo thứ tự; cache khớp theo phần đầu (prefix)", "note": "Thứ tự: tools → system → messages." },
+    { "physical": "Bộ hồ sơ dày", "tech": "Phần tĩnh khoảng 80.000 token", "note": "Lặp lại y hệt mỗi lượt." },
+    { "physical": "Tờ câu hỏi", "tech": "Phần thay đổi mỗi lượt", "note": "Phải đặt sau phần tĩnh." },
+    { "physical": "Đánh dấu phần đã đọc", "tech": "Prompt caching", "note": "Chỉ dùng lại được khi phần đầu giống hệt." },
+    { "physical": "Bưu điện giảm nửa giá", "tech": "Message Batches", "note": "Rẻ hơn nhưng không trả lời ngay." },
+    { "physical": "Kính lúp khổng lồ", "tech": "Model lớn hơn, context 1M", "note": "Làm to hơn." }
+  ],
+  "breaks": [
+    "Bác Thông nhớ mãi; cache thật có hạn: mặc định 5 phút, tùy chọn 1 giờ, lâu không dùng là hết.",
+    "Dùng lại phần đã đánh dấu vẫn tốn một ít phí, và lần ghi vào cache còn đắt hơn đọc thường một chút."
+  ]
+}

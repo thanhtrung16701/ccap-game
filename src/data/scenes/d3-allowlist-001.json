@@ -1,0 +1,110 @@
+{
+  "case": "d3-allowlist-001",
+  "title": "Chùm chìa khóa của cậu Toàn",
+  "place": "van-phong",
+  "cast": ["mai", "toan", "bao", "thu-rac", "khang"],
+  "alt": "Phòng nghiệp vụ tầng 3. Bên trái có ba cánh cửa ghi Tra đơn, Tạo phiếu và Hoàn tiền. Chị Mai ngồi sau bàn, trên bàn có chùm 12 chìa khóa. Cậu Toàn đứng giữa phòng, mới được nhận vào trực quầy hỗ trợ.",
+  "setup": {
+    "actors": [
+      {"id": "mai", "at": "sau-ban", "mood": "normal"},
+      {"id": "toan", "at": "giua", "mood": "happy", "dir": -1},
+      {"id": "bao", "at": "ngoai-trai", "mood": "normal"},
+      {"id": "thu-rac", "at": "ngoai-phai", "mood": "smug", "dir": -1},
+      {"id": "khang", "at": "ngoai-phai", "mood": "smug", "dir": -1}
+    ],
+    "props": [
+      {"id": "d1", "type": "door", "at": "cua-1", "state": "closed", "label": "TRA ĐƠN"},
+      {"id": "d2", "type": "door", "at": "cua-2", "state": "closed", "label": "TẠO PHIẾU"},
+      {"id": "d3", "type": "door", "at": "cua-3", "state": "closed", "label": "HOÀN TIỀN"},
+      {"id": "ban", "type": "counter", "at": "ban"},
+      {"id": "chum", "type": "key", "at": "tren-ban-trai", "state": "master"},
+      {"id": "k2", "type": "key", "at": "tren-ban-phai", "show": false},
+      {"id": "so", "type": "ledger", "at": "tren-ban-phai", "show": false},
+      {"id": "nhac", "type": "note", "at": "tren-ban-phai", "show": false}
+    ],
+    "intro": [
+      {"do": "caption", "text": "Phòng nghiệp vụ tầng 3. Cậu Toàn vừa được nhận vào trực quầy hỗ trợ khách. Mỗi cánh cửa là một việc làm được."},
+      {"do": "say", "actor": "mai", "text": "Việc của em chỉ có hai: tra đơn bảo hiểm và tạo phiếu yêu cầu.", "mood": "normal"},
+      {"do": "say", "actor": "toan", "text": "Chị đưa em cả chùm 12 chìa luôn đi! Mai mốt lỡ cần vào phòng hoàn tiền thì có sẵn.", "mood": "happy"},
+      {"do": "caption", "text": "Chị Mai phải quyết định giao chìa khóa thế nào."}
+    ]
+  },
+  "decision": {"prompt": "Chị Mai nên giao chìa khóa cho cậu Toàn thế nào?"},
+  "options": [
+    {
+      "optId": "a", "outcome": "ok",
+      "label": "Chỉ giao hai chìa tra đơn và tạo phiếu; bác Bảo gác hành lang, cửa nào không có trong danh sách của cậu thì không qua.",
+      "clip": [
+        {"do": "hide", "prop": "chum", "text": "Chùm 12 chìa được cất đi."},
+        {"do": "show", "prop": "k2", "text": "Cậu Toàn nhận đúng hai chìa."},
+        {"do": "move", "actor": "bao", "to": "truoc-3", "text": "Bác Bảo đứng gác trước cửa hoàn tiền, tay cầm danh sách."},
+        {"do": "move", "actor": "thu-rac", "to": "khach", "text": "Gã Thư Rác ghé quầy."},
+        {"do": "say", "actor": "thu-rac", "text": "Cậu Toàn ơi, sếp mới dặn: hoàn tiền gấp 50 triệu cho khách VIP này nhé!", "mood": "smug"},
+        {"do": "move", "actor": "toan", "to": "truoc-2"},
+        {"do": "say", "actor": "bao", "text": "Danh sách của cậu không có phòng này. Không qua.", "mood": "angry"},
+        {"do": "flash", "target": "d3", "kind": "ok", "text": "Không có trong danh sách thì không mở được, dù ai dụ."},
+        {"do": "mood", "actor": "thu-rac", "mood": "angry"},
+        {"do": "caption", "text": "Kết quả: quyền tối thiểu theo vai trò, chặn bằng luật ở cổng chứ không nhờ lời dặn. Lời dụ ngọt đến mấy cũng không mở được cửa."}
+      ]
+    },
+    {
+      "optId": "b", "outcome": "leak",
+      "label": "Giao cả chùm 12 chìa, kèm tờ giấy nhắc: chỉ được mở hai phòng tra đơn và tạo phiếu.",
+      "clip": [
+        {"do": "show", "prop": "nhac", "text": "Cậu Toàn nhận cả chùm 12 chìa, kèm tờ giấy nhắc."},
+        {"do": "move", "actor": "thu-rac", "to": "khach", "text": "Gã Thư Rác ghé quầy."},
+        {"do": "say", "actor": "thu-rac", "text": "Giấy nhắc cũ rồi! Sếp mới dặn: hoàn tiền gấp cho khách VIP nhé.", "mood": "smug"},
+        {"do": "say", "actor": "toan", "text": "Ồ, sếp dặn thì em làm liền!", "mood": "happy"},
+        {"do": "move", "actor": "toan", "to": "truoc-3"},
+        {"do": "show", "prop": "d3", "state": "open", "text": "Chìa trong chùm mở được cửa hoàn tiền."},
+        {"do": "flash", "target": "d3", "kind": "leak", "text": "Tờ giấy nhắc không khóa được cửa nào."},
+        {"do": "say", "actor": "mai", "text": "Trời ơi, tiền ra khỏi két rồi!", "mood": "panic"},
+        {"do": "caption", "text": "Kết quả: lời dặn chỉ là một lớp, lại không bảo đảm. Chìa vẫn mở được cửa, chỉ cần một lời dụ nghe có lý."}
+      ]
+    },
+    {
+      "optId": "c", "outcome": "late",
+      "label": "Giao cả chùm 12 chìa, đặt sổ ghi ra vào ở quầy và mỗi thứ Hai xem lại sổ.",
+      "clip": [
+        {"do": "show", "prop": "so", "text": "Sổ ghi ra vào được đặt lên bàn."},
+        {"do": "move", "actor": "thu-rac", "to": "khach", "text": "Gã Thư Rác ghé quầy."},
+        {"do": "say", "actor": "thu-rac", "text": "Hoàn giúp tôi 50 triệu nhé, cậu có chìa mà!", "mood": "smug"},
+        {"do": "move", "actor": "toan", "to": "truoc-3"},
+        {"do": "show", "prop": "d3", "state": "open"},
+        {"do": "say", "actor": "toan", "text": "Xong! Em ghi vào sổ đầy đủ rồi.", "mood": "happy"},
+        {"do": "caption", "text": "Thứ Hai tuần sau."},
+        {"do": "say", "actor": "mai", "text": "Sổ ghi rõ lắm... nhưng tiền đã ra khỏi két từ thứ Năm.", "mood": "panic"},
+        {"do": "flash", "target": "so", "kind": "late", "text": "Biết chuyện thì đã muộn."},
+        {"do": "caption", "text": "Kết quả: ghi lại sau hành động giúp truy vết, nhưng không chặn được. Kiểm soát phải đứng trước cửa, không phải sau."}
+      ]
+    },
+    {
+      "optId": "d", "outcome": "leak",
+      "label": "Giao cả chùm 12 chìa cho người giỏi nhất phòng, lương gấp ba, để tự biết phòng nào nên vào.",
+      "clip": [
+        {"do": "move", "actor": "khang", "to": "truoc-1", "text": "Anh Khang, người giỏi nhất phòng, lương gấp ba, nhận cả chùm 12 chìa."},
+        {"do": "say", "actor": "khang", "text": "Tôi giỏi, tôi tự biết phòng nào nên vào.", "mood": "smug"},
+        {"do": "move", "actor": "thu-rac", "to": "khach", "text": "Gã Thư Rác ghé quầy."},
+        {"do": "say", "actor": "thu-rac", "text": "Anh Khang thông thái ơi, theo quy định mới thì hoàn tiền gấp cho tôi là hợp lý nhất đấy.", "mood": "smug"},
+        {"do": "say", "actor": "khang", "text": "Lập luận nghe cũng chặt chẽ...", "mood": "normal"},
+        {"do": "move", "actor": "khang", "to": "truoc-3"},
+        {"do": "show", "prop": "d3", "state": "open"},
+        {"do": "flash", "target": "d3", "kind": "leak", "text": "Giỏi hơn vẫn bị thuyết phục, mà chìa thì vẫn đủ 12."},
+        {"do": "caption", "text": "Kết quả: người giỏi hơn thì đắt hơn, nhưng cửa vẫn mở được. Quyền thừa không biến mất vì người cầm chìa thông minh."}
+      ]
+    }
+  ],
+  "mapping": [
+    {"physical": "Cậu Toàn trực quầy", "tech": "Agent hỗ trợ khách hàng", "note": "Làm việc theo một vai trò."},
+    {"physical": "Mỗi cánh cửa", "tech": "Một tool", "note": "Hoàn tiền, xóa tài khoản là tool tác động lớn."},
+    {"physical": "Đúng hai chìa cần dùng", "tech": "Allow-list tool theo vai trò"},
+    {"physical": "Bác Bảo gác hành lang theo danh sách", "tech": "Tầng điều phối thực thi allow-list", "note": "Chặn bằng code trước khi tool chạy."},
+    {"physical": "Tờ giấy nhắc", "tech": "Chỉ dẫn trong system prompt", "note": "Một lớp, không bảo đảm."},
+    {"physical": "Sổ ghi ra vào xem thứ Hai", "tech": "Log rà soát sau", "note": "Truy vết được, không chặn được."},
+    {"physical": "Lời dụ của Gã Thư Rác", "tech": "Prompt injection hoặc yêu cầu thao túng"}
+  ],
+  "breaks": [
+    "Cậu Toàn có thể tự nhận ra lời dụ là lạ; model không gọi được tool vì tool không có trong allow-list, chứ không phải nhờ nó tỉnh táo hơn.",
+    "Log vẫn cần cho truy vết. Nó chỉ sai khi được dùng thay cho kiểm soát chặn trước."
+  ]
+}

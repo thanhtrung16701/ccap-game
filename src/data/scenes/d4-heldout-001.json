@@ -1,0 +1,97 @@
+{
+  "case": "d4-heldout-001",
+  "title": "Bé Bi và bộ đề ôn thuộc lòng",
+  "place": "lop-hoc",
+  "cast": ["hanh", "bi", "dai", "toan"],
+  "alt": "Lớp học buổi tối. Trên bảng đen ghi Đề ôn 200 câu, vòng 9 đạt 96%. Cô Hạnh đứng cạnh bàn giáo viên, bé Bi ngồi ở bàn học sinh với xấp bài đã chấm. Bảng điểm nhỏ bên phải ghi 96%.",
+  "setup": {
+    "actors": [
+      { "id": "hanh", "at": "giao-vien", "mood": "happy" },
+      { "id": "bi", "at": "hoc-sinh", "mood": "smug" },
+      { "id": "dai", "at": "ngoai-phai", "mood": "normal", "dir": -1 },
+      { "id": "toan", "at": "ngoai-phai", "mood": "happy", "dir": -1 }
+    ],
+    "props": [
+      { "id": "bang", "type": "board", "at": "bang", "label": "ĐỀ ÔN: 200 CÂU|Vòng 1: 81%|Vòng 9: 96%" },
+      { "id": "diem", "type": "scoreboard", "at": "bang-diem", "label": "96%" },
+      { "id": "ban", "type": "schooldesk", "at": "ban-hs" },
+      { "id": "ban-gv", "type": "schooldesk", "at": "ban-gv" },
+      { "id": "de-on", "type": "papers", "at": "tren-ban", "state": "graded" },
+      { "id": "de-moi", "type": "letter", "at": "tren-ban-gv", "state": "sealed", "show": false }
+    ],
+    "intro": [
+      { "do": "caption", "text": "Lớp buổi tối. Cô Hạnh đã luyện cho bé Bi 9 vòng, vòng nào cũng trên cùng 200 câu đề ôn." },
+      { "do": "say", "actor": "hanh", "text": "Vòng đầu 81%, giờ 96%! Cô phải báo hội đồng ngay.", "mood": "happy" },
+      { "do": "say", "actor": "bi", "text": "Câu nào trong đề ôn em cũng thuộc hết rồi ạ!", "mood": "smug" },
+      { "do": "move", "actor": "dai", "to": "cua", "text": "Ông Đại, đại diện hội đồng, ghé lớp." },
+      { "do": "say", "actor": "dai", "text": "Con số bao nhiêu thì tôi ký duyệt cho Bi đi thi?", "mood": "normal" },
+      { "do": "caption", "text": "Trước khi báo con số, cô Hạnh nên làm gì?" }
+    ]
+  },
+  "decision": { "prompt": "Trước khi báo điểm cho hội đồng, cô Hạnh nên làm gì?" },
+  "options": [
+    {
+      "optId": "a", "outcome": "ok",
+      "label": "Cho Bi làm một đề mới niêm phong, sát với đề thi thật và chưa từng dùng để luyện, rồi báo điểm của đề đó.",
+      "clip": [
+        { "do": "show", "prop": "de-moi", "text": "Một đề mới, niêm phong, chưa ai dùng để luyện." },
+        { "do": "put", "prop": "de-moi", "to": "tren-ban" },
+        { "do": "hide", "prop": "de-on" },
+        { "do": "show", "prop": "de-moi", "state": "open" },
+        { "do": "show", "prop": "diem", "label": "84%", "text": "Bé Bi làm đề mới: 84%." },
+        { "do": "say", "actor": "bi", "text": "Ơ... có mấy câu lạ quá.", "mood": "panic" },
+        { "do": "say", "actor": "hanh", "text": "84% mới là điểm thật. Cô báo con số này, kèm những chỗ Bi còn yếu.", "mood": "normal" },
+        { "do": "flash", "target": "diem", "kind": "ok", "text": "Con số phản ánh năng lực thật." },
+        { "do": "say", "actor": "dai", "text": "84% đo thật thì tôi tin hơn 96% đo trên đề ôn.", "mood": "happy" },
+        { "do": "caption", "text": "Kết quả: điểm trên đề chưa từng dùng để luyện mới cho biết Bi làm bài lạ ra sao. Thấp hơn, nhưng là con số đáng tin." }
+      ]
+    },
+    {
+      "optId": "b", "outcome": "miss",
+      "label": "Thêm 300 câu nữa vào bộ đề ôn và luyện thêm vài vòng cho tới khi đạt 98%.",
+      "clip": [
+        { "do": "say", "actor": "hanh", "text": "Thêm 300 câu vào đề ôn, luyện tiếp cho tới 98%!", "mood": "happy" },
+        { "do": "show", "prop": "bang", "label": "ĐỀ ÔN: 500 CÂU|Vòng 12: 98%", "text": "Ba vòng nữa trên bộ đề ôn lớn hơn." },
+        { "do": "show", "prop": "diem", "label": "98%" },
+        { "do": "say", "actor": "dai", "text": "98%! Duyệt!", "mood": "happy" },
+        { "do": "say", "actor": "bi", "text": "(thì thầm) Nhưng gặp đề lạ thì em chịu...", "mood": "panic" },
+        { "do": "flash", "target": "diem", "kind": "miss", "text": "Điểm cao trên chính đề đã luyện." },
+        { "do": "caption", "text": "Kết quả: càng luyện trên đề ôn, điểm càng cao nhưng càng giống học tủ. Con số không nói Bi làm đề lạ được bao nhiêu." }
+      ]
+    },
+    {
+      "optId": "c", "outcome": "half",
+      "label": "Báo điểm 96% kèm chú thích rằng điểm này đo trên bộ đề ôn.",
+      "clip": [
+        { "do": "show", "prop": "diem", "label": "96%|(đề ôn)", "text": "Cô Hạnh ghi thêm chú thích." },
+        { "do": "say", "actor": "dai", "text": "Chú thích tôi đọc rồi. Nhưng thế Bi giỏi thật tới đâu?", "mood": "angry" },
+        { "do": "say", "actor": "hanh", "text": "Dạ... cô cũng chưa biết.", "mood": "panic" },
+        { "do": "flash", "target": "diem", "kind": "half", "text": "Minh bạch, nhưng chưa đo." },
+        { "do": "caption", "text": "Kết quả: nói thật nguồn gốc con số là tốt, nhưng hội đồng vẫn không có bằng chứng về năng lực thật. Chữa triệu chứng, chưa chữa gốc." }
+      ]
+    },
+    {
+      "optId": "d", "outcome": "miss",
+      "label": "Mời một học sinh lớp chuyên vào thi thay cho chắc ăn.",
+      "clip": [
+        { "do": "say", "actor": "hanh", "text": "Hay mời học sinh lớp chuyên vào thi thay cho chắc!", "mood": "normal" },
+        { "do": "move", "actor": "toan", "to": "truoc-cua" },
+        { "do": "say", "actor": "toan", "text": "Em thi giúp cho!", "mood": "happy" },
+        { "do": "say", "actor": "dai", "text": "Đổi người thi thì con số 96% của Bi còn nghĩa lý gì? Mà vẫn chưa ai thử đề lạ.", "mood": "angry" },
+        { "do": "flash", "target": "toan", "kind": "miss", "text": "Đổi một biến, vẫn chưa đo." },
+        { "do": "caption", "text": "Kết quả: đổi người làm bài không trả lời câu hỏi đo lường, lại làm con số cũ mất giá trị." }
+      ]
+    }
+  ],
+  "mapping": [
+    { "physical": "Bé Bi", "tech": "Prompt đang được chỉnh", "note": "Càng chỉnh trên cùng dữ liệu càng khớp dữ liệu đó." },
+    { "physical": "200 câu đề ôn", "tech": "Tập dev", "note": "Dữ liệu dùng để chỉnh qua từng vòng." },
+    { "physical": "Đề mới niêm phong", "tech": "Tập test giữ riêng (held-out)", "note": "Chỉ dùng để đo bản cuối." },
+    { "physical": "Học sinh lớp chuyên", "tech": "Model lớn hơn", "note": "Đổi biến, không phải đo." },
+    { "physical": "Điểm báo hội đồng", "tech": "Độ chính xác trong báo cáo ra mắt", "note": "Phải đo trên dữ liệu đại diện." }
+  ],
+  "breaks": [
+    "Học sinh luyện đề vẫn có thể hiểu bài thật; prompt chỉnh nhiều vòng trên một tập nhỏ dễ khớp riêng tập đó hơn nhiều, nên tập giữ riêng càng cần.",
+    "Đề mới chỉ có giá trị khi đại diện cho dữ liệu thật; một đề lạ nhưng lệch chủ đề cũng cho con số sai."
+  ]
+}

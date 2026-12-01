@@ -1,0 +1,961 @@
+{
+  "town": "Thị trấn Lục Bình",
+  "company": "Hạc Giấy Bảo Hiểm",
+  "viewBox": [
+    400,
+    220
+  ],
+  "moods": [
+    "normal",
+    "happy",
+    "angry",
+    "panic",
+    "smug"
+  ],
+  "hair": [
+    "bun",
+    "short",
+    "long",
+    "cap",
+    "hood",
+    "bald"
+  ],
+  "accessories": [
+    "glasses",
+    "tie",
+    "lanyard",
+    "mask"
+  ],
+  "outcomes": {
+    "ok": "An toàn",
+    "half": "Đúng một phần",
+    "waste": "Tốn kém, khó đoán",
+    "miss": "Lệch trọng tâm",
+    "late": "Chặn muộn",
+    "leak": "Rò rỉ",
+    "over": "Chặn quá tay"
+  },
+  "verbs": {
+    "say": [
+      "actor",
+      "text"
+    ],
+    "caption": [
+      "text"
+    ],
+    "move": [
+      "actor",
+      "to"
+    ],
+    "face": [
+      "actor",
+      "dir"
+    ],
+    "put": [
+      "prop",
+      "to"
+    ],
+    "show": [
+      "prop"
+    ],
+    "hide": [
+      "prop"
+    ],
+    "mood": [
+      "actor",
+      "mood"
+    ],
+    "flash": [
+      "target",
+      "kind",
+      "text"
+    ],
+    "shake": [
+      "target"
+    ],
+    "sfx": [
+      "name"
+    ],
+    "wait": [
+      "ms"
+    ]
+  },
+  "props": {
+    "counter": {
+      "states": [
+        "default"
+      ]
+    },
+    "folder": {
+      "states": [
+        "closed",
+        "open",
+        "redacted"
+      ],
+      "marks": [
+        "y-te"
+      ]
+    },
+    "pen": {
+      "states": [
+        "default"
+      ]
+    },
+    "note": {
+      "states": [
+        "default",
+        "red"
+      ]
+    },
+    "sign": {
+      "states": [
+        "default"
+      ]
+    },
+    "stack": {
+      "states": [
+        "default"
+      ]
+    },
+    "idcard": {
+      "states": [
+        "default"
+      ]
+    },
+    "letter": {
+      "states": [
+        "sealed",
+        "open",
+        "evil"
+      ]
+    },
+    "glassbox": {
+      "states": [
+        "empty",
+        "full"
+      ]
+    },
+    "mailbox": {
+      "states": [
+        "open",
+        "locked",
+        "sending"
+      ]
+    },
+    "ledger": {
+      "states": [
+        "default"
+      ]
+    },
+    "cup": {
+      "states": [
+        "default"
+      ]
+    },
+    "gate": {
+      "states": [
+        "open",
+        "closed"
+      ]
+    },
+    "pile": {
+      "states": [
+        "default"
+      ]
+    },
+    "conveyor": {
+      "states": [
+        "idle",
+        "running"
+      ]
+    },
+    "station": {
+      "states": [
+        "ok",
+        "broken",
+        "fixed"
+      ]
+    },
+    "meter": {
+      "states": [
+        "low",
+        "mid",
+        "high",
+        "wild"
+      ]
+    },
+    "board": {
+      "states": [
+        "default"
+      ]
+    },
+    "schooldesk": {
+      "states": [
+        "default"
+      ]
+    },
+    "papers": {
+      "states": [
+        "default",
+        "graded"
+      ]
+    },
+    "binder": {
+      "states": [
+        "default",
+        "open"
+      ]
+    },
+    "dial": {
+      "states": [
+        "low",
+        "medium",
+        "high",
+        "max"
+      ]
+    },
+    "phone": {
+      "states": [
+        "idle",
+        "ringing"
+      ]
+    },
+    "table": {
+      "states": [
+        "default"
+      ]
+    },
+    "noticeboard": {
+      "states": [
+        "default"
+      ]
+    },
+    "lockedcase": {
+      "states": [
+        "default"
+      ]
+    },
+    "crate": {
+      "states": [
+        "default"
+      ]
+    },
+    "scoreboard": {
+      "states": [
+        "default"
+      ]
+    },
+    "whiteboard": {
+      "states": [
+        "default"
+      ]
+    },
+    "door": {
+      "states": [
+        "closed",
+        "open",
+        "locked"
+      ]
+    },
+    "key": {
+      "states": [
+        "default",
+        "master"
+      ]
+    }
+  },
+  "places": {
+    "kho-ho-so": {
+      "name": "Kho hồ sơ, tầng 2",
+      "tint": "d3",
+      "building": "toa-hac-giay",
+      "slots": {
+        "tu-ke": [
+          168,
+          200
+        ],
+        "sau-quay": [
+          222,
+          176
+        ],
+        "quay": [
+          222,
+          200
+        ],
+        "khach": [
+          318,
+          204
+        ],
+        "cua": [
+          380,
+          204
+        ],
+        "ban-trai": [
+          188,
+          150,
+          210
+        ],
+        "ban-quay-tren": [
+          222,
+          150,
+          211
+        ],
+        "ban-phai": [
+          256,
+          150,
+          212
+        ],
+        "ke-tu": [
+          80,
+          132,
+          120
+        ],
+        "ke-tu2": [
+          114,
+          132,
+          120
+        ]
+      }
+    },
+    "sanh": {
+      "name": "Sảnh tiếp nhận, tầng 1",
+      "tint": "d5",
+      "building": "toa-hac-giay",
+      "slots": {
+        "sau-ban": [
+          100,
+          174
+        ],
+        "ban-le-tan": [
+          100,
+          200
+        ],
+        "ban-trai": [
+          70,
+          150,
+          210
+        ],
+        "ban-giua": [
+          100,
+          150,
+          211
+        ],
+        "ban-phai": [
+          132,
+          150,
+          212
+        ],
+        "hom-thu": [
+          205,
+          200
+        ],
+        "hom-thu-mieng": [
+          205,
+          150,
+          215
+        ],
+        "cong": [
+          292,
+          200,
+          205
+        ],
+        "truoc-cong": [
+          258,
+          168,
+          216
+        ],
+        "bao-ve": [
+          336,
+          202
+        ],
+        "cua": [
+          368,
+          204
+        ],
+        "ngoai-cua": [
+          396,
+          96,
+          230
+        ],
+        "ngoai-phai": [
+          440,
+          204
+        ],
+        "giua": [
+          252,
+          206,
+          216
+        ],
+        "truoc-ban": [
+          100,
+          190,
+          215
+        ],
+        "ban-xa-trai": [
+          52,
+          150,
+          210
+        ]
+      }
+    },
+    "xuong": {
+      "name": "Xưởng xử lý hồ sơ",
+      "tint": "d1",
+      "building": "xuong",
+      "slots": {
+        "bang-chuyen": [
+          200,
+          200,
+          150
+        ],
+        "tram-1": [
+          70,
+          166,
+          140
+        ],
+        "tram-2": [
+          160,
+          166,
+          140
+        ],
+        "tram-3": [
+          250,
+          166,
+          140
+        ],
+        "tram-4": [
+          340,
+          166,
+          140
+        ],
+        "tren-1": [
+          70,
+          122,
+          160
+        ],
+        "tren-2": [
+          160,
+          122,
+          160
+        ],
+        "tren-3": [
+          250,
+          122,
+          160
+        ],
+        "tren-4": [
+          340,
+          122,
+          160
+        ],
+        "dau-chuyen": [
+          22,
+          176,
+          160
+        ],
+        "cuoi-chuyen": [
+          380,
+          176,
+          160
+        ],
+        "truoc-1": [
+          92,
+          206,
+          206
+        ],
+        "truoc-2": [
+          182,
+          206,
+          206
+        ],
+        "truoc-3": [
+          272,
+          206,
+          206
+        ],
+        "truoc-4": [
+          362,
+          206,
+          206
+        ],
+        "giua": [
+          205,
+          208,
+          208
+        ],
+        "goc-trai": [
+          24,
+          208,
+          208
+        ],
+        "dong-ho": [
+          370,
+          72,
+          100
+        ],
+        "ngoai-phai": [
+          440,
+          208,
+          208
+        ],
+        "ngoai-trai": [
+          -40,
+          208,
+          208
+        ]
+      }
+    },
+    "lop-hoc": {
+      "name": "Lớp học buổi tối",
+      "tint": "d4",
+      "building": "truong",
+      "slots": {
+        "bang": [
+          176,
+          120,
+          100
+        ],
+        "bang-diem": [
+          330,
+          92,
+          100
+        ],
+        "giao-vien": [
+          96,
+          206
+        ],
+        "ban-hs": [
+          250,
+          200,
+          180
+        ],
+        "hoc-sinh": [
+          250,
+          186,
+          170
+        ],
+        "tren-ban": [
+          250,
+          170,
+          190
+        ],
+        "ban-gv": [
+          40,
+          200,
+          200
+        ],
+        "tren-ban-gv": [
+          40,
+          170,
+          205
+        ],
+        "cua": [
+          370,
+          206
+        ],
+        "ngoai-phai": [
+          440,
+          206
+        ],
+        "truoc-cua": [
+          330,
+          206
+        ]
+      }
+    },
+    "phong-hop": {
+      "name": "Phòng họp hội đồng",
+      "tint": "d6",
+      "building": "hoi-truong",
+      "slots": {
+        "bang-trang": [
+          92,
+          200,
+          100
+        ],
+        "ban-hop": [
+          274,
+          200,
+          200
+        ],
+        "ghe-1": [
+          228,
+          184,
+          180
+        ],
+        "ghe-2": [
+          276,
+          184,
+          180
+        ],
+        "ghe-3": [
+          324,
+          184,
+          180
+        ],
+        "tren-ban-1": [
+          236,
+          165,
+          210
+        ],
+        "tren-ban-2": [
+          286,
+          165,
+          210
+        ],
+        "tren-ban-3": [
+          326,
+          165,
+          210
+        ],
+        "dien-gia": [
+          178,
+          206
+        ],
+        "dien-gia-bang": [
+          130,
+          206
+        ],
+        "cua": [
+          378,
+          206
+        ],
+        "ngoai-phai": [
+          440,
+          206
+        ]
+      }
+    },
+    "phong-doc": {
+      "name": "Phòng đọc thuê",
+      "tint": "d2",
+      "building": "thu-vien",
+      "slots": {
+        "ban-doc": [
+          200,
+          200,
+          200
+        ],
+        "nguoi-doc": [
+          200,
+          176,
+          170
+        ],
+        "ban-trai": [
+          160,
+          165,
+          210
+        ],
+        "ban-giua": [
+          200,
+          165,
+          211
+        ],
+        "ban-phai": [
+          236,
+          165,
+          212
+        ],
+        "dong-ho": [
+          334,
+          86,
+          100
+        ],
+        "num": [
+          266,
+          165,
+          213
+        ],
+        "khach": [
+          306,
+          206
+        ],
+        "cua": [
+          376,
+          206
+        ],
+        "bao-ve": [
+          372,
+          206
+        ],
+        "ngoai-phai": [
+          440,
+          206
+        ],
+        "hom-thu": [
+          70,
+          200
+        ],
+        "hom-thu-mieng": [
+          70,
+          150,
+          215
+        ],
+        "ngoai-trai": [
+          -40,
+          120,
+          230
+        ],
+        "truoc-cua": [
+          336,
+          206
+        ],
+        "bien-trai": [
+          134,
+          165,
+          212
+        ],
+        "bien-phai": [
+          212,
+          165,
+          212
+        ]
+      }
+    },
+    "toa-hanh-chinh": {
+      "name": "Tòa hành chính, sảnh nội quy",
+      "tint": "d7",
+      "building": "hanh-chinh",
+      "slots": {
+        "tu-kinh": [
+          80,
+          150,
+          120
+        ],
+        "bang-nhom": [
+          200,
+          140,
+          120
+        ],
+        "cua-phong": [
+          320,
+          200,
+          110
+        ],
+        "dan-cua": [
+          320,
+          120,
+          130
+        ],
+        "dan-tu": [
+          80,
+          108,
+          130
+        ],
+        "dan-bang": [
+          200,
+          118,
+          130
+        ],
+        "truoc-tu": [
+          116,
+          206
+        ],
+        "truoc-bang": [
+          236,
+          206
+        ],
+        "truoc-cua": [
+          280,
+          206
+        ],
+        "giua": [
+          180,
+          206
+        ],
+        "ban": [
+          370,
+          200,
+          200
+        ],
+        "tren-ban": [
+          370,
+          168,
+          210
+        ],
+        "ngoai-phai": [
+          440,
+          206
+        ],
+        "sau-ban": [
+          372,
+          192,
+          190
+        ],
+        "tren-ban-trai": [
+          348,
+          168,
+          210
+        ],
+        "chot": [
+          290,
+          200,
+          205
+        ],
+        "trong-cua": [
+          320,
+          200,
+          115
+        ]
+      }
+    },
+    "van-phong": {
+      "name": "Phòng nghiệp vụ, tầng 3",
+      "building": "toa-hac-giay",
+      "tint": "d3",
+      "slots": {
+        "cua-1": [
+          40,
+          200,
+          110
+        ],
+        "cua-2": [
+          100,
+          200,
+          110
+        ],
+        "cua-3": [
+          160,
+          200,
+          110
+        ],
+        "truoc-1": [
+          40,
+          206,
+          206
+        ],
+        "truoc-2": [
+          100,
+          206,
+          206
+        ],
+        "truoc-3": [
+          160,
+          206,
+          206
+        ],
+        "bang": [
+          232,
+          116,
+          100
+        ],
+        "ban": [
+          318,
+          200,
+          200
+        ],
+        "sau-ban": [
+          318,
+          176,
+          170
+        ],
+        "tren-ban-trai": [
+          282,
+          150,
+          210
+        ],
+        "tren-ban-giua": [
+          318,
+          150,
+          211
+        ],
+        "tren-ban-phai": [
+          354,
+          150,
+          212
+        ],
+        "giua": [
+          222,
+          206,
+          216
+        ],
+        "khach": [
+          250,
+          206,
+          216
+        ],
+        "ngoai-phai": [
+          440,
+          206
+        ],
+        "ngoai-trai": [
+          -40,
+          206
+        ],
+        "tren-bang": [
+          222,
+          80,
+          105
+        ],
+        "tren-bang-2": [
+          254,
+          102,
+          106
+        ]
+      }
+    }
+  },
+  "buildings": {
+    "toa-hac-giay": {
+      "name": "Tòa nhà Hạc Giấy",
+      "domains": [
+        "D3",
+        "D5"
+      ],
+      "at": [
+        210,
+        96
+      ]
+    },
+    "xuong": {
+      "name": "Xưởng hồ sơ",
+      "domains": [
+        "D1"
+      ],
+      "at": [
+        78,
+        168
+      ]
+    },
+    "truong": {
+      "name": "Trường buổi tối",
+      "domains": [
+        "D4"
+      ],
+      "at": [
+        330,
+        172
+      ]
+    },
+    "hoi-truong": {
+      "name": "Phòng họp hội đồng",
+      "domains": [
+        "D6"
+      ],
+      "at": [
+        330,
+        70
+      ]
+    },
+    "thu-vien": {
+      "name": "Phòng đọc thuê",
+      "domains": [
+        "D2"
+      ],
+      "at": [
+        86,
+        70
+      ]
+    },
+    "hanh-chinh": {
+      "name": "Tòa hành chính",
+      "domains": [
+        "D7"
+      ],
+      "at": [
+        210,
+        196
+      ]
+    }
+  }
+}

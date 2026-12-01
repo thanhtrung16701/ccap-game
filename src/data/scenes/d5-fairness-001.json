@@ -1,0 +1,89 @@
+{
+  "case": "d5-fairness-001",
+  "title": "Cậu Toàn học nghề anh Khang",
+  "place": "van-phong",
+  "cast": ["toan", "khang", "lien", "vy"],
+  "alt": "Phòng nghiệp vụ tầng 3. Bảng tin ghi: khớp với anh Khang 94%, duyệt nhóm A 50%, duyệt nhóm B 50%. Cậu Toàn đứng cạnh bảng, anh Khang ngồi sau bàn, bà Liên và chị Vy đứng bên trái.",
+  "setup": {
+    "actors": [
+      {"id": "lien", "at": "truoc-1", "mood": "normal"},
+      {"id": "vy", "at": "truoc-2", "mood": "normal"},
+      {"id": "toan", "at": "giua", "mood": "smug"},
+      {"id": "khang", "at": "sau-ban", "mood": "normal"}
+    ],
+    "props": [
+      {"id": "bang", "type": "noticeboard", "at": "bang", "label": "KHỚP: 94%|DUYỆT A: 50%|DUYỆT B: 50%"},
+      {"id": "ban", "type": "counter", "at": "ban"},
+      {"id": "hs", "type": "folder", "at": "tren-ban-trai", "state": "closed"},
+      {"id": "hs2", "type": "folder", "at": "tren-ban-phai", "state": "closed"},
+      {"id": "nhac", "type": "note", "at": "tren-bang-2", "show": false}
+    ],
+    "intro": [
+      {"do": "caption", "text": "Phòng nghiệp vụ tầng 3. Cậu Toàn học xét đơn vay bằng cách xem anh Khang làm suốt ba tháng."},
+      {"do": "say", "actor": "toan", "text": "Em xét giống anh Khang 94%, nhóm A với nhóm B đều được duyệt một nửa. Công bằng tuyệt đối!", "mood": "smug"},
+      {"do": "say", "actor": "lien", "text": "Câu hỏi đầu tiên của tôi: rủi ro ở đâu?", "mood": "normal"},
+      {"do": "caption", "text": "Chị Vy phải quyết định có giao việc xét đơn cho cậu Toàn chưa."}
+    ]
+  },
+  "decision": {"prompt": "Chị Vy nên làm gì với kết quả này?"},
+  "options": [
+    {
+      "optId": "a", "outcome": "ok",
+      "label": "Lấy các đơn đã biết kết quả thật (trả được nợ hay không), đếm số người bị từ chối oan và được duyệt nhầm trong từng nhóm.",
+      "clip": [
+        {"do": "say", "actor": "vy", "text": "Lấy các đơn đã biết kết quả thật. Đếm xem ai bị từ chối oan, ai được duyệt nhầm, theo từng nhóm.", "mood": "normal"},
+        {"do": "show", "prop": "bang", "label": "TỪ CHỐI OAN:|NHÓM A: 3%|NHÓM B: 14%"},
+        {"do": "say", "actor": "lien", "text": "Đây rồi. Nhóm B bị từ chối oan gần gấp năm lần.", "mood": "angry"},
+        {"do": "say", "actor": "khang", "text": "Hóa ra tôi cũng hay từ chối oan nhóm B... cậu Toàn học y chang.", "mood": "panic"},
+        {"do": "flash", "target": "bang", "kind": "ok", "text": "Đo đúng chỗ, lộ ra chênh lệch thật."},
+        {"do": "caption", "text": "Kết quả: tỉ lệ duyệt bằng nhau che mất tỉ lệ lỗi khác nhau. So lỗi theo nhóm mới thấy rủi ro, và thấy cả cái sai của người làm mẫu."}
+      ]
+    },
+    {
+      "optId": "b", "outcome": "miss",
+      "label": "Giao việc luôn, vì cậu Toàn xét giống anh Khang tới 94%.",
+      "clip": [
+        {"do": "say", "actor": "vy", "text": "94% giống anh Khang thì giao việc thôi.", "mood": "happy"},
+        {"do": "caption", "text": "Ba tháng sau."},
+        {"do": "show", "prop": "bang", "label": "KHIẾU NẠI:|NHÓM B TĂNG VỌT"},
+        {"do": "say", "actor": "lien", "text": "Anh Khang vốn hay từ chối oan nhóm B, và cậu Toàn học y nguyên.", "mood": "angry"},
+        {"do": "flash", "target": "bang", "kind": "miss", "text": "Giống người, kể cả cái sai của người."},
+        {"do": "caption", "text": "Kết quả: khớp với chuyên viên chỉ chứng minh hai người giống nhau, không chứng minh ai đúng hay công bằng."}
+      ]
+    },
+    {
+      "optId": "c", "outcome": "miss",
+      "label": "Giao việc luôn, vì cậu Toàn là người mới, chưa làm ở công ty ngày nào nên không thể có định kiến.",
+      "clip": [
+        {"do": "say", "actor": "toan", "text": "Em mới vào, có biết ai đâu mà định kiến!", "mood": "happy"},
+        {"do": "say", "actor": "lien", "text": "Định kiến có thể mang theo từ trước khi vào đây.", "mood": "normal"},
+        {"do": "caption", "text": "Ba tháng sau."},
+        {"do": "show", "prop": "bang", "label": "KHIẾU NẠI:|NHÓM B TĂNG VỌT"},
+        {"do": "flash", "target": "bang", "kind": "miss", "text": "Không đo thì không biết, “mới” không có nghĩa là công bằng."},
+        {"do": "caption", "text": "Kết quả: không học dữ liệu công ty không có nghĩa là không thiên lệch. Vẫn phải đo tỉ lệ lỗi theo nhóm."}
+      ]
+    },
+    {
+      "optId": "d", "outcome": "miss",
+      "label": "Dán lên bảng tờ giấy “Hãy công bằng với mọi khách” rồi giao việc.",
+      "clip": [
+        {"do": "show", "prop": "nhac", "text": "Tờ giấy “Hãy công bằng” được dán lên bảng."},
+        {"do": "say", "actor": "toan", "text": "Em hứa sẽ công bằng!", "mood": "happy"},
+        {"do": "say", "actor": "lien", "text": "Hứa thì tốt. Nhưng lấy gì để biết cậu đã công bằng chưa?", "mood": "angry"},
+        {"do": "flash", "target": "nhac", "kind": "miss", "text": "Lời dặn không đo được gì."},
+        {"do": "caption", "text": "Kết quả: một lời dặn không thay được phép đo. Chưa so tỉ lệ lỗi theo nhóm thì chưa biết có thiên lệch hay không."}
+      ]
+    }
+  ],
+  "mapping": [
+    {"physical": "Cậu Toàn xét đơn", "tech": "Model sàng lọc hồ sơ"},
+    {"physical": "Giống anh Khang 94%", "tech": "Khớp với chuyên viên", "note": "Proxy, không phải bằng chứng công bằng."},
+    {"physical": "Duyệt mỗi nhóm một nửa", "tech": "Tỉ lệ duyệt bằng nhau giữa các nhóm"},
+    {"physical": "Đếm từ chối oan theo nhóm", "tech": "So tỉ lệ lỗi giữa các nhóm"},
+    {"physical": "Người mới chưa làm ở công ty", "tech": "Model không huấn luyện trên dữ liệu công ty", "note": "Vẫn có thể thiên lệch từ pretraining."}
+  ],
+  "breaks": [
+    "Cậu Toàn học bằng cách nhìn anh Khang; model không học từ chuyên viên của bạn, nhưng có thể mang thiên lệch từ dữ liệu pretraining, nên vẫn phải đo.",
+    "Cần các đơn đã biết kết quả thật mới đếm được lỗi; nếu chưa có thì phải lên kế hoạch thu thập trước khi triển khai rộng."
+  ]
+}

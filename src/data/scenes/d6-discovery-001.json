@@ -1,0 +1,87 @@
+{
+  "case": "d6-discovery-001",
+  "title": "“Làm cho khách vui hơn”",
+  "place": "phong-hop",
+  "cast": ["dai", "vy", "kiet", "toan"],
+  "alt": "Phòng họp hội đồng. Bảng trắng ghi: làm khách vui hơn. Ông Đại và chị Vy ngồi bàn họp, anh Kiệt đứng cạnh bảng, cậu Toàn ở cửa.",
+  "setup": {
+    "actors": [
+      {"id": "dai", "at": "ghe-2", "mood": "happy"},
+      {"id": "vy", "at": "ghe-3", "mood": "normal"},
+      {"id": "kiet", "at": "dien-gia", "mood": "normal"},
+      {"id": "toan", "at": "cua", "mood": "happy", "dir": -1}
+    ],
+    "props": [
+      {"id": "bang", "type": "whiteboard", "at": "bang-trang", "label": "LÀM KHÁCH VUI HƠN"},
+      {"id": "ban", "type": "table", "at": "ban-hop"},
+      {"id": "phieu", "type": "stack", "at": "tren-ban-1", "show": false},
+      {"id": "thung", "type": "sign", "at": "tren-ban-1", "label": "CHATBOT", "show": false}
+    ],
+    "intro": [
+      {"do": "caption", "text": "Phòng họp hội đồng. Ông Đại tài trợ dự án mới."},
+      {"do": "say", "actor": "dai", "text": "Tôi muốn dùng AI để làm khách vui hơn. Thế thôi!", "mood": "happy"},
+      {"do": "say", "actor": "toan", "text": "Em làm được ngay! Mai có bản chạy thử!", "mood": "happy"},
+      {"do": "caption", "text": "Anh Kiệt phụ trách dự án. Việc đầu tiên nên làm là gì?"}
+    ]
+  },
+  "decision": {"prompt": "Anh Kiệt nên làm gì đầu tiên?"},
+  "options": [
+    {
+      "optId": "a", "outcome": "ok",
+      "label": "Ngồi lại với ông Đại, hỏi lần lượt: khách đang không vui ở đâu, đo bằng gì, có ràng buộc gì, thế nào là đạt và thế nào là thất bại.",
+      "clip": [
+        {"do": "show", "prop": "bang", "label": "KHÁCH KHÔNG VUI Ở ĐÂU?|ĐO BẰNG GÌ? RÀNG BUỘC?|ĐẠT KHI NÀO?"},
+        {"do": "say", "actor": "kiet", "text": "Khách đang không vui nhất ở chỗ nào ạ?", "mood": "normal"},
+        {"do": "say", "actor": "dai", "text": "Chờ tiền bồi thường 21 ngày, tổng đài toàn than chuyện đó.", "mood": "normal"},
+        {"do": "say", "actor": "vy", "text": "Ràng buộc: dữ liệu y tế không ra khỏi hệ thống.", "mood": "normal"},
+        {"do": "show", "prop": "bang", "label": "BỒI THƯỜNG: 21 → 7 NGÀY|DỮ LIỆU Y TẾ Ở LẠI|TRÊN 10 NGÀY = THẤT BẠI"},
+        {"do": "flash", "target": "bang", "kind": "ok", "text": "Từ một mong muốn mơ hồ thành bài toán đo được."},
+        {"do": "caption", "text": "Kết quả: hỏi trước, làm sau. Biết điểm đang hỏng, cách đo và ràng buộc rồi mới chọn giải pháp."}
+      ]
+    },
+    {
+      "optId": "b", "outcome": "miss",
+      "label": "Để cậu Toàn dựng ngay một chatbot trên website cho kịp có bản chạy thử.",
+      "clip": [
+        {"do": "show", "prop": "thung", "text": "Cậu Toàn mang tới một chatbot."},
+        {"do": "say", "actor": "toan", "text": "Chatbot biết chào hỏi, kể chuyện cười, đổi màu giao diện!", "mood": "happy"},
+        {"do": "say", "actor": "dai", "text": "Khách than chờ tiền bồi thường 21 ngày, chứ có ai than thiếu chuyện cười đâu?", "mood": "angry"},
+        {"do": "flash", "target": "thung", "kind": "miss", "text": "Làm nhanh, nhưng giải sai bài toán."},
+        {"do": "caption", "text": "Kết quả: chọn giải pháp trước khi biết vấn đề. Bản chạy thử có, giá trị thì chưa."}
+      ]
+    },
+    {
+      "optId": "c", "outcome": "half",
+      "label": "Phát phiếu khảo sát khách rồi làm tính năng AI được yêu cầu nhiều nhất.",
+      "clip": [
+        {"do": "show", "prop": "phieu", "text": "Phiếu khảo sát được gửi đi, thu về một chồng."},
+        {"do": "say", "actor": "kiet", "text": "Khách muốn nhiều nhất là... ứng dụng đẹp hơn!", "mood": "happy"},
+        {"do": "show", "prop": "bang", "label": "TÍNH NĂNG: ỨNG DỤNG ĐẸP|ĐO BẰNG GÌ? ???"},
+        {"do": "say", "actor": "vy", "text": "Đẹp hơn thì đo thế nào? Và tiền bồi thường vẫn chậm 21 ngày.", "mood": "normal"},
+        {"do": "flash", "target": "bang", "kind": "half", "text": "Có tiếng nói của khách, thiếu cách đo và ràng buộc."},
+        {"do": "caption", "text": "Kết quả: đúng một phần. Lắng nghe khách là tốt, nhưng nhảy thẳng tới tính năng thì bỏ qua metric, ràng buộc và tiêu chí thành công."}
+      ]
+    },
+    {
+      "optId": "d", "outcome": "waste",
+      "label": "Đề xuất một nền tảng AI toàn diện phủ mọi kênh chăm sóc khách hàng.",
+      "clip": [
+        {"do": "show", "prop": "bang", "label": "NỀN TẢNG AI|MỌI KÊNH · MỌI PHÒNG BAN"},
+        {"do": "say", "actor": "kiet", "text": "Phủ hết! Điện thoại, thư, ứng dụng, quầy giao dịch!", "mood": "happy"},
+        {"do": "say", "actor": "dai", "text": "Bao nhiêu tiền? Bao giờ xong? Lấy gì đo là thành công?", "mood": "panic"},
+        {"do": "flash", "target": "bang", "kind": "waste", "text": "To, đắt, và không biết đích ở đâu."},
+        {"do": "caption", "text": "Kết quả: làm to hơn khi chưa có vấn đề cụ thể. Phạm vi phình ra mà không có thước đo thành công."}
+      ]
+    }
+  ],
+  "mapping": [
+    {"physical": "“Làm khách vui hơn”", "tech": "Yêu cầu mơ hồ của nhà tài trợ"},
+    {"physical": "Hỏi khách không vui ở đâu", "tech": "Xác định quyết định hoặc điểm chạm đang lỗi"},
+    {"physical": "Đo bằng gì, đạt khi nào", "tech": "Metric mục tiêu, tiêu chí thành công và ngưỡng thất bại"},
+    {"physical": "Dữ liệu y tế ở lại", "tech": "Ràng buộc phi chức năng"}
+  ],
+  "breaks": [
+    "Ở đây ông Đại trả lời ngay; ngoài đời khám phá thường cần workshop với nhiều bên và dữ liệu thật.",
+    "Bản chạy thử không có lỗi; nó chỉ sai thứ tự khi làm trước lúc biết bài toán."
+  ]
+}

@@ -1,0 +1,192 @@
+[
+  {
+    "id": "d6-sla-001",
+    "title": "SLA \"nhanh và ổn định\"",
+    "domain": "D6",
+    "src": "D6 · Quy tắc quyết định · SLA có ý nghĩa vận hành nhất",
+    "refQ": [
+      52,
+      104,
+      41
+    ],
+    "difficulty": 1,
+    "stem": "Nhà tài trợ dự án chatbot nội bộ ghi trong yêu cầu: \"Hệ thống phải nhanh và ổn định.\" Đội vận hành cần một cam kết dịch vụ để giám sát được và biết phải làm gì khi vi phạm.",
+    "question": "Cách diễn đạt SLA nào có ý nghĩa vận hành nhất?",
+    "signals": [
+      "nhanh và ổn định",
+      "giám sát được",
+      "khi vi phạm"
+    ],
+    "pick": 1,
+    "options": [
+      {
+        "id": "a",
+        "correct": true,
+        "principle": "P6",
+        "text": "Độ trễ p95 dưới 800 ms, đo trên cửa sổ 28 ngày; khi vi phạm thì mở sự cố và báo cáo nguyên nhân cho nhà tài trợ trong 5 ngày làm việc.",
+        "why": "Đủ 4 thành phần: metric, ngưỡng, kỳ đo, hậu quả khi vi phạm. Đội vận hành biết đo gì, khi nào là vi phạm và phải làm gì."
+      },
+      {
+        "id": "b",
+        "trap": "T10",
+        "text": "Độ trễ p95 dưới 800 ms.",
+        "why": "Có metric và ngưỡng nhưng thiếu kỳ đo và hậu quả, nên không biết khi nào tính là vi phạm và ai làm gì."
+      },
+      {
+        "id": "c",
+        "trap": "T1",
+        "text": "Mọi yêu cầu đều phải phản hồi dưới 800 ms, không có ngoại lệ.",
+        "why": "Tuyệt đối hóa: không hệ thống nào bảo đảm 100% yêu cầu, nên cam kết này vi phạm ngay từ đầu và không dùng được."
+      },
+      {
+        "id": "d",
+        "trap": "T10",
+        "text": "Hệ thống nhanh và ổn định, được đội vận hành theo dõi hằng ngày trên dashboard.",
+        "why": "Có hoạt động giám sát nhưng vẫn không có metric và ngưỡng, nên không đo được là đạt hay không."
+      }
+    ],
+    "lesson": "SLA đo được = metric + ngưỡng + kỳ đo + hậu quả khi vi phạm."
+  },
+  {
+    "id": "d6-board-001",
+    "title": "20 phút trước hội đồng",
+    "domain": "D6",
+    "src": "D6 · Quy tắc quyết định · Hội đồng gồm CFO, pháp chế, CIO; Tóm tắt cho nhà tài trợ",
+    "refQ": [
+      12,
+      17,
+      130
+    ],
+    "difficulty": 1,
+    "stem": "Bạn trình bày kết quả thí điểm trợ lý AI xử lý hồ sơ bồi thường trước hội đồng gồm giám đốc tài chính, trưởng pháp chế và giám đốc công nghệ. Hội đồng cần quyết định có mở rộng ra toàn công ty hay không, trong một buổi họp 20 phút.",
+    "question": "Cách mở đầu bài trình bày phù hợp nhất là gì?",
+    "signals": [
+      "cần quyết định",
+      "20 phút",
+      "giám đốc tài chính, trưởng pháp chế và giám đốc công nghệ"
+    ],
+    "pick": 1,
+    "options": [
+      {
+        "id": "a",
+        "correct": true,
+        "principle": "P2",
+        "text": "Nêu ngay quyết định cần thông qua và khuyến nghị, rồi lần lượt trả lời mối quan tâm chính của từng người: chi phí và lợi ích, rủi ro pháp lý, tích hợp và vận hành.",
+        "why": "Hội đồng đọc để ra quyết định: biết trước mình cần quyết gì, rồi thấy mối quan tâm của mình được trả lời."
+      },
+      {
+        "id": "b",
+        "trap": "T5",
+        "text": "Mở đầu bằng sơ đồ kiến trúc và sequence diagram để hội đồng hiểu hệ thống vận hành thế nào.",
+        "why": "Đúng tài liệu nhưng sai người đọc: sơ đồ chi tiết dành cho đội triển khai, không giúp hội đồng ra quyết định."
+      },
+      {
+        "id": "c",
+        "trap": "T10",
+        "text": "Gửi trước báo cáo 40 trang đầy đủ số liệu và dùng buổi họp để hỏi đáp tự do.",
+        "why": "Đầy đủ nhưng lệch trọng tâm: không nêu quyết định cần thông qua, 20 phút dễ trôi qua mà không ai chốt."
+      },
+      {
+        "id": "d",
+        "trap": "T6",
+        "text": "Chỉ nêu lợi ích và số liệu tích cực, không nhắc rủi ro để hội đồng không do dự.",
+        "why": "Giấu rủi ro là bỏ qua vai trò quản trị của hội đồng; pháp chế sẽ hỏi ngay, và quyết định thiếu thông tin."
+      }
+    ],
+    "lesson": "Với lãnh đạo: mở đầu bằng quyết định, rồi kết quả kinh doanh, đánh đổi và rủi ro theo đúng mối quan tâm của từng người."
+  },
+  {
+    "id": "d6-discovery-001",
+    "title": "“Cải thiện trải nghiệm khách hàng”",
+    "domain": "D6",
+    "src": "D6 · Quy tắc quyết định · Nhà tài trợ muốn “AI cải thiện trải nghiệm khách hàng”",
+    "refQ": [
+      109,
+      110,
+      58
+    ],
+    "difficulty": 1,
+    "stem": "Nhà tài trợ dự án nói: “Tôi muốn dùng AI để cải thiện trải nghiệm khách hàng.” Chưa có số liệu, phạm vi hay tiêu chí nào khác. Đội kỹ thuật đã sẵn sàng bắt tay xây dựng.",
+    "question": "Việc nên làm đầu tiên là gì?",
+    "signals": [
+      "cải thiện trải nghiệm khách hàng",
+      "Chưa có số liệu, phạm vi hay tiêu chí",
+      "sẵn sàng bắt tay xây dựng"
+    ],
+    "pick": 1,
+    "options": [
+      {
+        "id": "a",
+        "text": "Khám phá có cấu trúc: hỏi quyết định hay điểm chạm nào đang có vấn đề, metric mục tiêu, ràng buộc phi chức năng, tiêu chí thành công và ngưỡng thất bại.",
+        "why": "Xác định trước, làm sau: yêu cầu mơ hồ phải được phân rã thành vấn đề cụ thể và cách đo trước khi chọn giải pháp.",
+        "correct": true,
+        "principle": "P2"
+      },
+      {
+        "id": "b",
+        "text": "Xây ngay một chatbot trên website để có bản demo sớm cho nhà tài trợ.",
+        "why": "Sai thứ tự: chọn giải pháp khi chưa biết vấn đề nằm ở đâu. Demo nhanh nhưng có thể giải sai bài toán.",
+        "trap": "T8"
+      },
+      {
+        "id": "c",
+        "text": "Khảo sát mức hài lòng của khách rồi làm tính năng AI được yêu cầu nhiều nhất.",
+        "why": "Đúng một phần: lắng nghe khách là tốt, nhưng nhảy thẳng tới tính năng mà bỏ qua metric mục tiêu, ràng buộc và tiêu chí thành công.",
+        "trap": "T10"
+      },
+      {
+        "id": "d",
+        "text": "Đề xuất một nền tảng AI toàn diện phủ mọi kênh chăm sóc khách hàng.",
+        "why": "Làm to hơn khi chưa có vấn đề cụ thể: phạm vi lớn, chi phí lớn, không có cách đo thành công.",
+        "trap": "T2"
+      }
+    ],
+    "lesson": "Yêu cầu mơ hồ → khám phá có cấu trúc: điểm nào đang hỏng, đo bằng gì, ràng buộc gì, khi nào là đạt."
+  },
+  {
+    "id": "d6-scope-001",
+    "title": "Thêm tính năng ở tuần thứ 6",
+    "domain": "D6",
+    "src": "D6 · Quy tắc quyết định · Thêm phạm vi lớn giữa chừng",
+    "refQ": [
+      50
+    ],
+    "difficulty": 2,
+    "stem": "Dự án trợ lý tóm tắt hồ sơ đang ở tuần 6 trên 10. Trưởng phòng kinh doanh yêu cầu thêm tính năng tự động soạn thư chào bán cho khách, và muốn giữ nguyên ngày ra mắt.",
+    "question": "Phản hồi nào phù hợp nhất?",
+    "signals": [
+      "tuần 6 trên 10",
+      "thêm tính năng",
+      "giữ nguyên ngày ra mắt"
+    ],
+    "pick": 1,
+    "options": [
+      {
+        "id": "a",
+        "text": "Ghi nhận yêu cầu, nêu rõ ảnh hưởng tới tiến độ, chi phí và rủi ro, rồi đưa phương án để nhà tài trợ chọn: làm ở giai đoạn sau, bớt phạm vi khác, hoặc gia hạn.",
+        "why": "Thay đổi phạm vi phải được nhìn thấy và quyết định bởi người có quyền đánh đổi; đội chỉ đưa thông tin và phương án.",
+        "correct": true,
+        "principle": "P2"
+      },
+      {
+        "id": "b",
+        "text": "Âm thầm nhận thêm và cho đội làm thêm giờ để kịp ngày ra mắt.",
+        "why": "Bỏ qua quản trị: nhà tài trợ không biết có đánh đổi, chất lượng và đội đều chịu thiệt.",
+        "trap": "T6"
+      },
+      {
+        "id": "c",
+        "text": "Từ chối thẳng vì phạm vi đã chốt từ đầu.",
+        "why": "Tuyệt đối hóa: bỏ qua một nhu cầu có thể chính đáng, và giành luôn quyết định của nhà tài trợ.",
+        "trap": "T1"
+      },
+      {
+        "id": "d",
+        "text": "Bắt tay làm ngay phần soạn thư, đánh giá ảnh hưởng tiến độ sau.",
+        "why": "Sai thứ tự: hành động trước khi nêu ảnh hưởng, đến lúc lộ ra thì không còn chỗ để chọn phương án.",
+        "trap": "T8"
+      }
+    ],
+    "lesson": "Thay đổi phạm vi: ghi nhận, nêu ảnh hưởng, đưa phương án (làm sau, bớt phạm vi, gia hạn)."
+  }
+]

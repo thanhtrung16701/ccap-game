@@ -1,0 +1,87 @@
+{
+  "case": "d1-value-001",
+  "title": "Máy nhanh, hàng vẫn ùn",
+  "place": "xuong",
+  "cast": ["tu", "dai", "nam"],
+  "alt": "Xưởng hồ sơ. Trạm Xử lý bên trái có máy mới, trạm Phê duyệt bên phải chất một chồng hồ sơ đang chờ. Bảng điểm ghi 47 phút còn 6 phút, số hồ sơ xong mỗi tuần vẫn 120. Đồng hồ tiền điện ở mức cao.",
+  "setup": {
+    "actors": [
+      {"id": "nam", "at": "truoc-1", "mood": "happy"},
+      {"id": "tu", "at": "truoc-2", "mood": "happy"},
+      {"id": "dai", "at": "goc-trai", "mood": "angry"}
+    ],
+    "props": [
+      {"id": "bang", "type": "conveyor", "at": "bang-chuyen", "state": "running"},
+      {"id": "s1", "type": "station", "at": "tram-1", "label": "XỬ LÝ"},
+      {"id": "s4", "type": "station", "at": "tram-4", "label": "PHÊ DUYỆT"},
+      {"id": "diem", "type": "scoreboard", "at": "tren-2", "label": "47 → 6 PHÚT|120 HS/TUẦN"},
+      {"id": "cho", "type": "pile", "at": "tren-4"},
+      {"id": "dh", "type": "meter", "at": "dong-ho", "state": "high", "label": "TIỀN ĐIỆN"}
+    ],
+    "intro": [
+      {"do": "caption", "text": "Xưởng hồ sơ, ba tháng sau khi lắp máy mới ở trạm xử lý."},
+      {"do": "say", "actor": "tu", "text": "Trạm xử lý giờ chỉ mất 6 phút một hồ sơ, trước là 47 phút!", "mood": "happy"},
+      {"do": "say", "actor": "dai", "text": "Thế sao số hồ sơ xong mỗi tuần vẫn 120? Mà tiền điện lại tăng 22%?", "mood": "angry"},
+      {"do": "caption", "text": "Ông Đại cần một nhận định đúng về giá trị."}
+    ]
+  },
+  "decision": {"prompt": "Anh Tú nên báo cáo với ông Đại thế nào?"},
+  "options": [
+    {
+      "optId": "a", "outcome": "ok",
+      "label": "Trạm xử lý nhanh hơn thật, nhưng hồ sơ vẫn ùn ở trạm phê duyệt nên số xong mỗi tuần không tăng; còn tiền điện tăng là việc phải xử lý riêng.",
+      "clip": [
+        {"do": "flash", "target": "s1", "kind": "ok", "text": "Trạm xử lý: nhanh hơn thật."},
+        {"do": "say", "actor": "tu", "text": "Nút thắt nằm ở trạm phê duyệt, hồ sơ xếp hàng ở đó.", "mood": "normal"},
+        {"do": "flash", "target": "cho", "kind": "miss", "text": "Đầu ra chưa tăng: hồ sơ vẫn chờ duyệt."},
+        {"do": "flash", "target": "dh", "kind": "waste", "text": "Tiền điện tăng 22%: cần xử lý riêng."},
+        {"do": "say", "actor": "dai", "text": "Rõ từng con số. Giờ tôi biết phải gỡ chỗ nào.", "mood": "happy"},
+        {"do": "caption", "text": "Kết quả: mỗi con số trả lời một câu hỏi. Nhanh hơn ở một trạm chưa phải làm được nhiều hơn, và chi phí là chuyện riêng."}
+      ]
+    },
+    {
+      "optId": "b", "outcome": "miss",
+      "label": "Báo rằng xưởng giờ làm được nhiều gấp 8 lần, vì 47 phút còn 6 phút.",
+      "clip": [
+        {"do": "say", "actor": "tu", "text": "Năng suất gấp 8 lần ạ!", "mood": "happy"},
+        {"do": "show", "prop": "diem", "label": "x8 ???|120 HS/TUẦN"},
+        {"do": "say", "actor": "dai", "text": "Gấp 8 lần mà sao tuần nào cũng vẫn 120 hồ sơ?", "mood": "angry"},
+        {"do": "flash", "target": "cho", "kind": "miss", "text": "Hồ sơ vẫn ùn ở phê duyệt."},
+        {"do": "caption", "text": "Kết quả: thời gian ở một trạm chỉ là số đo thay thế. Đầu ra không tăng thì chưa có năng suất."}
+      ]
+    },
+    {
+      "optId": "c", "outcome": "miss",
+      "label": "Báo dự án thất bại vì tiền điện tăng, đề nghị tháo máy mới.",
+      "clip": [
+        {"do": "say", "actor": "tu", "text": "Thất bại rồi, tháo máy thôi!", "mood": "panic"},
+        {"do": "show", "prop": "s1", "state": "broken", "text": "Máy mới bị tháo."},
+        {"do": "show", "prop": "diem", "label": "47 PHÚT|120 HS/TUẦN"},
+        {"do": "say", "actor": "nam", "text": "Thế là trạm xử lý chậm như cũ, mà phê duyệt vẫn ùn.", "mood": "normal"},
+        {"do": "flash", "target": "s1", "kind": "miss", "text": "Vứt bỏ cải thiện có thật."},
+        {"do": "caption", "text": "Kết quả: tuyệt đối hóa. Cải thiện ở trạm xử lý là thật; vấn đề nằm ở nút thắt phê duyệt và chi phí."}
+      ]
+    },
+    {
+      "optId": "d", "outcome": "waste",
+      "label": "Lắp ngay máy mới cho cả 10 xưởng trong công ty vì thời gian xử lý giảm 87%.",
+      "clip": [
+        {"do": "say", "actor": "tu", "text": "Giảm 87%! Lắp cho cả 10 xưởng luôn ạ!", "mood": "happy"},
+        {"do": "show", "prop": "dh", "state": "wild", "text": "Tiền điện của cả 10 xưởng cùng tăng."},
+        {"do": "say", "actor": "dai", "text": "Mười xưởng cùng tăng chi phí, mà xưởng nào cũng vẫn 120 hồ sơ một tuần?", "mood": "panic"},
+        {"do": "flash", "target": "dh", "kind": "waste", "text": "Nhân rộng cả cái chưa hiệu quả."},
+        {"do": "caption", "text": "Kết quả: nhân rộng khi chưa có năng suất chỉ nhân chi phí lên. Gỡ nút thắt và chi phí trước."}
+      ]
+    }
+  ],
+  "mapping": [
+    {"physical": "Thời gian ở trạm xử lý", "tech": "Hiệu suất (thời gian mỗi hồ sơ)"},
+    {"physical": "Số hồ sơ xong mỗi tuần", "tech": "Năng suất (đầu ra)"},
+    {"physical": "Tiền điện", "tech": "Chi phí của giải pháp"},
+    {"physical": "Trạm phê duyệt ùn hồ sơ", "tech": "Nút thắt nằm ngoài phần AI làm"}
+  ],
+  "breaks": [
+    "Ở xưởng thật, chồng hồ sơ chờ nhìn thấy ngay; trong dự án AI phải đo đầu ra của cả quy trình mới thấy nút thắt.",
+    "Thời gian giảm vẫn có thể có giá trị (ví dụ nhân viên làm thêm việc khác), nhưng phải chứng minh bằng số liệu đầu ra, không suy ra từ thời gian."
+  ]
+}

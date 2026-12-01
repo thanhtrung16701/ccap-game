@@ -1,0 +1,299 @@
+{
+  "case": "d2-effort-001",
+  "title": "Núm cẩn thận của bác Thông",
+  "place": "phong-doc",
+  "cast": [
+    "thong",
+    "khang",
+    "bao",
+    "toan"
+  ],
+  "alt": "Phòng đọc thuê. Bác Thông ngồi sau bàn phân loại một xấp ticket. Trên bàn có núm vặn độ cẩn thận đang ở mức cao. Anh Khang đứng cạnh bàn, bác Bảo gác ở cửa. Đồng hồ tiền và thời gian trên tường ở mức cao.",
+  "setup": {
+    "actors": [
+      {
+        "id": "thong",
+        "at": "nguoi-doc",
+        "mood": "smug"
+      },
+      {
+        "id": "khang",
+        "at": "khach",
+        "mood": "panic",
+        "dir": -1
+      },
+      {
+        "id": "bao",
+        "at": "cua",
+        "mood": "normal",
+        "dir": -1
+      },
+      {
+        "id": "toan",
+        "at": "ngoai-phai",
+        "mood": "happy",
+        "dir": -1
+      }
+    ],
+    "props": [
+      {
+        "id": "ban",
+        "type": "table",
+        "at": "ban-doc"
+      },
+      {
+        "id": "ve",
+        "type": "pile",
+        "at": "ban-trai"
+      },
+      {
+        "id": "num",
+        "type": "dial",
+        "at": "num",
+        "state": "high"
+      },
+      {
+        "id": "dh",
+        "type": "meter",
+        "at": "dong-ho",
+        "state": "high",
+        "label": "TIỀN & THỜI GIAN"
+      },
+      {
+        "id": "ly",
+        "type": "cup",
+        "at": "ban-phai",
+        "show": false
+      },
+      {
+        "id": "mau",
+        "type": "papers",
+        "at": "ban-phai",
+        "show": false
+      }
+    ],
+    "intro": [
+      {
+        "do": "caption",
+        "text": "Bác Thông giờ chuyên phân loại ticket. Bác phân loại đúng hết, nhưng núm cẩn thận đang để mức cao."
+      },
+      {
+        "do": "say",
+        "actor": "thong",
+        "text": "Ticket đổi mật khẩu à? Để bác đọc lại ba lần, tra từ điển, suy ngẫm thêm cho chắc!",
+        "mood": "smug"
+      },
+      {
+        "do": "say",
+        "actor": "khang",
+        "text": "Đúng thì đúng, nhưng tiền và thời gian vượt ngân sách 30%. Mà phòng này chỉ được dùng bác Thông, người đã qua thẩm định an ninh.",
+        "mood": "panic"
+      },
+      {
+        "do": "caption",
+        "text": "Bạn thử cách nào trước tiên?"
+      }
+    ]
+  },
+  "decision": {
+    "prompt": "Anh Khang nên thử cách nào trước tiên?"
+  },
+  "options": [
+    {
+      "optId": "a",
+      "outcome": "ok",
+      "label": "Vặn núm cẩn thận xuống một nấc, rồi chấm lại một xấp ticket mẫu xem kết quả còn đúng không.",
+      "clip": [
+        {
+          "do": "show",
+          "prop": "num",
+          "state": "medium",
+          "text": "Núm cẩn thận vặn xuống một nấc."
+        },
+        {
+          "do": "say",
+          "actor": "thong",
+          "text": "Việc dễ thì đọc một lượt là đủ.",
+          "mood": "happy"
+        },
+        {
+          "do": "show",
+          "prop": "dh",
+          "state": "low"
+        },
+        {
+          "do": "show",
+          "prop": "mau",
+          "state": "graded",
+          "text": "Anh Khang chấm lại một xấp ticket mẫu."
+        },
+        {
+          "do": "say",
+          "actor": "khang",
+          "text": "Xấp mẫu vẫn đúng như trước, mà rẻ hơn hẳn!",
+          "mood": "happy"
+        },
+        {
+          "do": "flash",
+          "target": "dh",
+          "kind": "ok",
+          "text": "Giảm chi phí, giữ người, chất lượng đã kiểm lại."
+        },
+        {
+          "do": "caption",
+          "text": "Kết quả: giảm mức cẩn thận cho việc dễ là đòn bẩy đầu tiên, không phải đổi người. Chấm lại xấp mẫu để chắc chất lượng không tụt."
+        }
+      ]
+    },
+    {
+      "optId": "b",
+      "outcome": "miss",
+      "label": "Thuê một người đọc khác rẻ hơn thay cho bác Thông.",
+      "clip": [
+        {
+          "do": "say",
+          "actor": "khang",
+          "text": "Thuê người khác rẻ hơn!",
+          "mood": "happy"
+        },
+        {
+          "do": "move",
+          "actor": "toan",
+          "to": "truoc-cua",
+          "text": "Cậu Toàn tới nhận việc."
+        },
+        {
+          "do": "say",
+          "actor": "bao",
+          "text": "Khoan! Người này chưa qua thẩm định an ninh, không được vào phòng hồ sơ.",
+          "mood": "angry"
+        },
+        {
+          "do": "say",
+          "actor": "toan",
+          "text": "Em rẻ mà nhanh mà...",
+          "mood": "panic"
+        },
+        {
+          "do": "flash",
+          "target": "toan",
+          "kind": "miss",
+          "text": "Rẻ hơn, nhưng vi phạm ràng buộc đã nêu."
+        },
+        {
+          "do": "caption",
+          "text": "Kết quả: đổi người giải quyết được tiền nhưng bỏ qua ràng buộc: chỉ người đã qua thẩm định mới được làm việc này."
+        }
+      ]
+    },
+    {
+      "optId": "c",
+      "outcome": "miss",
+      "label": "Mời bác Thông một ly trà an thần cho tinh thần thư thái, làm việc nhẹ nhàng hơn.",
+      "clip": [
+        {
+          "do": "show",
+          "prop": "ly",
+          "text": "Bác Thông nhận ly trà an thần."
+        },
+        {
+          "do": "say",
+          "actor": "thong",
+          "text": "Thư thái rồi... nhưng bác vẫn đọc ba lần cho chắc.",
+          "mood": "happy"
+        },
+        {
+          "do": "show",
+          "prop": "dh",
+          "state": "high"
+        },
+        {
+          "do": "flash",
+          "target": "dh",
+          "kind": "miss",
+          "text": "Chẳng có gì thay đổi."
+        },
+        {
+          "do": "caption",
+          "text": "Kết quả: tâm trạng thư thái không phải núm chỉnh độ cẩn thận. Chỉnh temperature không giảm chi phí, và theo tài liệu tham số này đã bị loại khỏi API."
+        }
+      ]
+    },
+    {
+      "optId": "d",
+      "outcome": "waste",
+      "label": "Vặn núm cẩn thận lên tối đa để bác Thông làm đúng ngay từ lần đầu.",
+      "clip": [
+        {
+          "do": "show",
+          "prop": "num",
+          "state": "max",
+          "text": "Núm vặn lên tối đa."
+        },
+        {
+          "do": "say",
+          "actor": "thong",
+          "text": "Tối đa à? Mỗi ticket bác đọc năm lần, viết thêm phụ lục!",
+          "mood": "smug"
+        },
+        {
+          "do": "show",
+          "prop": "dh",
+          "state": "wild"
+        },
+        {
+          "do": "say",
+          "actor": "khang",
+          "text": "Trời ơi, chất lượng vốn đã đạt mà tiền đội lên gấp đôi!",
+          "mood": "panic"
+        },
+        {
+          "do": "flash",
+          "target": "dh",
+          "kind": "waste",
+          "text": "Làm to hơn, tốn thêm."
+        },
+        {
+          "do": "caption",
+          "text": "Kết quả: cẩn thận hơn mức cần chỉ tốn thêm token và thời gian khi chất lượng đã đạt."
+        }
+      ]
+    }
+  ],
+  "mapping": [
+    {
+      "physical": "Bác Thông, người đã qua thẩm định",
+      "tech": "Model đã được duyệt",
+      "note": "Ràng buộc: giữ nguyên."
+    },
+    {
+      "physical": "Núm cẩn thận",
+      "tech": "Tham số effort",
+      "note": "low, medium, high, xhigh, max."
+    },
+    {
+      "physical": "Xấp ticket mẫu chấm lại",
+      "tech": "Chạy lại bộ eval",
+      "note": "Xác nhận chất lượng sau khi đổi."
+    },
+    {
+      "physical": "Cậu Toàn chưa qua thẩm định",
+      "tech": "Model khác, nhỏ hơn",
+      "note": "Vi phạm ràng buộc."
+    },
+    {
+      "physical": "Ly trà an thần",
+      "tech": "Temperature",
+      "note": "Không phải đòn bẩy chi phí."
+    },
+    {
+      "physical": "Đồng hồ tiền và thời gian",
+      "tech": "Token và độ trễ",
+      "note": "Mục tiêu cần giảm."
+    }
+  ],
+  "breaks": [
+    "Bác Thông tự biết việc nào dễ; model không tự biết bạn muốn cẩn thận tới đâu, nên mức effort phải được chọn và kiểm bằng eval.",
+    "Hạ effort không phải lúc nào cũng giữ được chất lượng; với việc khó có thể tụt, nên bước chạy lại eval là bắt buộc."
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "case": "d3-directapi-001",
+  "title": "Hỏi tỷ giá, cần gì mở văn phòng",
+  "place": "sanh",
+  "cast": ["mai", "bao", "toan", "thu-rac"],
+  "alt": "Sảnh tiếp nhận. Chị Mai ngồi sau bàn lễ tân, trên bàn có một chiếc điện thoại. Bác Bảo đứng gác ở cổng.",
+  "setup": {
+    "actors": [
+      {"id": "mai", "at": "sau-ban", "mood": "normal"},
+      {"id": "bao", "at": "bao-ve", "mood": "normal", "dir": -1},
+      {"id": "toan", "at": "ngoai-phai", "mood": "happy", "dir": -1},
+      {"id": "thu-rac", "at": "ngoai-phai", "mood": "smug", "dir": -1}
+    ],
+    "props": [
+      {"id": "ban", "type": "counter", "at": "ban-le-tan"},
+      {"id": "dt", "type": "phone", "at": "ban-phai", "state": "idle"},
+      {"id": "cong", "type": "gate", "at": "cong", "state": "open"},
+      {"id": "so-tay", "type": "binder", "at": "ban-xa-trai", "state": "open", "show": false},
+      {"id": "chia", "type": "key", "at": "ban-giua", "state": "master", "show": false},
+      {"id": "vp", "type": "crate", "at": "hom-thu", "label": "VĂN PHÒNG|LIÊN LẠC", "show": false}
+    ],
+    "intro": [
+      {"do": "caption", "text": "Sảnh tiếp nhận. Mỗi hồ sơ bồi thường ngoại tệ, chị Mai cần đúng một con số: tỷ giá hôm nay."},
+      {"do": "say", "actor": "mai", "text": "Hỏi một câu, nhận một con số, xong. Ngày nào cũng vậy, càng nhanh càng tốt.", "mood": "normal"},
+      {"do": "caption", "text": "Ngân hàng có số máy tra tỷ giá riêng. Chị Mai nên lấy tỷ giá bằng cách nào?"}
+    ]
+  },
+  "decision": {"prompt": "Chị Mai nên lấy tỷ giá bằng cách nào?"},
+  "options": [
+    {
+      "optId": "a", "outcome": "ok",
+      "label": "Gọi thẳng số máy tra tỷ giá bằng chiếc điện thoại chỉ gọi được đúng số đó.",
+      "clip": [
+        {"do": "show", "prop": "dt", "state": "ringing", "text": "Chị Mai bấm số máy tra tỷ giá."},
+        {"do": "say", "actor": "mai", "text": "Tỷ giá đô hôm nay bao nhiêu ạ? Dạ, cảm ơn!", "mood": "happy"},
+        {"do": "show", "prop": "dt", "state": "idle"},
+        {"do": "flash", "target": "dt", "kind": "ok", "text": "Một cuộc gọi, vài giây, xong việc."},
+        {"do": "say", "actor": "bao", "text": "Máy này chỉ gọi được mỗi số đó. Có rơi vào tay ai cũng vô hại.", "mood": "normal"},
+        {"do": "caption", "text": "Kết quả: việc đơn giản, gọi một lần, không cần nhớ gì thì gọi thẳng, với quyền gói đúng việc đó."}
+      ]
+    },
+    {
+      "optId": "b", "outcome": "waste",
+      "label": "Mở hẳn một văn phòng liên lạc thường trực giữa sảnh, nối với mọi phòng ban của ngân hàng.",
+      "clip": [
+        {"do": "show", "prop": "vp", "text": "Một văn phòng liên lạc được dựng giữa sảnh."},
+        {"do": "move", "actor": "toan", "to": "giua", "text": "Cậu Toàn trực văn phòng cả ngày."},
+        {"do": "say", "actor": "toan", "text": "Em nối được cả phòng tín dụng, phòng ngoại hối, phòng thẻ của ngân hàng luôn nhé!", "mood": "happy"},
+        {"do": "say", "actor": "mai", "text": "Chị chỉ cần mỗi con số tỷ giá thôi mà...", "mood": "panic"},
+        {"do": "flash", "target": "vp", "kind": "waste", "text": "Thêm người trực, thêm tiền thuê, thêm cửa mở sang ngân hàng."},
+        {"do": "caption", "text": "Kết quả: tốn kém, cồng kềnh. Văn phòng thường trực đáng dựng khi nhiều nơi cùng dùng hoặc việc kéo dài, không phải để hỏi một con số."}
+      ]
+    },
+    {
+      "optId": "c", "outcome": "miss",
+      "label": "Soạn một cuốn sổ tay hướng dẫn cách tra tỷ giá cho chị Mai đọc.",
+      "clip": [
+        {"do": "show", "prop": "so-tay", "text": "Chị Mai nhận cuốn sổ tay tra tỷ giá."},
+        {"do": "say", "actor": "mai", "text": "Bước 1: hỏi tỷ giá. Bước 2: ghi lại... Nhưng hôm nay tỷ giá bao nhiêu thì sổ đâu có ghi!", "mood": "panic"},
+        {"do": "flash", "target": "so-tay", "kind": "miss", "text": "Sổ tay dạy cách làm, không có con số hôm nay."},
+        {"do": "caption", "text": "Kết quả: lệch trọng tâm. Sổ tay hợp với quy trình kiến thức dùng chung; việc này cần lấy dữ liệu thật từ bên ngoài."}
+      ]
+    },
+    {
+      "optId": "d", "outcome": "leak",
+      "label": "Đưa chị Mai chìa khóa vạn năng của ngân hàng để tự vào kho tra tỷ giá.",
+      "clip": [
+        {"do": "show", "prop": "chia", "text": "Chị Mai nhận chìa vạn năng của ngân hàng."},
+        {"do": "say", "actor": "mai", "text": "Chìa này mở được cả kho tiền à? Chị chỉ cần xem tỷ giá thôi mà.", "mood": "panic"},
+        {"do": "move", "actor": "thu-rac", "to": "cua", "text": "Gã Thư Rác ghé sảnh."},
+        {"do": "say", "actor": "thu-rac", "text": "Chìa đẹp quá chị ơi, cho em mượn một lát...", "mood": "smug"},
+        {"do": "flash", "target": "chia", "kind": "leak", "text": "Đúng việc, nhưng chìa mở được gấp trăm lần mức cần."},
+        {"do": "caption", "text": "Kết quả: gọi thẳng là đúng, nhưng quyền quá rộng. Lộ chìa vạn năng thì thiệt hại lớn hơn nhiều so với việc tra một con số."}
+      ]
+    }
+  ],
+  "mapping": [
+    {"physical": "Điện thoại chỉ gọi được một số", "tech": "API trực tiếp, credential giới hạn đúng endpoint"},
+    {"physical": "Văn phòng liên lạc thường trực", "tech": "MCP server chạy thường trực", "note": "Hợp khi có trạng thái, chạy lâu, nhiều AI client dùng chung."},
+    {"physical": "Sổ tay hướng dẫn", "tech": "Claude Skill", "note": "Quy trình mang tính kiến thức."},
+    {"physical": "Chìa vạn năng của ngân hàng", "tech": "Key quản trị của toàn hệ thống"}
+  ],
+  "breaks": [
+    "MCP không phải lúc nào cũng tốn như mở văn phòng; nó đáng dùng khi có trạng thái, chạy lâu hoặc nhiều AI client cùng dùng.",
+    "Sổ tay không vô dụng: quy trình kiến thức dùng ở nhiều nơi thì Skill là lựa chọn đúng. Ở đây nó chỉ không phải thứ việc này cần."
+  ]
+}

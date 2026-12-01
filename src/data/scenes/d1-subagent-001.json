@@ -1,0 +1,107 @@
+{
+  "case": "d1-subagent-001",
+  "title": "Ba thợ, ba hộp đồ nghề",
+  "place": "xuong",
+  "cast": ["tu", "nam", "sau", "khang"],
+  "alt": "Xưởng hồ sơ. Ba trạm ghi Pháp lý, Y tế, Gian lận và một trạm Tổng hợp. Chú Năm, cô Sáu, anh Khang đứng trước ba trạm đầu; anh Tú đứng ở trạm tổng hợp. Một hồ sơ lớn nằm ở đầu băng chuyền.",
+  "setup": {
+    "actors": [
+      {"id": "nam", "at": "truoc-1", "mood": "normal"},
+      {"id": "sau", "at": "truoc-2", "mood": "normal"},
+      {"id": "khang", "at": "truoc-3", "mood": "normal"},
+      {"id": "tu", "at": "truoc-4", "mood": "normal"}
+    ],
+    "props": [
+      {"id": "bang", "type": "conveyor", "at": "bang-chuyen", "state": "idle"},
+      {"id": "s1", "type": "station", "at": "tram-1", "label": "PHÁP LÝ"},
+      {"id": "s2", "type": "station", "at": "tram-2", "label": "Y TẾ"},
+      {"id": "s3", "type": "station", "at": "tram-3", "label": "GIAN LẬN"},
+      {"id": "s4", "type": "station", "at": "tram-4", "label": "TỔNG HỢP"},
+      {"id": "hs", "type": "papers", "at": "dau-chuyen"},
+      {"id": "h1", "type": "binder", "at": "tren-1", "show": false},
+      {"id": "h2", "type": "binder", "at": "tren-2", "show": false},
+      {"id": "h3", "type": "binder", "at": "tren-3", "show": false},
+      {"id": "dh", "type": "meter", "at": "dong-ho", "state": "mid", "label": "CHI PHÍ"}
+    ],
+    "intro": [
+      {"do": "caption", "text": "Xưởng hồ sơ. Hồ sơ bồi thường lớn phải được soi theo ba chiều: pháp lý, y tế và gian lận."},
+      {"do": "say", "actor": "tu", "text": "Mỗi chiều một kiểu chuyên môn, một hộp đồ nghề khác nhau.", "mood": "normal"},
+      {"do": "say", "actor": "nam", "text": "Tôi chỉ cần được giao đúng việc.", "mood": "normal"},
+      {"do": "caption", "text": "Anh Tú tổ chức việc kiểm tra thế nào?"}
+    ]
+  },
+  "decision": {"prompt": "Anh Tú nên tổ chức việc kiểm tra thế nào?"},
+  "options": [
+    {
+      "optId": "a", "outcome": "ok",
+      "label": "Anh Tú chia hồ sơ cho ba thợ chuyên môn, mỗi người chỉ cầm hộp đồ nghề đúng chiều của mình, rồi gom kết quả.",
+      "clip": [
+        {"do": "show", "prop": "bang", "state": "running"},
+        {"do": "show", "prop": "h1", "text": "Chú Năm nhận hộp đồ nghề pháp lý."},
+        {"do": "show", "prop": "h2", "text": "Cô Sáu nhận hộp đồ nghề y tế."},
+        {"do": "show", "prop": "h3", "text": "Anh Khang nhận hộp tra gian lận."},
+        {"do": "say", "actor": "sau", "text": "Hộp gọn, toàn đồ mình cần!", "mood": "happy"},
+        {"do": "put", "prop": "hs", "to": "cuoi-chuyen", "text": "Ba kết quả chuyên sâu được gom về trạm tổng hợp."},
+        {"do": "flash", "target": "s4", "kind": "ok", "text": "Mỗi chiều được soi kỹ, mỗi người chỉ cầm đồ của mình."},
+        {"do": "say", "actor": "tu", "text": "Mỗi người một việc, một hộp. Dễ kiểm, dễ thay.", "mood": "happy"},
+        {"do": "caption", "text": "Kết quả: mỗi chiều một thợ chuyên, mỗi thợ chỉ có đồ nghề của chiều mình. Người điều phối gom kết quả lại."}
+      ]
+    },
+    {
+      "optId": "b", "outcome": "leak",
+      "label": "Chia cho ba thợ, nhưng phát cho mỗi người đủ cả ba hộp đồ nghề cho linh hoạt.",
+      "clip": [
+        {"do": "show", "prop": "h1"},
+        {"do": "show", "prop": "h2"},
+        {"do": "show", "prop": "h3", "text": "Mỗi thợ ôm đủ ba hộp đồ nghề."},
+        {"do": "say", "actor": "khang", "text": "Tôi soi gian lận... sao lại cầm cả bảng giá viện phí thế này?", "mood": "panic"},
+        {"do": "put", "prop": "h2", "to": "tren-3", "text": "Anh Khang lấy nhầm đồ nghề y tế, sửa luôn bảng giá cho nhanh."},
+        {"do": "flash", "target": "s3", "kind": "leak", "text": "Cầm được thứ không cần, dùng nhầm thứ không nên."},
+        {"do": "caption", "text": "Kết quả: ai cũng cầm mọi thứ thì rủi ro tăng và dễ dùng nhầm. Mỗi thợ chỉ nên có đồ nghề của chiều mình."}
+      ]
+    },
+    {
+      "optId": "c", "outcome": "waste",
+      "label": "Giao cả hồ sơ cho một thợ giỏi nhất, ôm đủ ba hộp đồ nghề, dặn làm thật kỹ.",
+      "clip": [
+        {"do": "move", "actor": "sau", "to": "ngoai-phai", "text": "Cô Sáu và anh Khang được cho nghỉ."},
+        {"do": "move", "actor": "khang", "to": "ngoai-phai"},
+        {"do": "show", "prop": "h1"},
+        {"do": "show", "prop": "h2"},
+        {"do": "show", "prop": "h3", "text": "Chú Năm ôm cả ba hộp đồ nghề và ba bộ chỉ dẫn."},
+        {"do": "move", "actor": "nam", "to": "giua"},
+        {"do": "say", "actor": "nam", "text": "Điều khoản... mã bệnh... lịch sử khách... Khoan, tôi đang ở bước nào?", "mood": "panic"},
+        {"do": "show", "prop": "dh", "state": "wild"},
+        {"do": "flash", "target": "dh", "kind": "waste", "text": "Một người ôm hết: chậm, rối, tốn."},
+        {"do": "caption", "text": "Kết quả: dồn ba chuyên môn cho một người khiến chỉ dẫn rối, đồ nghề lẫn lộn, càng làm kỹ càng tốn."}
+      ]
+    },
+    {
+      "optId": "d", "outcome": "miss",
+      "label": "Cho ba thợ cùng làm một bài kiểm tra chung chung, rồi chốt kết luận theo đa số.",
+      "clip": [
+        {"do": "show", "prop": "s1", "label": "KIỂM TRA|CHUNG"},
+        {"do": "show", "prop": "s2", "label": "KIỂM TRA|CHUNG"},
+        {"do": "show", "prop": "s3", "label": "KIỂM TRA|CHUNG", "text": "Ba trạm làm cùng một bài kiểm tra chung."},
+        {"do": "say", "actor": "tu", "text": "Cả ba cùng kiểm tra tổng quát nhé, hai người đồng ý là chốt!", "mood": "normal"},
+        {"do": "say", "actor": "nam", "text": "Tôi thấy ổn."},
+        {"do": "say", "actor": "sau", "text": "Tôi cũng thấy ổn."},
+        {"do": "say", "actor": "khang", "text": "Ổn!", "mood": "happy"},
+        {"do": "caption", "text": "Hai tuần sau, hồ sơ hóa ra khai khống viện phí."},
+        {"do": "flash", "target": "s2", "kind": "miss", "text": "Ba người đồng ý, nhưng không ai soi kỹ chiều nào."},
+        {"do": "caption", "text": "Kết quả: lấy đa số giúp tin cậy hơn khi cùng làm một việc, không thay được việc soi theo từng chuyên môn."}
+      ]
+    }
+  ],
+  "mapping": [
+    {"physical": "Anh Tú chia việc và gom kết quả", "tech": "Orchestrator"},
+    {"physical": "Ba thợ chuyên môn", "tech": "Ba subagent chuyên biệt", "note": "Mỗi subagent một prompt riêng."},
+    {"physical": "Hộp đồ nghề riêng", "tech": "Bộ tool hẹp của từng subagent"},
+    {"physical": "Một thợ ôm ba hộp", "tech": "Một agent với mọi tool"},
+    {"physical": "Ba người cùng làm một bài, lấy đa số", "tech": "Parallelization dạng voting"}
+  ],
+  "breaks": [
+    "Thợ thật có thể trao đổi với nhau giữa chừng; subagent thường chỉ trả kết quả về orchestrator, nên đầu ra cần định dạng rõ để gom.",
+    "Voting vẫn là mẫu tốt khi cần tăng độ tin cậy cho cùng một việc; ở đây nó chỉ không hợp."
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "case": "d4-smart-001",
+  "title": "Cô Hạnh viết tiêu chí lên bảng",
+  "place": "lop-hoc",
+  "cast": ["hanh", "bi", "dai"],
+  "alt": "Lớp buổi tối. Bảng đen ghi tiêu chí: ngắn gọn, hữu ích. Bảng điểm còn trống. Cô Hạnh đứng cạnh bảng, bé Bi ngồi bàn học, ông Đại đứng ở cửa.",
+  "setup": {
+    "actors": [
+      {"id": "hanh", "at": "giao-vien", "mood": "happy"},
+      {"id": "bi", "at": "hoc-sinh", "mood": "normal"},
+      {"id": "dai", "at": "cua", "mood": "normal", "dir": -1}
+    ],
+    "props": [
+      {"id": "bang", "type": "board", "at": "bang", "label": "TIÊU CHÍ:|NGẮN GỌN, HỮU ÍCH"},
+      {"id": "diem", "type": "scoreboard", "at": "bang-diem", "label": "?"},
+      {"id": "ban", "type": "schooldesk", "at": "ban-hs"},
+      {"id": "ban-gv", "type": "schooldesk", "at": "ban-gv"},
+      {"id": "bai", "type": "papers", "at": "tren-ban"},
+      {"id": "phieu", "type": "papers", "at": "tren-ban-gv", "state": "graded", "show": false}
+    ],
+    "intro": [
+      {"do": "caption", "text": "Lớp buổi tối. Bé Bi tập viết bản tóm tắt hồ sơ. Tiêu chí trên bảng: ngắn gọn và hữu ích."},
+      {"do": "say", "actor": "dai", "text": "Ngắn gọn là mấy chữ? Hữu ích là thế nào? Tôi ký duyệt dựa vào đâu?", "mood": "angry"},
+      {"do": "say", "actor": "hanh", "text": "Để cô viết lại tiêu chí cho rõ.", "mood": "normal"},
+      {"do": "caption", "text": "Cô Hạnh viết lại tiêu chí thế nào?"}
+    ]
+  },
+  "decision": {"prompt": "Cô Hạnh nên viết lại tiêu chí thế nào?"},
+  "options": [
+    {
+      "optId": "a", "outcome": "ok",
+      "label": "Viết lên bảng: trung bình từ 4/5 điểm theo phiếu chấm ghi rõ từng mục, chấm trên 500 bài.",
+      "clip": [
+        {"do": "show", "prop": "bang", "label": "≥ 4/5 THEO PHIẾU CHẤM|ĐỦ Ý · ĐÚNG SỐ · <150 TỪ|CHẤM 500 BÀI"},
+        {"do": "show", "prop": "phieu", "text": "Phiếu chấm ghi rõ từng mục."},
+        {"do": "say", "actor": "bi", "text": "Đủ ý chính, đúng số liệu, dưới 150 từ. Em biết phải viết thế nào rồi!", "mood": "happy"},
+        {"do": "show", "prop": "diem", "label": "4,3 / 5"},
+        {"do": "say", "actor": "dai", "text": "Có thang điểm, có ngưỡng, có cỡ mẫu. Tôi ký được.", "mood": "happy"},
+        {"do": "flash", "target": "diem", "kind": "ok", "text": "Ai chấm cũng hiểu như nhau."},
+        {"do": "caption", "text": "Kết quả: tiêu chí cụ thể, đo được, khả thi, liên quan. Học sinh biết phải làm gì, hội đồng biết khi nào là đạt."}
+      ]
+    },
+    {
+      "optId": "b", "outcome": "miss",
+      "label": "Viết lên bảng: bài nào cũng phải đúng 100%.",
+      "clip": [
+        {"do": "show", "prop": "bang", "label": "ĐÚNG 100%|MỌI BÀI"},
+        {"do": "say", "actor": "bi", "text": "Mọi bài á? Thế sai một lỗi chính tả là hỏng hết ạ?", "mood": "panic"},
+        {"do": "say", "actor": "hanh", "text": "Ừ... mà cũng chưa nói phải ngắn hay dài.", "mood": "normal"},
+        {"do": "show", "prop": "diem", "label": "ĐẠT:|0 / 500"},
+        {"do": "flash", "target": "diem", "kind": "miss", "text": "Đặt mục tiêu không ai đạt nổi."},
+        {"do": "caption", "text": "Kết quả: 100% là không khả thi, và vẫn chưa nói “ngắn gọn, hữu ích” nghĩa là gì."}
+      ]
+    },
+    {
+      "optId": "c", "outcome": "miss",
+      "label": "Viết lên bảng: người đọc thấy bài ngắn gọn và hữu ích.",
+      "clip": [
+        {"do": "show", "prop": "bang", "label": "NGƯỜI ĐỌC THẤY|NGẮN GỌN, HỮU ÍCH"},
+        {"do": "say", "actor": "dai", "text": "Người đọc nào? Thấy thế nào thì là đạt?", "mood": "angry"},
+        {"do": "say", "actor": "hanh", "text": "Thì... cảm thấy ạ.", "mood": "panic"},
+        {"do": "flash", "target": "bang", "kind": "miss", "text": "Đổi chữ, vẫn mơ hồ như cũ."},
+        {"do": "caption", "text": "Kết quả: vẫn không đo được: không thang điểm, không ngưỡng, không cỡ mẫu. Hai người chấm sẽ ra hai kết quả."}
+      ]
+    },
+    {
+      "optId": "d", "outcome": "half",
+      "label": "Viết lên bảng: bài tóm tắt trung bình dưới 100 chữ.",
+      "clip": [
+        {"do": "show", "prop": "bang", "label": "TRUNG BÌNH|DƯỚI 100 CHỮ"},
+        {"do": "say", "actor": "bi", "text": "Dễ ợt! Em viết: “Hồ sơ ổn.” Ba chữ thôi!", "mood": "smug"},
+        {"do": "show", "prop": "diem", "label": "3 CHỮ ✓"},
+        {"do": "say", "actor": "dai", "text": "Ngắn thật, nhưng đọc xong tôi chẳng biết gì.", "mood": "angry"},
+        {"do": "flash", "target": "diem", "kind": "half", "text": "Đo được, nhưng chỉ đo một nửa."},
+        {"do": "caption", "text": "Kết quả: đo được độ ngắn nhưng bỏ hẳn “hữu ích”. Bi chạy theo đúng con số và làm hỏng mục tiêu thật."}
+      ]
+    }
+  ],
+  "mapping": [
+    {"physical": "Dòng tiêu chí trên bảng", "tech": "Tiêu chí thành công của eval"},
+    {"physical": "Phiếu chấm ghi rõ từng mục", "tech": "Rubric chi tiết"},
+    {"physical": "500 bài", "tech": "Mẫu đại diện đủ lớn"},
+    {"physical": "Bi viết “Hồ sơ ổn.”", "tech": "Tối ưu theo metric proxy"}
+  ],
+  "breaks": [
+    "Bé Bi cố tình lách; hệ thống không cố tình, nhưng mọi chỉnh sửa prompt đều bị kéo theo con số được đo, nên metric lệch vẫn gây hại.",
+    "Con số 4/5 và 500 mẫu chỉ là ví dụ; ngưỡng thật phải đặt theo nhu cầu nghiệp vụ."
+  ]
+}

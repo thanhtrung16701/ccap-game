@@ -1,0 +1,206 @@
+[
+  {
+    "id": "d2-cache-001",
+    "title": "80.000 token, hỏi 14 lần",
+    "domain": "D2",
+    "src": "D2 · Quy tắc quyết định · Cùng tài liệu / system prompt dài lặp lại mỗi lượt",
+    "refQ": [
+      25,
+      35,
+      43,
+      137,
+      161
+    ],
+    "difficulty": 2,
+    "stem": "Công cụ hỗ trợ thẩm định cho chuyên viên hỏi đáp về một bộ hồ sơ hợp đồng dài khoảng 80.000 token. Trong một phiên, chuyên viên hỏi trung bình 14 câu về cùng bộ hồ sơ, và đang ngồi chờ từng câu trả lời. Mỗi lượt gọi gửi lại toàn bộ hồ sơ kèm câu hỏi mới; prompt hiện đặt câu hỏi của người dùng ở đầu, rồi mới tới hồ sơ. Chi phí và độ trễ mỗi lượt đều cao.",
+    "question": "Thay đổi nào giảm chi phí và độ trễ hiệu quả nhất mà không làm giảm chất lượng?",
+    "signals": [
+      "80.000 token",
+      "14 câu về cùng bộ hồ sơ",
+      "đang ngồi chờ",
+      "câu hỏi của người dùng ở đầu"
+    ],
+    "pick": 1,
+    "options": [
+      {
+        "id": "a",
+        "correct": true,
+        "principle": "P1",
+        "text": "Đưa hồ sơ và chỉ dẫn cố định lên đầu prompt, để câu hỏi thay đổi ở sau, và bật prompt caching cho phần tĩnh.",
+        "why": "Cache khớp theo phần đầu (prefix) giống hệt nhau giữa các lượt. Phần tĩnh đứng trước thì 13 lượt sau đọc từ cache, rẻ và nhanh hơn nhiều, câu trả lời không đổi."
+      },
+      {
+        "id": "b",
+        "trap": "T9",
+        "text": "Bật prompt caching nhưng giữ nguyên thứ tự: câu hỏi của người dùng ở đầu, hồ sơ ở sau.",
+        "why": "Hiểu sai cơ chế: phần đầu prompt mỗi lượt một khác nên không có prefix chung, cache gần như không bao giờ trúng."
+      },
+      {
+        "id": "c",
+        "trap": "T2",
+        "text": "Chuyển sang model mạnh nhất có context 1M token để xử lý hồ sơ dài nhanh hơn.",
+        "why": "Làm to hơn: model lớn hơn thường đắt và chậm hơn, còn vấn đề là gửi lại cùng 80.000 token mỗi lượt."
+      },
+      {
+        "id": "d",
+        "trap": "T5",
+        "text": "Gửi các câu hỏi qua Message Batches để được giảm 50% chi phí.",
+        "why": "Sai chỗ dùng: Batch dành cho việc không cần trả lời ngay. Chuyên viên đang ngồi chờ từng câu, độ trễ sẽ tệ hơn nhiều."
+      }
+    ],
+    "lesson": "Nội dung lặp lại đặt ở đầu và cache lại; phần thay đổi đặt sau. Batch chỉ cho việc không ai đang chờ.",
+    "facts": [
+      "prompt-caching",
+      "message-batches"
+    ]
+  },
+  {
+    "id": "d2-effort-001",
+    "title": "Giữ model, giảm chi phí",
+    "domain": "D2",
+    "src": "D2 · Quy tắc quyết định · Giảm chi phí và độ trễ mà không đổi model",
+    "refQ": [
+      150,
+      162
+    ],
+    "difficulty": 1,
+    "stem": "Trợ lý phân loại ticket nội bộ chạy với effort high. Chất lượng đã đạt ngưỡng đã thống nhất, nhưng chi phí token và độ trễ vượt ngân sách khoảng 30%. Đội hạ tầng yêu cầu giữ nguyên model hiện tại vì nó đã qua thẩm định bảo mật.",
+    "question": "Đòn bẩy nào nên thử đầu tiên?",
+    "signals": [
+      "effort high",
+      "đã đạt ngưỡng",
+      "vượt ngân sách",
+      "giữ nguyên model hiện tại"
+    ],
+    "pick": 1,
+    "options": [
+      {
+        "id": "a",
+        "correct": true,
+        "principle": "P1",
+        "text": "Hạ effort xuống một mức thấp hơn, rồi chạy lại bộ eval để xác nhận chất lượng vẫn đạt ngưỡng.",
+        "why": "Hạ effort là đòn bẩy đầu tiên để giảm token và độ trễ mà không đổi model; chạy lại eval để chắc chất lượng không tụt."
+      },
+      {
+        "id": "b",
+        "trap": "T10",
+        "text": "Chuyển sang một model nhỏ hơn để giảm chi phí.",
+        "why": "Giải quyết chi phí nhưng bỏ qua ràng buộc đã nêu: model hiện tại là model đã qua thẩm định bảo mật."
+      },
+      {
+        "id": "c",
+        "trap": "T9",
+        "text": "Giảm temperature để model trả lời ngắn gọn và rẻ hơn.",
+        "why": "Hiểu sai cơ chế: temperature không phải núm điều khiển chi phí, và theo tài liệu tham số này đã bị loại khỏi API."
+      },
+      {
+        "id": "d",
+        "trap": "T2",
+        "text": "Tăng effort lên max để model trả lời đúng ngay lượt đầu, đỡ phải hỏi lại.",
+        "why": "Làm to hơn: effort cao hơn tốn thêm token và thời gian, trong khi chất lượng vốn đã đạt."
+      }
+    ],
+    "lesson": "Muốn giảm chi phí và độ trễ mà giữ model: hạ effort trước, đo lại bằng eval.",
+    "facts": [
+      "effort",
+      "removed-params"
+    ]
+  },
+  {
+    "id": "d2-quote-001",
+    "title": "Điều 14.3 không có thật",
+    "domain": "D2",
+    "src": "D2 · Quy tắc quyết định · Claude trích số điều khoản không có trong hợp đồng",
+    "refQ": [
+      154
+    ],
+    "difficulty": 2,
+    "stem": "Claude phân tích một hợp đồng thuê kho dài 60 trang và trả lời câu hỏi của chuyên viên pháp chế. Thỉnh thoảng câu trả lời viện dẫn “Điều 14.3”, trong khi hợp đồng không có điều khoản đó.",
+    "question": "Cách sửa prompt nào phù hợp nhất?",
+    "signals": [
+      "dài 60 trang",
+      "không có điều khoản đó"
+    ],
+    "pick": 1,
+    "options": [
+      {
+        "id": "a",
+        "text": "Yêu cầu Claude trước tiên trích nguyên văn các đoạn liên quan vào thẻ <trich_dan>, rồi chỉ phân tích dựa trên các đoạn đã trích; không tìm thấy thì nói không có.",
+        "why": "Trích nguyên văn trước buộc câu trả lời bám vào văn bản thật; điều khoản không có trong đoạn trích thì không được nêu.",
+        "correct": true,
+        "principle": "P1"
+      },
+      {
+        "id": "b",
+        "text": "Chuyển sang model có context lớn hơn và tăng max_tokens.",
+        "why": "Làm to hơn: hợp đồng đã nằm vừa context; lỗi nằm ở cấu trúc prompt, không ở dung lượng.",
+        "trap": "T2"
+      },
+      {
+        "id": "c",
+        "text": "Hạ temperature để giảm việc bịa điều khoản.",
+        "why": "Hiểu sai cơ chế: temperature không phải cơ chế bám nguồn, và theo tài liệu tham số này đã bị loại khỏi API.",
+        "trap": "T9"
+      },
+      {
+        "id": "d",
+        "text": "Thêm câu “Tuyệt đối không được bịa” vào cuối prompt.",
+        "why": "Một lời dặn chung chung, không đổi cách model làm việc với văn bản; vẫn thiếu bước buộc bám vào đoạn trích.",
+        "trap": "T4"
+      }
+    ],
+    "lesson": "Tài liệu dài: trích nguyên văn trước, phân tích dựa trên đoạn trích.",
+    "facts": [
+      "removed-params"
+    ]
+  },
+  {
+    "id": "d2-conflict-001",
+    "title": "Hai chỉ dẫn cãi nhau",
+    "domain": "D2",
+    "src": "D2 · Quy tắc quyết định · “Không suy đoán” mâu thuẫn với “tự tin điền chỗ trống”",
+    "refQ": [
+      68
+    ],
+    "difficulty": 2,
+    "stem": "System prompt của trợ lý trích xuất thông tin hồ sơ có hai dòng: “Không suy đoán thông tin không có trong tài liệu” và “Luôn điền đầy đủ mọi trường, tự tin điền chỗ trống”. Đầu ra lúc thì để trống, lúc thì bịa ra số điện thoại.",
+    "question": "Cách sửa nào đúng nhất?",
+    "signals": [
+      "Không suy đoán",
+      "tự tin điền chỗ trống",
+      "lúc thì để trống, lúc thì bịa"
+    ],
+    "pick": 1,
+    "options": [
+      {
+        "id": "a",
+        "text": "Bỏ hoặc viết lại chỉ dẫn điền chỗ trống: trường nào không có trong tài liệu thì ghi giá trị rỗng, nói rõ là không có.",
+        "why": "Gốc lỗi là hai chỉ dẫn mâu thuẫn; bỏ chỉ dẫn gây lỗi thì hành vi nhất quán và không bịa.",
+        "correct": true,
+        "principle": "P1"
+      },
+      {
+        "id": "b",
+        "text": "Tăng effort lên max để model tự cân nhắc giữa hai chỉ dẫn.",
+        "why": "Làm to hơn: suy nghĩ lâu hơn không giải được mâu thuẫn, chỉ tốn thêm token và thời gian.",
+        "trap": "T2"
+      },
+      {
+        "id": "c",
+        "text": "Thêm bước hậu kiểm xóa số điện thoại sai định dạng.",
+        "why": "Chữa triệu chứng: số bịa nhưng đúng định dạng vẫn lọt, còn mâu thuẫn trong prompt vẫn nguyên.",
+        "trap": "T10"
+      },
+      {
+        "id": "d",
+        "text": "Thêm câu “Chỉ dẫn này quan trọng nhất” sau dòng không suy đoán, giữ nguyên dòng còn lại.",
+        "why": "Hiểu sai cơ chế: nhấn mạnh một bên không xóa được mâu thuẫn; dòng “luôn điền đầy đủ” vẫn kéo theo hướng ngược lại.",
+        "trap": "T9"
+      }
+    ],
+    "lesson": "Chỉ dẫn mâu thuẫn → bỏ hoặc viết lại chỉ dẫn gây lỗi, đừng chữa bằng cách làm to hơn.",
+    "facts": [
+      "effort"
+    ]
+  }
+]

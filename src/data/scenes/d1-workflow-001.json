@@ -1,0 +1,104 @@
+{
+  "case": "d1-workflow-001",
+  "title": "Xưởng hóa đơn và cái đồng hồ chi phí",
+  "place": "xuong",
+  "cast": ["tu", "dai", "toan"],
+  "alt": "Xưởng xử lý hồ sơ có một băng chuyền dài và bốn trạm máy ghi Trích xuất, Phân loại, Tóm tắt, Lưu ERP. Anh Tú, quản đốc, đứng trước băng chuyền; ông Đại, giám đốc tài chính, đứng ở góc trái. Trên tường có đồng hồ chi phí.",
+  "setup": {
+    "actors": [
+      { "id": "tu", "at": "truoc-2", "mood": "normal" },
+      { "id": "dai", "at": "goc-trai", "mood": "normal" },
+      { "id": "toan", "at": "ngoai-phai", "mood": "happy", "dir": -1 }
+    ],
+    "props": [
+      { "id": "bang", "type": "conveyor", "at": "bang-chuyen", "state": "idle" },
+      { "id": "s1", "type": "station", "at": "tram-1", "label": "TRÍCH XUẤT" },
+      { "id": "s2", "type": "station", "at": "tram-2", "label": "PHÂN LOẠI" },
+      { "id": "s3", "type": "station", "at": "tram-3", "label": "TÓM TẮT" },
+      { "id": "s4", "type": "station", "at": "tram-4", "label": "LƯU ERP" },
+      { "id": "hd", "type": "papers", "at": "dau-chuyen" },
+      { "id": "dh", "type": "meter", "at": "dong-ho", "state": "mid", "label": "CHI PHÍ" },
+      { "id": "giay", "type": "pile", "at": "giua", "show": false }
+    ],
+    "intro": [
+      { "do": "caption", "text": "Xưởng xử lý hồ sơ của Hạc Giấy. Mỗi ngày 3.000 hóa đơn, hóa đơn nào cũng qua đúng 4 trạm theo một thứ tự." },
+      { "do": "say", "actor": "dai", "text": "Tôi chỉ cần một điều: chi phí tháng nào cũng đoán trước được. Con số mà nhảy múa là tôi mất ngủ!", "mood": "angry" },
+      { "do": "say", "actor": "tu", "text": "Bốn bước, ngày nào cũng y hệt nhau. Chỉ cần chọn cách tổ chức thôi.", "mood": "normal" },
+      { "do": "caption", "text": "Bạn chọn cách tổ chức xưởng, và cả lý do cho cách đó." }
+    ]
+  },
+  "decision": { "prompt": "Anh Tú nên tổ chức xưởng thế nào, và vì sao?" },
+  "options": [
+    {
+      "optId": "a", "outcome": "ok",
+      "label": "Chạy băng chuyền qua 4 trạm cố định, mỗi trạm một việc, vì các bước đã biết trước nên tính được chi phí mỗi hóa đơn.",
+      "clip": [
+        { "do": "show", "prop": "bang", "state": "running", "text": "Băng chuyền chạy, mỗi trạm làm đúng một việc." },
+        { "do": "put", "prop": "hd", "to": "tren-1" },
+        { "do": "put", "prop": "hd", "to": "tren-2" },
+        { "do": "put", "prop": "hd", "to": "tren-3" },
+        { "do": "put", "prop": "hd", "to": "tren-4" },
+        { "do": "show", "prop": "dh", "state": "low", "text": "Mỗi hóa đơn tốn đúng 4 lượt, như nhau." },
+        { "do": "say", "actor": "tu", "text": "Bước biết trước thì cứ thế mà chạy. Tính tiền một hóa đơn, nhân 3.000 là xong.", "mood": "happy" },
+        { "do": "flash", "target": "dh", "kind": "ok", "text": "Chi phí đều đặn, đoán trước được." },
+        { "do": "say", "actor": "dai", "text": "Ngân sách tháng sau tôi viết luôn được rồi!", "mood": "happy" },
+        { "do": "caption", "text": "Kết quả: bước cố định thì làm dây chuyền, chi phí mỗi hóa đơn gần như không đổi. Đúng cách làm, và đúng cả lý do." }
+      ]
+    },
+    {
+      "optId": "b", "outcome": "half",
+      "label": "Chạy băng chuyền qua 4 trạm cố định, vì dây chuyền lúc nào cũng giỏi hơn đội tự quản, ở mọi việc.",
+      "clip": [
+        { "do": "show", "prop": "bang", "state": "running", "text": "Băng chuyền chạy qua 4 trạm." },
+        { "do": "put", "prop": "hd", "to": "tren-2" },
+        { "do": "put", "prop": "hd", "to": "tren-4" },
+        { "do": "show", "prop": "dh", "state": "low" },
+        { "do": "say", "actor": "tu", "text": "Dây chuyền lúc nào cũng giỏi hơn. Việc gì trên đời cũng nên làm dây chuyền!", "mood": "smug" },
+        { "do": "say", "actor": "dai", "text": "Việc gì cũng thế à? Hôm máy hỏng bất ngờ, phải dò xem hỏng chỗ nào, cũng dây chuyền sao?", "mood": "angry" },
+        { "do": "flash", "target": "tu", "kind": "half", "text": "Cách làm đúng, lý do sai." },
+        { "do": "caption", "text": "Kết quả: xưởng vẫn chạy tốt, nhưng lý do \"lúc nào cũng, việc gì cũng\" là tuyệt đối hóa. Gặp việc không biết trước số bước, lý do đó sẽ dẫn tới chọn sai." }
+      ]
+    },
+    {
+      "optId": "c", "outcome": "waste",
+      "label": "Giao cho Cậu Toàn toàn quyền đi khắp xưởng, tự quyết làm việc gì trước cho từng hóa đơn.",
+      "clip": [
+        { "do": "move", "actor": "toan", "to": "truoc-3", "text": "Cậu Toàn chạy vào xưởng." },
+        { "do": "say", "actor": "toan", "text": "Để em tự lo hết! Hôm nay em tóm tắt trước, mai trích xuất sau, tùy hứng!", "mood": "happy" },
+        { "do": "put", "prop": "hd", "to": "tren-3" },
+        { "do": "move", "actor": "toan", "to": "truoc-1" },
+        { "do": "put", "prop": "hd", "to": "tren-1" },
+        { "do": "move", "actor": "toan", "to": "truoc-4" },
+        { "do": "show", "prop": "dh", "state": "wild", "text": "Đồng hồ chi phí nhảy loạn xạ." },
+        { "do": "say", "actor": "dai", "text": "Hôm qua 2 triệu, hôm nay 9 triệu?! Tôi lập ngân sách kiểu gì?", "mood": "panic" },
+        { "do": "flash", "target": "dh", "kind": "waste", "text": "Chi phí khó đoán." },
+        { "do": "caption", "text": "Kết quả: bước đã cố định nên tự do quyết định thứ tự chẳng thêm giá trị gì, chỉ làm số bước và chi phí khó đoán, lại phải trao nhiều quyền hơn mức cần." }
+      ]
+    },
+    {
+      "optId": "d", "outcome": "waste",
+      "label": "Với mỗi hóa đơn, Anh Tú họp chia việc lại từ đầu rồi giao cho từng người quyết định lúc làm.",
+      "clip": [
+        { "do": "say", "actor": "tu", "text": "Mỗi hóa đơn, tôi sẽ họp lại xem cần những bước nào rồi mới chia việc.", "mood": "normal" },
+        { "do": "show", "prop": "giay", "text": "Giấy phân công chất đống giữa xưởng." },
+        { "do": "put", "prop": "hd", "to": "tren-1" },
+        { "do": "put", "prop": "hd", "to": "tren-2" },
+        { "do": "show", "prop": "dh", "state": "high", "text": "Thêm một lượt điều phối cho mỗi hóa đơn." },
+        { "do": "say", "actor": "dai", "text": "Bốn bước y hệt nhau mà mỗi ngày họp 3.000 lần?", "mood": "angry" },
+        { "do": "flash", "target": "giay", "kind": "waste", "text": "Tốn công điều phối không cần thiết." },
+        { "do": "caption", "text": "Kết quả: orchestrator-workers hợp với việc con chỉ biết lúc chạy. Ở đây bước đã biết trước, lượt điều phối chỉ làm tốn thêm." }
+      ]
+    }
+  ],
+  "mapping": [
+    { "physical": "Băng chuyền qua 4 trạm cố định", "tech": "Workflow dạng prompt chaining", "note": "Mỗi bước một lượt gọi, code nối các bước." },
+    { "physical": "Cậu Toàn tự quyết thứ tự", "tech": "Agent tự chủ", "note": "Hợp với bài toán mở, không đoán được số bước." },
+    { "physical": "Anh Tú họp chia việc cho mỗi hóa đơn", "tech": "Orchestrator-workers", "note": "Hợp khi việc con chỉ biết lúc chạy." },
+    { "physical": "Đồng hồ chi phí", "tech": "Chi phí token mỗi yêu cầu", "note": "Workflow cho chi phí dự đoán được." },
+    { "physical": "Lý do Anh Tú đưa ra", "tech": "Vế \"vì…\" trong phương án", "note": "Phương án đúng phải đúng cả lý do." }
+  ],
+  "breaks": [
+    "Công nhân thật có thể mệt và chậm dần; chi phí một lượt gọi model ổn định theo số token, nên workflow còn dễ dự đoán hơn ví dụ này.",
+    "Cậu Toàn chạy lung tung trông rõ là hỗn loạn; agent thật có thể chạy gọn gàng, nhưng số bước và chi phí vẫn khó đoán trước."
+  ]
+}

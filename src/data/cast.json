@@ -1,0 +1,368 @@
+[
+  {
+    "id": "lan",
+    "name": "Cô Lan",
+    "role": "Thủ thư kho hồ sơ",
+    "look": {
+      "outfit": "d3",
+      "hair": "bun",
+      "acc": [
+        "glasses",
+        "lanyard"
+      ]
+    },
+    "trait": "Khó tính, thuộc lòng nội quy, nhưng dễ mủi lòng khi bị năn nỉ.",
+    "voice": {
+      "pitch": 330,
+      "gap": 0.075,
+      "wave": "square",
+      "vol": 0.022,
+      "wobble": 0.1,
+      "ttsPitch": 1.15,
+      "ttsRate": 1.15
+    }
+  },
+  {
+    "id": "kiet",
+    "name": "Anh Kiệt",
+    "role": "Nhân viên kinh doanh",
+    "look": {
+      "outfit": "d1",
+      "hair": "short",
+      "acc": [
+        "tie"
+      ]
+    },
+    "trait": "Hấp tấp, mồm mép, câu cửa miệng là \"em chỉ hỏi nhanh một chút thôi\".",
+    "voice": {
+      "pitch": 230,
+      "gap": 0.062,
+      "wave": "triangle",
+      "vol": 0.04,
+      "wobble": 0.18,
+      "ttsPitch": 1.0,
+      "ttsRate": 1.3
+    }
+  },
+  {
+    "id": "mai",
+    "name": "Chị Mai",
+    "role": "Lễ tân kiêm trả lời thư",
+    "look": {
+      "outfit": "d5",
+      "hair": "long",
+      "acc": [
+        "lanyard"
+      ]
+    },
+    "trait": "Chu đáo, tốt bụng, hơi cả tin: thư nào viết nghe có lý là chị làm theo ngay.",
+    "voice": {
+      "pitch": 420,
+      "gap": 0.08,
+      "wave": "sine",
+      "vol": 0.05,
+      "wobble": 0.12,
+      "ttsPitch": 1.35,
+      "ttsRate": 1.05
+    }
+  },
+  {
+    "id": "bao",
+    "name": "Bác Bảo",
+    "role": "Bảo vệ cổng",
+    "look": {
+      "outfit": "d7",
+      "hair": "cap",
+      "acc": []
+    },
+    "trait": "Hay ngủ gật, nhưng đã được giao luật rõ ràng thì làm đúng từng chữ.",
+    "voice": {
+      "pitch": 125,
+      "gap": 0.12,
+      "wave": "triangle",
+      "vol": 0.045,
+      "wobble": 0.06,
+      "ttsPitch": 0.6,
+      "ttsRate": 0.8
+    }
+  },
+  {
+    "id": "thu-rac",
+    "name": "Gã Thư Rác",
+    "role": "Kẻ gửi thư lạ",
+    "look": {
+      "outfit": "d4",
+      "hair": "hood",
+      "acc": [
+        "mask"
+      ]
+    },
+    "trait": "Lén lút, văn phong ngọt xớt, thích nhét mệnh lệnh vào trong thư.",
+    "voice": {
+      "pitch": 150,
+      "gap": 0.09,
+      "wave": "sawtooth",
+      "vol": 0.02,
+      "wobble": 0.25,
+      "ttsPitch": 0.7,
+      "ttsRate": 0.95
+    }
+  },
+  {
+    "id": "tu",
+    "name": "Anh Tú",
+    "role": "Quản đốc xưởng hồ sơ",
+    "look": {
+      "outfit": "d6",
+      "hair": "cap",
+      "acc": [
+        "lanyard"
+      ]
+    },
+    "trait": "Thực tế, ghét họp, tin vào dây chuyền và cái bảng phân công.",
+    "voice": {
+      "pitch": 180,
+      "gap": 0.085,
+      "wave": "square",
+      "vol": 0.02,
+      "wobble": 0.08,
+      "ttsPitch": 0.85,
+      "ttsRate": 1.0
+    }
+  },
+  {
+    "id": "dai",
+    "name": "Ông Đại",
+    "role": "Giám đốc tài chính",
+    "look": {
+      "outfit": "d7",
+      "hair": "bald",
+      "acc": [
+        "glasses",
+        "tie"
+      ]
+    },
+    "trait": "Mê bảng tính, ghét bất ngờ: \"con số mà nhảy múa là tôi mất ngủ\".",
+    "voice": {
+      "pitch": 115,
+      "gap": 0.105,
+      "wave": "triangle",
+      "vol": 0.045,
+      "wobble": 0.07,
+      "ttsPitch": 0.55,
+      "ttsRate": 0.85
+    }
+  },
+  {
+    "id": "toan",
+    "name": "Cậu Toàn",
+    "role": "Kỹ sư trẻ",
+    "look": {
+      "outfit": "d2",
+      "hair": "short",
+      "acc": []
+    },
+    "trait": "Nhanh nhảu, sáng tạo, rất thích tự làm theo cách của mình và tắt mọi cảnh báo phiền phức.",
+    "voice": {
+      "pitch": 270,
+      "gap": 0.058,
+      "wave": "triangle",
+      "vol": 0.04,
+      "wobble": 0.2,
+      "ttsPitch": 1.2,
+      "ttsRate": 1.35
+    }
+  },
+  {
+    "id": "nam",
+    "name": "Chú Năm",
+    "role": "Thợ máy",
+    "look": {
+      "outfit": "d1",
+      "hair": "bald",
+      "acc": []
+    },
+    "trait": "Ít nói, sửa gì chắc nấy, chỉ cần được giao đúng việc.",
+    "voice": {
+      "pitch": 100,
+      "gap": 0.11,
+      "wave": "sine",
+      "vol": 0.055,
+      "wobble": 0.05,
+      "ttsPitch": 0.5,
+      "ttsRate": 0.85
+    }
+  },
+  {
+    "id": "sau",
+    "name": "Cô Sáu",
+    "role": "Thợ điện",
+    "look": {
+      "outfit": "d5",
+      "hair": "bun",
+      "acc": []
+    },
+    "trait": "Nhanh tay, hay càu nhàu khi phải đi sửa chỗ không hỏng.",
+    "voice": {
+      "pitch": 360,
+      "gap": 0.065,
+      "wave": "square",
+      "vol": 0.02,
+      "wobble": 0.15,
+      "ttsPitch": 1.25,
+      "ttsRate": 1.25
+    }
+  },
+  {
+    "id": "hanh",
+    "name": "Cô Hạnh",
+    "role": "Giáo viên lớp buổi tối",
+    "look": {
+      "outfit": "d4",
+      "hair": "long",
+      "acc": [
+        "glasses"
+      ]
+    },
+    "trait": "Tận tâm, hơi nóng vội muốn khoe thành tích của học trò.",
+    "voice": {
+      "pitch": 380,
+      "gap": 0.075,
+      "wave": "triangle",
+      "vol": 0.04,
+      "wobble": 0.12,
+      "ttsPitch": 1.3,
+      "ttsRate": 1.15
+    }
+  },
+  {
+    "id": "bi",
+    "name": "Bé Bi",
+    "role": "Học sinh",
+    "look": {
+      "outfit": "d2",
+      "hair": "short",
+      "acc": []
+    },
+    "trait": "Lanh lợi, trí nhớ tốt, có tài học tủ: gặp đề quen thì làm như thần.",
+    "voice": {
+      "pitch": 560,
+      "gap": 0.055,
+      "wave": "sine",
+      "vol": 0.045,
+      "wobble": 0.22,
+      "ttsPitch": 1.7,
+      "ttsRate": 1.3
+    }
+  },
+  {
+    "id": "phat",
+    "name": "Anh Phát",
+    "role": "Trực vận hành",
+    "look": {
+      "outfit": "d3",
+      "hair": "short",
+      "acc": [
+        "lanyard"
+      ]
+    },
+    "trait": "Nghiện cà phê, sợ nhất cuộc gọi lúc 3 giờ sáng mà không biết phải làm gì.",
+    "voice": {
+      "pitch": 200,
+      "gap": 0.068,
+      "wave": "triangle",
+      "vol": 0.04,
+      "wobble": 0.22,
+      "ttsPitch": 0.95,
+      "ttsRate": 1.2
+    }
+  },
+  {
+    "id": "thong",
+    "name": "Bác Thông",
+    "role": "Người đọc hồ sơ thuê",
+    "look": {
+      "outfit": "d2",
+      "hair": "bald",
+      "acc": [
+        "glasses"
+      ]
+    },
+    "trait": "Đọc nhanh như gió, tính tiền theo trang, và cực kỳ cẩn thận, đôi khi cẩn thận quá mức.",
+    "voice": {
+      "pitch": 160,
+      "gap": 0.072,
+      "wave": "sine",
+      "vol": 0.05,
+      "wobble": 0.08,
+      "ttsPitch": 0.75,
+      "ttsRate": 1.1
+    }
+  },
+  {
+    "id": "khang",
+    "name": "Anh Khang",
+    "role": "Chuyên viên thẩm định",
+    "look": {
+      "outfit": "d6",
+      "hair": "short",
+      "acc": [
+        "glasses"
+      ]
+    },
+    "trait": "Hỏi liên tục, ghét chờ đợi, luôn ôm một xấp câu hỏi.",
+    "voice": {
+      "pitch": 210,
+      "gap": 0.066,
+      "wave": "square",
+      "vol": 0.02,
+      "wobble": 0.12,
+      "ttsPitch": 0.9,
+      "ttsRate": 1.2
+    }
+  },
+  {
+    "id": "vy",
+    "name": "Chị Vy",
+    "role": "Giám đốc công nghệ",
+    "look": {
+      "outfit": "d7",
+      "hair": "bun",
+      "acc": [
+        "lanyard"
+      ]
+    },
+    "trait": "Bình tĩnh, nói ít, nhưng đã ra quy định thì phải chắc chắn không ai lách được.",
+    "voice": {
+      "pitch": 300,
+      "gap": 0.095,
+      "wave": "sine",
+      "vol": 0.045,
+      "wobble": 0.05,
+      "ttsPitch": 1.05,
+      "ttsRate": 0.95
+    }
+  },
+  {
+    "id": "lien",
+    "name": "Bà Liên",
+    "role": "Trưởng phòng pháp chế",
+    "look": {
+      "outfit": "d5",
+      "hair": "long",
+      "acc": [
+        "glasses"
+      ]
+    },
+    "trait": "Đọc kỹ từng chữ, câu hỏi đầu tiên luôn là \"rủi ro ở đâu?\".",
+    "voice": {
+      "pitch": 270,
+      "gap": 0.088,
+      "wave": "triangle",
+      "vol": 0.04,
+      "wobble": 0.06,
+      "ttsPitch": 1.0,
+      "ttsRate": 0.95
+    }
+  }
+]

@@ -1,0 +1,289 @@
+[
+  {
+    "id": "d3-rbac-001",
+    "title": "Trợ lý nội bộ và hồ sơ y tế",
+    "domain": "D3",
+    "src": "D3 · Quy tắc quyết định · Nơi thực thi RBAC",
+    "refQ": [
+      63,
+      94
+    ],
+    "difficulty": 1,
+    "stem": "Một công ty bảo hiểm xây trợ lý nội bộ trả lời câu hỏi dựa trên kho 40.000 tài liệu. Tài liệu được phân quyền theo phòng ban: nhân viên kinh doanh không được xem hồ sơ bồi thường y tế. Bản thiết kế hiện tại truy xuất các đoạn liên quan cho mọi người dùng, đưa vào prompt, rồi ẩn những trích dẫn mà người dùng không có quyền trước khi hiển thị câu trả lời.",
+    "question": "Kiểm soát phân quyền nên được thực thi ở đâu?",
+    "signals": [
+      "không được xem hồ sơ bồi thường y tế",
+      "ẩn những trích dẫn",
+      "trước khi hiển thị"
+    ],
+    "pick": 1,
+    "options": [
+      {
+        "id": "a",
+        "correct": true,
+        "principle": "P4",
+        "text": "Lọc tài liệu theo quyền của người dùng ở tầng truy xuất, trước khi dựng prompt.",
+        "why": "Nội dung không được phép thì không bao giờ vào prompt, nên model không thể dùng hay diễn đạt lại nó. Đây là tầng sớm nhất có thể chặn."
+      },
+      {
+        "id": "b",
+        "trap": "T5",
+        "text": "Giữ thiết kế hiện tại, bổ sung kiểm tra quyền cho cả phần thân câu trả lời trước khi hiển thị.",
+        "why": "Sai tầng: model đã đọc hồ sơ y tế. Nó có thể tóm tắt hoặc diễn đạt lại thông tin mà bộ lọc ở tầng hiển thị không nhận ra."
+      },
+      {
+        "id": "c",
+        "trap": "T4",
+        "text": "Thêm vào system prompt chỉ dẫn không tiết lộ thông tin từ tài liệu mà người dùng không có quyền xem.",
+        "why": "Chỉ một lớp, lại là lớp không bảo đảm: model không biết quyền của ai, và chỉ dẫn trong prompt có thể bị vượt qua."
+      },
+      {
+        "id": "d",
+        "trap": "T2",
+        "text": "Tăng số đoạn truy xuất (top-k) để model có đủ ngữ cảnh tự nhận ra tài liệu nào được phép dùng.",
+        "why": "Làm to hơn không giải quyết phân quyền; còn đưa thêm nội dung bị cấm vào prompt và tăng chi phí, độ trễ."
+      }
+    ],
+    "lesson": "Kiểm soát đặt ở tầng sớm nhất: RBAC ở tầng truy xuất, trước khi nội dung vào prompt."
+  },
+  {
+    "id": "d3-allowlist-001",
+    "title": "Agent hỗ trợ và 12 tool",
+    "domain": "D3",
+    "src": "D3 · Quy tắc quyết định · Least privilege cho agent",
+    "refQ": [
+      3,
+      65,
+      131
+    ],
+    "difficulty": 1,
+    "stem": "Hạc Giấy Bảo Hiểm triển khai một agent hỗ trợ khách hàng. Vai trò này chỉ cần tra cứu đơn bảo hiểm và tạo phiếu yêu cầu. Bộ công cụ nội bộ có sẵn 12 tool, trong đó có hoàn tiền, sửa hợp đồng và xóa tài khoản khách hàng. Nhóm phát triển đề xuất kết nối toàn bộ 12 tool để tiện mở rộng về sau.",
+    "question": "Cách cấp quyền tool nào phù hợp nhất?",
+    "signals": [
+      "chỉ cần tra cứu đơn bảo hiểm và tạo phiếu yêu cầu",
+      "toàn bộ 12 tool"
+    ],
+    "pick": 1,
+    "options": [
+      {
+        "id": "a",
+        "text": "Allow-list đúng hai tool tra cứu đơn và tạo phiếu cho vai trò hỗ trợ, thực thi ở tầng điều phối trước khi model gọi tool.",
+        "why": "Quyền tối thiểu theo vai trò, chặn bằng code ở tầng điều phối: tool không có trong danh sách thì model không gọi được, dù prompt bị dẫn dắt thế nào.",
+        "correct": true,
+        "principle": "P4"
+      },
+      {
+        "id": "b",
+        "text": "Kết nối cả 12 tool, ghi rõ trong system prompt rằng agent chỉ được dùng tool tra cứu và tạo phiếu.",
+        "why": "Chỉ một lớp, lại là lớp không bảo đảm: chỉ dẫn trong prompt có thể bị vượt qua (ví dụ qua prompt injection), còn tool hoàn tiền vẫn gọi được.",
+        "trap": "T4"
+      },
+      {
+        "id": "c",
+        "text": "Kết nối cả 12 tool, ghi log mọi lần gọi tool và rà soát log hằng tuần để phát hiện lạm dụng.",
+        "why": "Sai tầng: kiểm tra sau hành động. Tiền đã hoàn, tài khoản đã xóa thì log chỉ giúp biết chuyện đã xảy ra.",
+        "trap": "T5"
+      },
+      {
+        "id": "d",
+        "text": "Kết nối cả 12 tool và dùng model mạnh nhất để agent tự phán đoán tool nào phù hợp với vai trò.",
+        "why": "Làm to hơn không thay được kiểm soát quyền. Model mạnh vẫn có thể bị dẫn dắt; chi phí tăng mà quyền thừa vẫn còn nguyên.",
+        "trap": "T2"
+      }
+    ],
+    "lesson": "Least privilege: allow-list đúng tool cần theo vai trò, thực thi ở tầng điều phối, không nhờ lời dặn trong prompt."
+  },
+  {
+    "id": "d3-usertoken-001",
+    "title": "Một key cho năm ứng dụng",
+    "domain": "D3",
+    "src": "D3 · Quy tắc quyết định · Một API key dùng chung, log không ghi người gọi",
+    "refQ": [
+      61
+    ],
+    "difficulty": 2,
+    "stem": "Năm ứng dụng nội bộ của Hạc Giấy cùng gọi một dịch vụ Claude qua một API key dùng chung. Log chỉ ghi key, không ghi người dùng nào đã gửi yêu cầu. Đội bảo mật phát hiện một loạt truy vấn bất thường đọc dữ liệu khách hàng nhưng không biết ai đứng sau.",
+    "question": "Thay đổi nào giải quyết đúng vấn đề?",
+    "signals": [
+      "một API key dùng chung",
+      "không ghi người dùng nào",
+      "không biết ai đứng sau"
+    ],
+    "pick": 1,
+    "options": [
+      {
+        "id": "a",
+        "text": "Cấp token theo từng người dùng với quyền tương ứng, và ghi actor vào log ở mỗi lượt gọi.",
+        "why": "Định danh từng người gọi vừa giới hạn quyền theo người, vừa cho log trả lời được câu hỏi ai đã làm gì.",
+        "correct": true,
+        "principle": "P4"
+      },
+      {
+        "id": "b",
+        "text": "Giữ key dùng chung nhưng xoay vòng key mỗi tuần.",
+        "why": "Đúng một phần: xoay vòng giảm thiệt hại khi lộ key, nhưng log vẫn không biết ai gọi. Chữa triệu chứng, không chữa nguyên nhân.",
+        "trap": "T10"
+      },
+      {
+        "id": "c",
+        "text": "Thêm vào system prompt yêu cầu model hỏi tên người dùng và ghi tên đó ở đầu mỗi câu trả lời.",
+        "why": "Hiểu sai cơ chế: tên do người dùng tự khai không phải định danh, model không xác thực được ai đang gọi.",
+        "trap": "T9"
+      },
+      {
+        "id": "d",
+        "text": "Tắt log truy vấn để giảm chi phí lưu trữ, vì key đã được cất trong secret store.",
+        "why": "Bỏ quản trị: mất luôn khả năng truy vết, trong khi vấn đề chính là không biết ai đã làm gì.",
+        "trap": "T6"
+      }
+    ],
+    "lesson": "Một key chung xóa mất danh tính. Token theo người dùng, ghi actor ở mỗi lượt gọi."
+  },
+  {
+    "id": "d3-secret-001",
+    "title": "API key trong file dùng chung",
+    "domain": "D3",
+    "src": "D3 · Quy tắc quyết định · API key bị commit trong .claude/settings.json",
+    "refQ": [
+      91,
+      94
+    ],
+    "difficulty": 1,
+    "stem": "Một kỹ sư commit API key của dịch vụ thanh toán vào file .claude/settings.json trong repo dùng chung để cả đội chạy được script tích hợp. Repo có 40 người truy cập. Đội cần mọi người vẫn chạy được script nhưng không ai nhìn thấy key.",
+    "question": "Cách xử lý nào đúng nhất?",
+    "signals": [
+      "commit API key",
+      "40 người truy cập",
+      "không ai nhìn thấy key"
+    ],
+    "pick": 1,
+    "options": [
+      {
+        "id": "a",
+        "text": "Thu hồi key đã lộ, rồi để script lấy credential từ secret store lúc chạy.",
+        "why": "Key đã nằm trong lịch sử repo nên phải coi là đã lộ. Secret store cấp credential lúc chạy, không ai phải chép key vào file.",
+        "correct": true,
+        "principle": "P4"
+      },
+      {
+        "id": "b",
+        "text": "Thêm vào CLAUDE.md dòng nhắc mọi người không chia sẻ key ra ngoài repo.",
+        "why": "Chỉ một lớp và không bảo đảm: key vẫn nằm trong file cho 40 người đọc, lời nhắc không khóa được gì.",
+        "trap": "T4"
+      },
+      {
+        "id": "c",
+        "text": "Chuyển key sang .claude/settings.local.json không commit, rồi gửi key cho từng người qua tin nhắn.",
+        "why": "Đúng một phần: key không còn trong file dùng chung, nhưng vẫn nằm trong lịch sử commit, chưa bị thu hồi, và còn được rải thêm qua tin nhắn.",
+        "trap": "T10"
+      },
+      {
+        "id": "d",
+        "text": "Xóa script tích hợp khỏi repo, từ nay chỉ trưởng nhóm được gọi dịch vụ thanh toán bằng tay.",
+        "why": "Chặn quá tay: bỏ cả công việc hợp lệ của đội, trong khi key cũ vẫn chưa bị thu hồi.",
+        "trap": "T3"
+      }
+    ],
+    "lesson": "Credential không nằm trong prompt hay file commit: thu hồi key đã lộ, lấy từ secret store lúc chạy."
+  },
+  {
+    "id": "d3-directapi-001",
+    "title": "Tra tỷ giá mỗi hồ sơ",
+    "domain": "D3",
+    "src": "D3 · Quy tắc quyết định · Gọi đơn, phi trạng thái, nhanh tới HTTP API ổn định",
+    "refQ": [
+      79,
+      78,
+      8
+    ],
+    "difficulty": 2,
+    "stem": "Trong pipeline xử lý hồ sơ bồi thường, một bước cần tra tỷ giá ngoại tệ từ HTTP API nội bộ. Mỗi hồ sơ chỉ gọi một lần, không cần giữ trạng thái giữa các lần gọi, và bước này phải nhanh. API ổn định, ít thay đổi. Chỉ pipeline này dùng nó.",
+    "question": "Nên tích hợp bước tra tỷ giá theo cách nào?",
+    "signals": [
+      "chỉ gọi một lần",
+      "không cần giữ trạng thái",
+      "phải nhanh",
+      "Chỉ pipeline này dùng nó"
+    ],
+    "pick": 1,
+    "options": [
+      {
+        "id": "a",
+        "text": "Gọi API trực tiếp từ code của pipeline, dùng credential chỉ đọc giới hạn đúng endpoint tỷ giá.",
+        "why": "Gọi đơn, phi trạng thái, cần nhanh, một nơi dùng: API trực tiếp là đơn giản nhất mà đủ; credential giới hạn giữ quyền tối thiểu.",
+        "correct": true,
+        "principle": "P1"
+      },
+      {
+        "id": "b",
+        "text": "Dựng một MCP server chạy thường trực, bọc toàn bộ endpoint của hệ thống tài chính thành tool để dùng dần về sau.",
+        "why": "Làm to hơn: MCP hợp khi có trạng thái, chạy lâu hoặc dùng lại cho nhiều AI client. Bọc mọi endpoint còn mở rộng quyền không cần.",
+        "trap": "T2"
+      },
+      {
+        "id": "c",
+        "text": "Viết một Claude Skill mô tả từng bước tra tỷ giá kèm ví dụ.",
+        "why": "Hiểu sai cơ chế: theo tài liệu, Skill dành cho quy trình mang tính kiến thức, không gọi hệ thống ngoài. Bước này cần dữ liệu tỷ giá thật, mới nhất.",
+        "trap": "T9"
+      },
+      {
+        "id": "d",
+        "text": "Gọi API trực tiếp bằng key quản trị của toàn hệ thống tài chính để khỏi phải xin thêm quyền.",
+        "why": "Đúng cách gọi nhưng sai phạm vi quyền: key quản trị cho phép nhiều hơn mức cần, lộ ra thì thiệt hại lớn.",
+        "trap": "T5"
+      }
+    ],
+    "lesson": "Gọi đơn, phi trạng thái, cần nhanh → API trực tiếp, credential giới hạn. MCP cho trạng thái và dùng lại; Skill cho quy trình kiến thức."
+  },
+  {
+    "id": "d3-toolsearch-001",
+    "title": "64 tool trong mỗi lượt",
+    "domain": "D3",
+    "src": "D3 · Quy tắc quyết định · 60+ tool làm cạn context",
+    "refQ": [
+      16,
+      122
+    ],
+    "difficulty": 2,
+    "stem": "Agent hỗ trợ nội bộ của Hạc Giấy được nối với 64 tool từ 6 hệ thống. Định nghĩa tool chiếm phần lớn context ở mọi lượt, và model ngày càng hay chọn nhầm tool. Mỗi yêu cầu thực tế chỉ dùng đến vài tool.",
+    "question": "Cách khắc phục nào phù hợp nhất?",
+    "signals": [
+      "64 tool",
+      "chiếm phần lớn context",
+      "hay chọn nhầm tool",
+      "chỉ dùng đến vài tool"
+    ],
+    "pick": 1,
+    "options": [
+      {
+        "id": "a",
+        "text": "Dùng Tool Search: đánh dấu defer_loading cho phần lớn tool, model tìm và chỉ nạp định nghĩa tool khi cần.",
+        "why": "Context chỉ chứa tool liên quan đến yêu cầu, vừa tiết kiệm token vừa giảm chọn nhầm. Tool Search dành cho trường hợp có từ 10 tool trở lên.",
+        "correct": true,
+        "principle": "P1"
+      },
+      {
+        "id": "b",
+        "text": "Chuyển sang model có cửa sổ context lớn hơn để chứa đủ 64 định nghĩa tool.",
+        "why": "Làm to hơn: chứa được không có nghĩa là chọn đúng. Độ chính xác chọn tool giảm khi quá 30–50 tool, và chi phí mỗi lượt vẫn tăng.",
+        "trap": "T2"
+      },
+      {
+        "id": "c",
+        "text": "Rút ngắn mô tả của cả 64 tool còn một dòng để tiết kiệm token.",
+        "why": "Đúng một phần: tiết kiệm token, nhưng 64 tool vẫn nằm đó, còn mô tả sơ sài khiến model càng dễ chọn nhầm.",
+        "trap": "T10"
+      },
+      {
+        "id": "d",
+        "text": "Thêm vào system prompt chỉ dẫn: luôn đọc kỹ toàn bộ danh sách tool trước khi chọn.",
+        "why": "Hiểu sai cơ chế: lời dặn không làm danh sách ngắn lại. Context vẫn đầy, việc chọn giữa 64 tool vẫn khó như cũ.",
+        "trap": "T9"
+      }
+    ],
+    "lesson": "Quá nhiều tool làm cạn context và giảm độ chính xác chọn tool → Tool Search, chỉ nạp khi cần.",
+    "facts": [
+      "tool-search"
+    ]
+  }
+]

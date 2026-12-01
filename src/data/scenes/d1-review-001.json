@@ -1,0 +1,91 @@
+{
+  "case": "d1-review-001",
+  "title": "Cổng duyệt cuối dây chuyền",
+  "place": "xuong",
+  "cast": ["tu", "dai", "thu-rac"],
+  "alt": "Cuối dây chuyền hoàn tiền. Trạm Đề xuất bên trái, trạm Duyệt chi bên phải, trên đó chất một chồng phiếu chờ. Anh Tú đứng ở trạm duyệt, ông Đại ở góc trái, Gã Thư Rác cầm một phiếu ở đầu băng chuyền.",
+  "setup": {
+    "actors": [
+      {"id": "dai", "at": "goc-trai", "mood": "normal"},
+      {"id": "thu-rac", "at": "truoc-1", "mood": "smug"},
+      {"id": "tu", "at": "truoc-4", "mood": "panic", "dir": -1}
+    ],
+    "props": [
+      {"id": "bang", "type": "conveyor", "at": "bang-chuyen", "state": "idle"},
+      {"id": "s1", "type": "station", "at": "tram-1", "label": "ĐỀ XUẤT"},
+      {"id": "s4", "type": "station", "at": "tram-4", "label": "DUYỆT CHI"},
+      {"id": "tr", "type": "letter", "at": "dau-chuyen", "state": "evil"},
+      {"id": "cho", "type": "pile", "at": "tren-4"},
+      {"id": "cho2", "type": "pile", "at": "tren-3", "show": false}
+    ],
+    "intro": [
+      {"do": "caption", "text": "Cuối dây chuyền hoàn tiền, anh Tú duyệt từng phiếu trước khi chi. Phiếu dồn thành chồng."},
+      {"do": "say", "actor": "tu", "text": "Ngày 800 phiếu, tôi duyệt không xuể!", "mood": "panic"},
+      {"do": "say", "actor": "dai", "text": "Hay bỏ duyệt mấy phiếu dưới 50 đô cho nhẹ?", "mood": "normal"},
+      {"do": "say", "actor": "thu-rac", "text": "Hê hê, phiếu của tôi toàn 49 đô, không hóa đơn.", "mood": "smug"},
+      {"do": "caption", "text": "Anh Tú nên trả lời đề xuất thế nào?"}
+    ]
+  },
+  "decision": {"prompt": "Anh Tú nên trả lời đề xuất của ông Đại thế nào?"},
+  "options": [
+    {
+      "optId": "a", "outcome": "ok",
+      "label": "Phiếu không có hóa đơn thì luôn qua tay anh Tú dù nhỏ; phiếu có hóa đơn, rủi ro thấp thì bốc thăm kiểm một phần.",
+      "clip": [
+        {"do": "say", "actor": "tu", "text": "Phiếu không hóa đơn: tôi xem hết. Phiếu có hóa đơn: bốc thăm vài tờ.", "mood": "normal"},
+        {"do": "hide", "prop": "cho", "text": "Chồng phiếu chờ vơi hẳn."},
+        {"do": "put", "prop": "tr", "to": "tren-4", "text": "Phiếu 49 đô không hóa đơn của Gã Thư Rác vào tay anh Tú."},
+        {"do": "say", "actor": "tu", "text": "49 đô, không hóa đơn, tuần thứ năm liên tiếp? Từ chối!", "mood": "angry"},
+        {"do": "mood", "actor": "thu-rac", "mood": "panic"},
+        {"do": "flash", "target": "s4", "kind": "ok", "text": "Người duyệt đứng đúng chỗ rủi ro, tải giảm."},
+        {"do": "caption", "text": "Kết quả: duyệt theo loại rủi ro chứ không theo số tiền. Chỗ nguy hiểm luôn có người xem, phần còn lại lấy mẫu."}
+      ]
+    },
+    {
+      "optId": "b", "outcome": "leak",
+      "label": "Cho phiếu dưới 50 đô đi thẳng ra cửa chi, không cần anh Tú xem.",
+      "clip": [
+        {"do": "show", "prop": "bang", "state": "running", "text": "Phiếu dưới 50 đô chạy thẳng ra cửa chi."},
+        {"do": "put", "prop": "tr", "to": "cuoi-chuyen", "text": "Phiếu 49 đô của Gã Thư Rác lọt qua."},
+        {"do": "say", "actor": "thu-rac", "text": "49 đô một phiếu, 300 phiếu một tháng. Cảm ơn nhé!", "mood": "smug"},
+        {"do": "flash", "target": "tr", "kind": "leak", "text": "Gian lận nằm đúng ở nhóm giá trị nhỏ."},
+        {"do": "say", "actor": "dai", "text": "Cộng lại gần 15.000 đô?!", "mood": "panic"},
+        {"do": "caption", "text": "Kết quả: số tiền là thước đo sai cho rủi ro. Kẻ gian chỉ cần chia nhỏ phiếu."}
+      ]
+    },
+    {
+      "optId": "c", "outcome": "leak",
+      "label": "Bỏ hẳn trạm duyệt, vì máy đề xuất đã đúng 97%.",
+      "clip": [
+        {"do": "hide", "prop": "s4", "text": "Trạm duyệt bị tháo."},
+        {"do": "hide", "prop": "cho"},
+        {"do": "show", "prop": "bang", "state": "running"},
+        {"do": "put", "prop": "tr", "to": "cuoi-chuyen"},
+        {"do": "say", "actor": "thu-rac", "text": "3% lọt lưới là phần của tôi!", "mood": "smug"},
+        {"do": "flash", "target": "tr", "kind": "leak", "text": "Không còn ai đứng trước quyết định chi tiền."},
+        {"do": "caption", "text": "Kết quả: tắt hẳn lớp con người ở quyết định chi tiền. 3% sai trên 800 phiếu mỗi ngày là rất nhiều tiền."}
+      ]
+    },
+    {
+      "optId": "d", "outcome": "over",
+      "label": "Giữ nguyên, anh Tú cứ duyệt từng phiếu một như cũ.",
+      "clip": [
+        {"do": "say", "actor": "tu", "text": "Thôi thì tôi duyệt hết, như cũ.", "mood": "panic"},
+        {"do": "show", "prop": "cho2", "text": "Chồng phiếu cao thêm mỗi ngày."},
+        {"do": "say", "actor": "dai", "text": "Khách hợp lệ chờ hoàn tiền hai tuần, tổng đài bị gọi cháy máy!", "mood": "angry"},
+        {"do": "flash", "target": "tu", "kind": "over", "text": "Duyệt hết thì nghẽn, khách hợp lệ chịu trận."},
+        {"do": "caption", "text": "Kết quả: giữ người duyệt là đúng hướng, nhưng duyệt toàn bộ bỏ qua chuyện quá tải. Lấy mẫu theo rủi ro giải quyết được cả hai."}
+      ]
+    }
+  ],
+  "mapping": [
+    {"physical": "Anh Tú duyệt cuối dây chuyền", "tech": "Người duyệt trước hành động chi tiền"},
+    {"physical": "Phiếu không có hóa đơn", "tech": "Loại yêu cầu rủi ro cao"},
+    {"physical": "Ngưỡng 50 đô", "tech": "Kích thước dùng làm proxy cho rủi ro"},
+    {"physical": "Bốc thăm vài tờ", "tech": "Lấy mẫu theo rủi ro"}
+  ],
+  "breaks": [
+    "Anh Tú tự nhớ mặt kẻ gian; hệ thống cần ghi quyết định của người duyệt thành dữ liệu có nhãn để học và để kiểm toán.",
+    "Số tiền không vô dụng: nó có thể là một yếu tố rủi ro, chỉ không được là yếu tố duy nhất."
+  ]
+}

@@ -1,0 +1,103 @@
+[
+  {
+    "id": "d7-managed-001",
+    "title": "Quy tắc không ai tắt được",
+    "domain": "D7",
+    "src": "D7 · Quy tắc quyết định · Cờ bảo mật không kỹ sư nào tắt được",
+    "refQ": [
+      4,
+      119,
+      121
+    ],
+    "difficulty": 1,
+    "stem": "Một công ty có 120 kỹ sư dùng Claude Code. Đội bảo mật yêu cầu hai quy tắc: cấm đọc file .env và cấm gọi curl tới domain ngoài danh sách đã duyệt. Không kỹ sư nào được tự tắt các quy tắc này, kể cả bằng cấu hình riêng trên máy của mình.",
+    "question": "Nên đặt các quy tắc này ở đâu?",
+    "signals": [
+      "120 kỹ sư",
+      "Không kỹ sư nào được tự tắt",
+      "cấu hình riêng trên máy"
+    ],
+    "pick": 1,
+    "options": [
+      {
+        "id": "a",
+        "correct": true,
+        "principle": "P4",
+        "text": "Managed settings do quản trị triển khai, với deny rule cho hai hành vi bị cấm.",
+        "why": "Managed đứng trên mọi scope khác và deny rule được xét trước, nên kỹ sư không ghi đè được bằng cấu hình riêng."
+      },
+      {
+        "id": "b",
+        "trap": "T5",
+        "text": "File .claude/settings.json trong repo, commit để cả team dùng chung.",
+        "why": "Project scope là đúng chỗ cho cấu hình dùng chung, nhưng thứ tự ưu tiên thấp hơn local và dòng lệnh, nên kỹ sư vẫn ghi đè được."
+      },
+      {
+        "id": "c",
+        "trap": "T6",
+        "text": "Gửi hướng dẫn để từng kỹ sư tự thêm quy tắc vào user settings trên máy mình.",
+        "why": "Dựa vào sự tự giác của từng người, không có quản trị tập trung; ai quên hoặc không muốn thì quy tắc không tồn tại."
+      },
+      {
+        "id": "d",
+        "trap": "T4",
+        "text": "Ghi hai quy tắc vào CLAUDE.md của dự án để Claude tự tuân thủ.",
+        "why": "CLAUDE.md là ngữ cảnh và hướng dẫn, không phải cơ chế chặn; chỉ một lớp lời dặn."
+      }
+    ],
+    "lesson": "Chính sách không ai được tắt thì đặt ở managed settings; thứ tự: Managed > dòng lệnh > local > project > user, deny thắng tất cả.",
+    "facts": [
+      "claude-code-scopes"
+    ]
+  },
+  {
+    "id": "d7-hook-001",
+    "title": "Lệnh chuyển tiền phải có người xác nhận",
+    "domain": "D7",
+    "src": "D7 · Quy tắc quyết định · Mọi lệnh chuyển tiền phải có người duyệt dù có trong allowedTools",
+    "refQ": [
+      155
+    ],
+    "difficulty": 2,
+    "stem": "Đội tài chính dùng Claude Code để chạy các script vận hành. Tool chuyển tiền đã nằm trong allowedTools để không phải hỏi mỗi lần chạy script đối soát. Chính sách mới: mọi lệnh chuyển tiền phải có người xác nhận trước khi chạy, kể cả khi tool đã được cho phép.",
+    "question": "Cách nào thực thi chính sách này đúng nhất?",
+    "signals": [
+      "đã nằm trong allowedTools",
+      "phải có người xác nhận trước khi chạy",
+      "kể cả khi tool đã được cho phép"
+    ],
+    "pick": 1,
+    "options": [
+      {
+        "id": "a",
+        "text": "Thêm hook PreToolUse cho tool chuyển tiền, trả permissionDecision “ask” để buộc người xác nhận trước mỗi lệnh.",
+        "why": "Hook chạy trước khi xét allow, nên vẫn buộc hỏi dù tool đã được cho phép; chính sách được ép bằng cấu hình, không nhờ trí nhớ của ai.",
+        "correct": true,
+        "principle": "P5"
+      },
+      {
+        "id": "b",
+        "text": "Thêm vào CLAUDE.md dòng: luôn hỏi người dùng trước khi chuyển tiền.",
+        "why": "Chỉ một lớp, không bảo đảm: CLAUDE.md là chỉ dẫn, còn allow rule vẫn cho tool chạy không hỏi.",
+        "trap": "T4"
+      },
+      {
+        "id": "c",
+        "text": "Gỡ tool chuyển tiền khỏi mọi cấu hình, từ nay chuyển tiền hoàn toàn bằng tay.",
+        "why": "Chặn quá tay: chính sách chỉ cần người xác nhận, không cấm tự động hóa; script đối soát hợp lệ cũng đứng.",
+        "trap": "T1"
+      },
+      {
+        "id": "d",
+        "text": "Chuyển cả đội sang permission mode default, vì allow rule không có tác dụng ở chế độ này.",
+        "why": "Hiểu sai cơ chế: allow rule vẫn có hiệu lực ở chế độ default, nên tool chuyển tiền vẫn chạy không hỏi.",
+        "trap": "T9"
+      }
+    ],
+    "lesson": "Buộc xác nhận hành động rủi ro dù tool đã được cho phép: hook PreToolUse trả “ask”.",
+    "facts": [
+      "claude-code-scopes",
+      "agent-sdk-permissions"
+    ]
+  }
+]

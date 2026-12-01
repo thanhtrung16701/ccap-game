@@ -1,0 +1,92 @@
+{
+  "case": "d4-grader-001",
+  "title": "Khuôn đục lỗ và phiếu chấm",
+  "place": "lop-hoc",
+  "cast": ["hanh", "bi", "lien"],
+  "alt": "Lớp buổi tối. Bảng đen ghi 2.000 bài thư, chấm lại mỗi lần sửa. Cô Hạnh đứng cạnh bảng, bé Bi ngồi bàn học với xấp bài.",
+  "setup": {
+    "actors": [
+      {"id": "hanh", "at": "giao-vien", "mood": "normal"},
+      {"id": "bi", "at": "hoc-sinh", "mood": "happy"},
+      {"id": "lien", "at": "ngoai-phai", "mood": "normal", "dir": -1}
+    ],
+    "props": [
+      {"id": "bang", "type": "board", "at": "bang", "label": "2.000 BÀI THƯ|CHẤM LẠI MỖI LẦN SỬA"},
+      {"id": "diem", "type": "scoreboard", "at": "bang-diem", "label": "?"},
+      {"id": "ban", "type": "schooldesk", "at": "ban-hs"},
+      {"id": "ban-gv", "type": "schooldesk", "at": "ban-gv"},
+      {"id": "bai", "type": "papers", "at": "tren-ban"},
+      {"id": "khuon", "type": "sign", "at": "tren-ban-gv", "label": "KHUÔN 4 Ô", "show": false},
+      {"id": "chong", "type": "pile", "at": "tren-ban-gv", "show": false}
+    ],
+    "intro": [
+      {"do": "caption", "text": "Lớp buổi tối luyện viết thư trả lời khiếu nại. Có 2.000 bài, và mỗi lần cô Hạnh đổi cách dạy là phải chấm lại hết."},
+      {"do": "say", "actor": "hanh", "text": "Mỗi bài cần hai thứ: đúng mẫu đủ 4 ô, và giọng văn biết cảm thông, đúng mực.", "mood": "normal"},
+      {"do": "say", "actor": "bi", "text": "Chấm kiểu gì cũng được, miễn nhanh ạ!", "mood": "happy"},
+      {"do": "caption", "text": "Cô Hạnh nên chấm hai thứ này thế nào?"}
+    ]
+  },
+  "decision": {"prompt": "Cô Hạnh nên chấm hai thứ này thế nào?"},
+  "options": [
+    {
+      "optId": "a", "outcome": "ok",
+      "label": "Soát 4 ô bằng khuôn đục lỗ; nhờ bà Liên, người không dạy Bi, chấm giọng văn theo phiếu chấm và ghi lý do trước khi cho điểm; cô Hạnh chấm lại vài bài để đối chiếu.",
+      "clip": [
+        {"do": "show", "prop": "khuon", "text": "Khuôn đục lỗ đặt lên từng bài: 4 ô đủ hay thiếu, biết ngay."},
+        {"do": "say", "actor": "bi", "text": "Khuôn soát 2.000 bài trong một nốt nhạc!", "mood": "happy"},
+        {"do": "move", "actor": "lien", "to": "truoc-cua", "text": "Bà Liên nhận phiếu chấm giọng văn."},
+        {"do": "say", "actor": "lien", "text": "Bài này xin lỗi đúng mực, nhưng chưa nêu cách khắc phục. 3/5, lý do ghi bên lề.", "mood": "normal"},
+        {"do": "say", "actor": "hanh", "text": "Cô chấm thử 50 bài, gần như khớp với bà Liên.", "mood": "happy"},
+        {"do": "show", "prop": "diem", "label": "4 Ô: ✓|GIỌNG: 3/5"},
+        {"do": "flash", "target": "diem", "kind": "ok", "text": "Mỗi tiêu chí một cách chấm hợp với nó."},
+        {"do": "caption", "text": "Kết quả: luật cứng thì khuôn soát, nhanh và không sai; sắc thái thì người khác chấm theo phiếu chi tiết, có ghi lý do; cô giáo chỉ kiểm chứng một mẫu nhỏ."}
+      ]
+    },
+    {
+      "optId": "b", "outcome": "waste",
+      "label": "Cô Hạnh tự tay chấm cả hai thứ cho toàn bộ 2.000 bài, lần nào đổi cách dạy cũng chấm lại hết.",
+      "clip": [
+        {"do": "show", "prop": "chong", "text": "2.000 bài chất trên bàn cô Hạnh."},
+        {"do": "say", "actor": "hanh", "text": "Bài thứ 312... mắt cô hoa rồi, bài này đủ 4 ô chưa nhỉ?", "mood": "panic"},
+        {"do": "show", "prop": "diem", "label": "3 TUẦN|MỚI 1 LƯỢT"},
+        {"do": "say", "actor": "bi", "text": "Cô ơi, em sửa bài từ tuần trước mà vẫn chưa có điểm!", "mood": "panic"},
+        {"do": "flash", "target": "chong", "kind": "waste", "text": "Chậm, tốn, mệt thì chấm lệch."},
+        {"do": "caption", "text": "Kết quả: chấm tay toàn bộ quá chậm để chạy lại sau mỗi lần sửa, mà luật 4 ô thì khuôn soát còn chuẩn hơn người."}
+      ]
+    },
+    {
+      "optId": "c", "outcome": "miss",
+      "label": "Để bé Bi tự chấm bài của mình theo thang 1 đến 10.",
+      "clip": [
+        {"do": "say", "actor": "bi", "text": "Bài em ạ? 10 điểm! Bài này cũng 10!", "mood": "smug"},
+        {"do": "show", "prop": "diem", "label": "TỰ CHẤM:|10/10 HẾT"},
+        {"do": "say", "actor": "hanh", "text": "Bài thiếu ô thứ tư mà cũng 10 sao?", "mood": "angry"},
+        {"do": "flash", "target": "diem", "kind": "miss", "text": "Tự chấm bài mình, lại không có phiếu chấm."},
+        {"do": "caption", "text": "Kết quả: người viết tự chấm thì dễ dãi với chính mình; thang 1–10 không có tiêu chí thì điểm vô nghĩa; còn luật 4 ô thì khuôn soát chính xác hơn."}
+      ]
+    },
+    {
+      "optId": "d", "outcome": "half",
+      "label": "Soát 4 ô bằng khuôn, và đếm số lần bài có chữ “xin lỗi” để chấm giọng văn.",
+      "clip": [
+        {"do": "show", "prop": "khuon", "text": "Khuôn soát 4 ô: ổn."},
+        {"do": "say", "actor": "bi", "text": "Xin lỗi, xin lỗi, xin lỗi... Em viết 12 lần xin lỗi!", "mood": "smug"},
+        {"do": "show", "prop": "diem", "label": "4 Ô: ✓|XIN LỖI x12"},
+        {"do": "say", "actor": "hanh", "text": "Mười hai lần xin lỗi mà chẳng giải quyết gì cho khách cả.", "mood": "angry"},
+        {"do": "flash", "target": "diem", "kind": "half", "text": "Luật cứng chấm đúng, sắc thái thì chỉ đếm chữ."},
+        {"do": "caption", "text": "Kết quả: đúng một nửa. Khuôn soát hợp với luật 4 ô, nhưng đếm chữ không đo được sự cảm thông, Bi lách ngay."}
+      ]
+    }
+  ],
+  "mapping": [
+    {"physical": "Khuôn đục lỗ soát 4 ô", "tech": "Chấm bằng code (kiểm schema JSON)"},
+    {"physical": "Bà Liên chấm theo phiếu", "tech": "LLM chấm theo rubric, model khác model sinh"},
+    {"physical": "Ghi lý do trước khi cho điểm", "tech": "Suy luận trước khi chấm"},
+    {"physical": "Cô Hạnh chấm lại vài bài", "tech": "Đối chiếu với người chấm trên mẫu nhỏ"},
+    {"physical": "Bi tự chấm bài mình", "tech": "Model sinh tự chấm"}
+  ],
+  "breaks": [
+    "Bà Liên là người; LLM chấm có kiểu lệch riêng của nó, nên phải định kỳ đối chiếu với người chấm.",
+    "Đếm từ khóa không hẳn vô dụng: nó có thể là một tín hiệu phụ, chỉ không đủ để đo giọng điệu."
+  ]
+}

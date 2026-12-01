@@ -1,0 +1,97 @@
+{
+  "case": "d4-regression-001",
+  "title": "Học bài mới, quên bài cũ",
+  "place": "lop-hoc",
+  "cast": ["hanh", "bi", "dai", "toan"],
+  "alt": "Lớp học buổi tối. Bảng đen ghi Bài mới: hợp đồng thuê kho. Bé Bi ngồi ở bàn với xấp bài thuê kho làm đúng hết; bảng điểm bên phải ghi Thuê kho đạt. Cô Hạnh đứng cạnh bàn giáo viên.",
+  "setup": {
+    "actors": [
+      { "id": "hanh", "at": "giao-vien", "mood": "happy" },
+      { "id": "bi", "at": "hoc-sinh", "mood": "smug" },
+      { "id": "dai", "at": "ngoai-phai", "mood": "normal", "dir": -1 },
+      { "id": "toan", "at": "ngoai-phai", "mood": "smug", "dir": -1 }
+    ],
+    "props": [
+      { "id": "bang", "type": "board", "at": "bang", "label": "BÀI MỚI:|HỢP ĐỒNG THUÊ KHO" },
+      { "id": "diem", "type": "scoreboard", "at": "bang-diem", "label": "Thuê kho|15/15" },
+      { "id": "ban", "type": "schooldesk", "at": "ban-hs" },
+      { "id": "ban-gv", "type": "schooldesk", "at": "ban-gv" },
+      { "id": "bai", "type": "papers", "at": "tren-ban", "state": "graded" },
+      { "id": "de-tong", "type": "papers", "at": "tren-ban-gv", "show": false }
+    ],
+    "intro": [
+      { "do": "caption", "text": "Cô Hạnh vừa sửa giáo án để dạy bé Bi bài mới: hợp đồng thuê kho. Bi làm 15 bài thuê kho, đúng hết." },
+      { "do": "say", "actor": "hanh", "text": "Bài mới ổn rồi. Tuần sau cho Bi đi thi thật!", "mood": "happy" },
+      { "do": "say", "actor": "bi", "text": "Thuê kho thì em thuộc như cháo!", "mood": "smug" },
+      { "do": "caption", "text": "Đề thi thật có đủ mọi loại hợp đồng. Trước khi cho Bi đi thi, cô Hạnh nên kiểm gì?" }
+    ]
+  },
+  "decision": { "prompt": "Mỗi lần sửa giáo án, cô Hạnh nên làm gì trước khi cho Bi đi thi?" },
+  "options": [
+    {
+      "optId": "a", "outcome": "ok",
+      "label": "Cho Bi làm lại một bộ đề tổng hợp cố định gồm mọi loại bài, và so điểm với lần trước.",
+      "clip": [
+        { "do": "show", "prop": "de-tong", "text": "Bộ đề tổng hợp cố định, có mọi loại bài cũ và mới." },
+        { "do": "put", "prop": "de-tong", "to": "tren-ban" },
+        { "do": "hide", "prop": "bai" },
+        { "do": "show", "prop": "diem", "label": "Thuê kho ✓|Lao động ✗", "text": "Bi làm bộ đề tổng hợp." },
+        { "do": "say", "actor": "bi", "text": "Ơ, bài hợp đồng lao động em quên điều khoản chấm dứt rồi!", "mood": "panic" },
+        { "do": "say", "actor": "hanh", "text": "May mà phát hiện trước khi thi. So với điểm lần trước là thấy ngay chỗ tụt.", "mood": "normal" },
+        { "do": "flash", "target": "diem", "kind": "ok", "text": "Phát hiện hồi quy trước khi phát hành." },
+        { "do": "caption", "text": "Kết quả: bộ đề tổng hợp cố định, chạy lại mỗi lần sửa giáo án, bắt được bài cũ bị quên trước khi tới phòng thi." }
+      ]
+    },
+    {
+      "optId": "b", "outcome": "miss",
+      "label": "Cho Bi làm thêm 15 bài thuê kho nữa cho thật chắc.",
+      "clip": [
+        { "do": "say", "actor": "hanh", "text": "Làm thêm 15 bài thuê kho nữa cho chắc!", "mood": "happy" },
+        { "do": "show", "prop": "diem", "label": "Thuê kho|30/30" },
+        { "do": "move", "actor": "dai", "to": "cua" },
+        { "do": "say", "actor": "dai", "text": "30 trên 30! Cho đi thi.", "mood": "happy" },
+        { "do": "caption", "text": "Tuần sau, đề thi có bài hợp đồng lao động." },
+        { "do": "say", "actor": "bi", "text": "Điều khoản chấm dứt... là gì nhỉ?", "mood": "panic" },
+        { "do": "flash", "target": "bi", "kind": "miss", "text": "Kiểm kỹ, nhưng kiểm sai chỗ." },
+        { "do": "caption", "text": "Kết quả: kiểm thật kỹ đúng phần vừa sửa không cho biết phần cũ có bị hỏng không." }
+      ]
+    },
+    {
+      "optId": "c", "outcome": "late",
+      "label": "Cứ cho Bi đi thi; nếu có phụ huynh phàn nàn thì quay lại giáo án cũ ngay.",
+      "clip": [
+        { "do": "say", "actor": "hanh", "text": "Cứ đi thi. Ai phàn nàn thì quay về giáo án cũ.", "mood": "normal" },
+        { "do": "caption", "text": "Tuần sau, bài lao động sai cả loạt." },
+        { "do": "move", "actor": "dai", "to": "cua" },
+        { "do": "say", "actor": "dai", "text": "Phụ huynh gọi tới tấp! Bài lao động sai hết!", "mood": "angry" },
+        { "do": "say", "actor": "hanh", "text": "Thôi quay về giáo án cũ... mà như thế bài thuê kho lại hỏng!", "mood": "panic" },
+        { "do": "flash", "target": "hanh", "kind": "late", "text": "Lỗi tới tay người dùng rồi mới xử lý." },
+        { "do": "caption", "text": "Kết quả: quay lại ngay khi có phàn nàn là phản ứng muộn, chưa chẩn đoán gì, và không giúp phát hiện trước lần sau." }
+      ]
+    },
+    {
+      "optId": "d", "outcome": "waste",
+      "label": "Đổi sang một học sinh lớp chuyên để chắc chắn không ai quên bài cũ.",
+      "clip": [
+        { "do": "say", "actor": "hanh", "text": "Đổi học sinh lớp chuyên cho chắc chắn không quên bài!", "mood": "normal" },
+        { "do": "move", "actor": "toan", "to": "truoc-cua" },
+        { "do": "say", "actor": "toan", "text": "Em không bao giờ quên!", "mood": "smug" },
+        { "do": "move", "actor": "dai", "to": "cua" },
+        { "do": "say", "actor": "dai", "text": "Lấy gì chứng minh? Đã ai cho làm lại bài cũ đâu. Mà học phí lớp chuyên đắt gấp ba!", "mood": "angry" },
+        { "do": "flash", "target": "toan", "kind": "waste", "text": "Tốn hơn mà vẫn không đo." },
+        { "do": "caption", "text": "Kết quả: người giỏi hơn vẫn có thể quên; không có bộ đề tham chiếu thì không biết có hồi quy hay không." }
+      ]
+    }
+  ],
+  "mapping": [
+    { "physical": "Sửa giáo án cho bài mới", "tech": "Sửa prompt template", "note": "Mỗi thay đổi có thể làm hỏng ca cũ." },
+    { "physical": "Bộ đề tổng hợp cố định", "tech": "Tập tham chiếu cho kiểm thử hồi quy", "note": "Chạy mỗi lần đổi prompt hoặc model." },
+    { "physical": "So điểm với lần trước", "tech": "Ghi điểm theo phiên bản", "note": "Thấy ngay chỗ tụt." },
+    { "physical": "Quay về giáo án cũ khi bị phàn nàn", "tech": "Rollback ngay khi có lỗi", "note": "Phản ứng, không phòng ngừa." },
+    { "physical": "Học sinh lớp chuyên", "tech": "Model mạnh hơn", "note": "Không thay được việc đo." }
+  ],
+  "breaks": [
+    "Học sinh quên bài vì lâu không ôn; prompt hỏng ca cũ vì chính chỉ dẫn mới làm thay đổi cách xử lý, nên lỗi có thể xuất hiện ngay lập tức.",
+    "Bộ đề tổng hợp trên lớp cần người chấm; tập tham chiếu cho prompt nên chấm tự động được để chạy mỗi lần thay đổi."
+  ]
+}

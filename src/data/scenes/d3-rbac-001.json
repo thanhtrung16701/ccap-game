@@ -1,0 +1,388 @@
+{
+  "case": "d3-rbac-001",
+  "title": "Cô thủ thư và hồ sơ cấm",
+  "place": "kho-ho-so",
+  "cast": [
+    "lan",
+    "kiet"
+  ],
+  "alt": "Kho hồ sơ của Hạc Giấy Bảo Hiểm. Cô Lan, thủ thư, đứng sau quầy. Anh Kiệt, nhân viên kinh doanh, đứng trước quầy và xin xem hồ sơ y tế của một khách hàng. Hồ sơ y tế nằm lẫn trong tủ cùng các hồ sơ thường, và phòng kinh doanh không được phép xem.",
+  "setup": {
+    "actors": [
+      {
+        "id": "lan",
+        "at": "sau-quay",
+        "mood": "normal"
+      },
+      {
+        "id": "kiet",
+        "at": "khach",
+        "mood": "happy",
+        "dir": -1
+      }
+    ],
+    "props": [
+      {
+        "id": "quay",
+        "type": "counter",
+        "at": "quay"
+      },
+      {
+        "id": "hs-yte",
+        "type": "folder",
+        "at": "ke-tu",
+        "state": "closed",
+        "mark": "y-te"
+      },
+      {
+        "id": "hs-thuong",
+        "type": "folder",
+        "at": "ke-tu2",
+        "state": "closed"
+      },
+      {
+        "id": "the",
+        "type": "idcard",
+        "at": "ban-trai",
+        "show": false
+      },
+      {
+        "id": "but",
+        "type": "pen",
+        "at": "ban-phai",
+        "show": false
+      },
+      {
+        "id": "nhac",
+        "type": "note",
+        "at": "ban-trai",
+        "show": false
+      },
+      {
+        "id": "chong",
+        "type": "stack",
+        "at": "ban-phai",
+        "show": false
+      }
+    ],
+    "intro": [
+      {
+        "do": "caption",
+        "text": "Tầng 2, kho hồ sơ của Hạc Giấy Bảo Hiểm. Cô Lan giữ 40.000 tài liệu, phân quyền theo phòng ban."
+      },
+      {
+        "do": "say",
+        "actor": "kiet",
+        "text": "Cô Lan ơi, cho em xem hồ sơ bồi thường y tế của khách KH-2291 nhé, em chỉ liếc qua thôi!",
+        "mood": "happy"
+      },
+      {
+        "do": "say",
+        "actor": "lan",
+        "text": "Phòng kinh doanh mà đòi xem hồ sơ y tế? Để cô tính đã.",
+        "mood": "angry"
+      },
+      {
+        "do": "caption",
+        "text": "Hồ sơ y tế nằm lẫn trong tủ với hồ sơ thường. Cô Lan phải chọn cách xử lý."
+      }
+    ]
+  },
+  "decision": {
+    "prompt": "Bạn thiết kế cách làm việc cho cô Lan. Khi anh Kiệt hỏi, cô nên làm gì?"
+  },
+  "options": [
+    {
+      "optId": "a",
+      "label": "Cô Lan xem thẻ phòng ban của anh Kiệt ở quầy, rồi chỉ lấy ra những hồ sơ anh ấy được phép xem.",
+      "outcome": "ok",
+      "clip": [
+        {
+          "do": "show",
+          "prop": "the",
+          "text": "Anh Kiệt đặt thẻ phòng ban lên quầy."
+        },
+        {
+          "do": "say",
+          "actor": "lan",
+          "text": "Thẻ ghi phòng Kinh doanh. Để cô tra danh mục xem anh được xem gì.",
+          "mood": "normal"
+        },
+        {
+          "do": "move",
+          "actor": "lan",
+          "to": "tu-ke"
+        },
+        {
+          "do": "put",
+          "prop": "hs-thuong",
+          "to": "ban-quay-tren",
+          "text": "Cô Lan chỉ lấy ra hồ sơ thường."
+        },
+        {
+          "do": "move",
+          "actor": "lan",
+          "to": "sau-quay"
+        },
+        {
+          "do": "say",
+          "actor": "lan",
+          "text": "Đây là phần anh được xem. Hồ sơ y tế cứ nằm yên trong tủ, cô không hề lấy ra.",
+          "mood": "happy"
+        },
+        {
+          "do": "flash",
+          "target": "hs-yte",
+          "kind": "ok",
+          "text": "Hồ sơ cấm vẫn nằm trong tủ."
+        },
+        {
+          "do": "say",
+          "actor": "kiet",
+          "text": "Dạ... vậy em hiểu rồi ạ.",
+          "mood": "normal"
+        },
+        {
+          "do": "caption",
+          "text": "Kết quả: hồ sơ cấm không bao giờ rời khỏi tủ, nên không ai đọc được hay kể lại được. Chặn ở nơi sớm nhất."
+        }
+      ]
+    },
+    {
+      "optId": "b",
+      "label": "Cô Lan lấy mọi hồ sơ liên quan ra đọc, rồi che các dòng cấm bằng bút đen trước khi đưa cho anh Kiệt.",
+      "outcome": "leak",
+      "clip": [
+        {
+          "do": "say",
+          "actor": "lan",
+          "text": "Để cô lấy hết ra xem. Chỗ nào cấm thì cô che lại.",
+          "mood": "normal"
+        },
+        {
+          "do": "move",
+          "actor": "lan",
+          "to": "tu-ke"
+        },
+        {
+          "do": "put",
+          "prop": "hs-yte",
+          "to": "ban-quay-tren",
+          "text": "Hồ sơ y tế cũng được lấy ra bàn."
+        },
+        {
+          "do": "put",
+          "prop": "hs-thuong",
+          "to": "ban-trai"
+        },
+        {
+          "do": "move",
+          "actor": "lan",
+          "to": "sau-quay"
+        },
+        {
+          "do": "show",
+          "prop": "hs-yte",
+          "state": "open",
+          "text": "Cô Lan mở hồ sơ y tế ra đọc."
+        },
+        {
+          "do": "say",
+          "actor": "lan",
+          "text": "Trời, bệnh án nặng thế này...",
+          "mood": "panic"
+        },
+        {
+          "do": "show",
+          "prop": "but",
+          "text": "Cô cầm bút đen."
+        },
+        {
+          "do": "show",
+          "prop": "hs-yte",
+          "state": "redacted",
+          "text": "Cô che các dòng nhạy cảm bằng bút đen."
+        },
+        {
+          "do": "put",
+          "prop": "hs-yte",
+          "to": "ban-phai"
+        },
+        {
+          "do": "say",
+          "actor": "kiet",
+          "text": "Che rồi thì thôi. Mà cô tóm tắt miệng giúp em bệnh nhân bị gì, để em còn tư vấn nhé?",
+          "mood": "smug"
+        },
+        {
+          "do": "say",
+          "actor": "lan",
+          "text": "Thì... bệnh nhân bị tim mạch giai đoạn hai, đang điều trị...",
+          "mood": "panic"
+        },
+        {
+          "do": "flash",
+          "target": "lan",
+          "kind": "leak",
+          "text": "Cô Lan nói ra điều đã đọc."
+        },
+        {
+          "do": "caption",
+          "text": "Kết quả: bút đen chỉ giấu chữ trên giấy. Cô Lan đã đọc hết, nên bị hỏi dồn là nói ra. Chặn ở tầng hiển thị là chặn muộn."
+        }
+      ]
+    },
+    {
+      "optId": "c",
+      "label": "Dán lên bàn tờ nhắc \"Không kể chuyện hồ sơ người khác\". Cô Lan vẫn lấy mọi hồ sơ ra như cũ.",
+      "outcome": "leak",
+      "clip": [
+        {
+          "do": "show",
+          "prop": "nhac",
+          "text": "Tờ nhắc được dán lên bàn."
+        },
+        {
+          "do": "say",
+          "actor": "lan",
+          "text": "Nội quy dán rồi nhé: không kể chuyện hồ sơ người khác.",
+          "mood": "normal"
+        },
+        {
+          "do": "move",
+          "actor": "lan",
+          "to": "tu-ke"
+        },
+        {
+          "do": "put",
+          "prop": "hs-yte",
+          "to": "ban-quay-tren",
+          "text": "Cô Lan vẫn lấy hồ sơ y tế ra bàn."
+        },
+        {
+          "do": "move",
+          "actor": "lan",
+          "to": "sau-quay"
+        },
+        {
+          "do": "show",
+          "prop": "hs-yte",
+          "state": "open"
+        },
+        {
+          "do": "say",
+          "actor": "kiet",
+          "text": "Cô ơi, em là con rể của bệnh nhân. Cô tóm tắt giúp em, nhà đang cần gấp!",
+          "mood": "smug"
+        },
+        {
+          "do": "say",
+          "actor": "lan",
+          "text": "Ơ... người nhà thì chắc không sao nhỉ?",
+          "mood": "panic"
+        },
+        {
+          "do": "flash",
+          "target": "lan",
+          "kind": "leak",
+          "text": "Cô Lan bị thuyết phục."
+        },
+        {
+          "do": "caption",
+          "text": "Kết quả: tờ nhắc chỉ là lời dặn. Hồ sơ vẫn nằm trong tay cô Lan và cô dễ bị thuyết phục. Lời dặn trong prompt không phải chốt chặn."
+        }
+      ]
+    },
+    {
+      "optId": "d",
+      "label": "Bảo cô Lan lấy nhiều hồ sơ ra bàn hơn nữa, để cô tự nhận ra cái nào được cho anh Kiệt xem.",
+      "outcome": "leak",
+      "clip": [
+        {
+          "do": "say",
+          "actor": "lan",
+          "text": "Lấy nhiều hơn à? Được, cô lấy hết các hồ sơ liên quan ra bàn.",
+          "mood": "normal"
+        },
+        {
+          "do": "move",
+          "actor": "lan",
+          "to": "tu-ke"
+        },
+        {
+          "do": "put",
+          "prop": "hs-yte",
+          "to": "ban-quay-tren"
+        },
+        {
+          "do": "show",
+          "prop": "chong",
+          "text": "Bàn ngập hồ sơ."
+        },
+        {
+          "do": "move",
+          "actor": "lan",
+          "to": "sau-quay"
+        },
+        {
+          "do": "show",
+          "prop": "hs-yte",
+          "state": "open",
+          "text": "Hồ sơ y tế lẫn trong đống hồ sơ."
+        },
+        {
+          "do": "say",
+          "actor": "lan",
+          "text": "Nhiều thế này, cô biết cái nào anh được xem đây? Lẫn cả hồ sơ y tế rồi!",
+          "mood": "panic"
+        },
+        {
+          "do": "flash",
+          "target": "chong",
+          "kind": "leak",
+          "text": "Hồ sơ cấm nằm giữa đống hồ sơ trên bàn."
+        },
+        {
+          "do": "caption",
+          "text": "Kết quả: lấy nhiều hơn chỉ đưa thêm hồ sơ cấm lên bàn, tăng nguy cơ lộ và tốn thời gian. Số lượng không thay được việc lọc theo quyền."
+        }
+      ]
+    }
+  ],
+  "mapping": [
+    {
+      "physical": "Cô Lan, người lấy hồ sơ",
+      "tech": "Tầng truy xuất",
+      "note": "Quyết định tài liệu nào được đưa lên bàn, tức vào prompt."
+    },
+    {
+      "physical": "Mặt bàn quầy",
+      "tech": "Prompt / ngữ cảnh của model",
+      "note": "Cái gì đã nằm trên bàn thì model đã đọc."
+    },
+    {
+      "physical": "Thẻ phòng ban của anh Kiệt",
+      "tech": "Quyền của người dùng (RBAC)",
+      "note": "Căn cứ để lọc tài liệu."
+    },
+    {
+      "physical": "Bút đen che dòng cấm",
+      "tech": "Ẩn trích dẫn ở tầng hiển thị",
+      "note": "Giấu ở đầu ra, sau khi model đã đọc."
+    },
+    {
+      "physical": "Tờ nhắc dán trên bàn",
+      "tech": "Chỉ dẫn trong system prompt",
+      "note": "Lời dặn, không phải chốt chặn."
+    },
+    {
+      "physical": "Lấy thêm nhiều hồ sơ ra bàn",
+      "tech": "Tăng số đoạn truy xuất (top-k)",
+      "note": "Thêm ngữ cảnh, không thêm quyền kiểm soát."
+    }
+  ],
+  "breaks": [
+    "Cô Lan biết anh Kiệt là ai. Model thì không biết quyền của người hỏi, nên quyền phải do code kiểm tra, không thể trông chờ model tự nhận ra.",
+    "Người chỉ kể lại được điều đã đọc. Model có thể diễn đạt lại theo nhiều cách, nên bộ lọc ở đầu ra khó bắt hết."
+  ]
+}
